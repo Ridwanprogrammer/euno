@@ -11,7 +11,7 @@ import { useAuth } from '../stores/authStore'
 import { MarkdownRenderer } from '../components/MarkdownRenderer'
 import MermaidDiagram from '../components/MermaidDiagram'
 import { TopicPageLink } from '../components/TopicPageLink'
-import { ChevronLeft, BookOpen, CheckCircle2, Loader2, RefreshCw } from 'lucide-react'
+import { ChevronLeft, BookOpen, CheckCircle2, Lightbulb, Loader2, RefreshCw, Target } from 'lucide-react'
 import { LessonLoading } from '../components/ui/LoadingState'
 import {
   continueAfterFeedback,
@@ -127,10 +127,13 @@ export function Learn() {
   return (
     <div className="sf-learn-page">
       <header className="sf-learn-header">
-        <NavLink to={`/courses/${courseId}`} className="sf-learn-back">
-          <ChevronLeft size={16} />
-          <span>{course?.code || 'Course'}</span>
-        </NavLink>
+        <div className="sf-learn-header__top">
+          <NavLink to={`/courses/${courseId}`} className="sf-learn-back">
+            <ChevronLeft size={16} />
+            <span>Back to course</span>
+          </NavLink>
+          <span className="sf-learn-course">{course?.code || 'Course'}</span>
+        </div>
         <h1>{topic.title}</h1>
         <p>A guided session that responds to your answers.</p>
         {flow && (
@@ -204,6 +207,15 @@ export function Learn() {
   )}
 </div>
 )
+}
+
+function BlockLabel({ icon: Icon, children }) {
+  return (
+    <div className="sf-learn-block-head">
+      <span className="sf-learn-block-icon"><Icon size={18} aria-hidden="true" /></span>
+      <strong>{children}</strong>
+    </div>
+  )
 }
 
 function LessonProgress({ steps }) {
@@ -374,11 +386,9 @@ function LearningConversation({
         onAnimationEnd={handleViewAnimationEnd}
       >
         <article className="sf-learn-turn sf-learn-turn--tutor">
-          {isReviewing && (
-            <div className="sf-learn-step-meta">
-              <span className="sf-learn-turn__speaker">Earlier response</span>
-            </div>
-          )}
+          <BlockLabel icon={Lightbulb}>
+            {session.is_completed && !isReviewing ? 'What you covered' : isReviewing ? 'Earlier idea' : 'Let’s explore an idea'}
+          </BlockLabel>
           <h2>{session.is_completed && !isReviewing ? 'You have finished this session' : node.title}</h2>
           {session.is_completed && !isReviewing ? (
             <p>You worked through the key ideas in this guided session. You can revisit the notes or run through the lesson again.</p>
@@ -409,7 +419,7 @@ function LearningConversation({
 
         {(!session.is_completed || isReviewing) && (
           <article className="sf-learn-turn sf-learn-turn--tutor sf-learn-question">
-            <span className="sf-learn-turn__speaker">{isReviewing ? 'Your earlier response' : 'Your turn'}</span>
+            <BlockLabel icon={Target}>{isReviewing ? 'Earlier check' : 'Quick check'}</BlockLabel>
             {isReexplain && <span className="sf-learn-question__tag">Follow-up check</span>}
             <div className="sf-learn-question__prompt" role="heading" aria-level="3">
               <Md content={node.question.prompt} className="sf-learn-markdown" />
@@ -642,7 +652,7 @@ function FoundationIntro({ foundation, glossaryTerms, glossaryContext, onContinu
       <div className="sf-learn-thread">
         <div className="sf-learn-foundation-grid">
           <article className="sf-learn-turn sf-learn-turn--tutor">
-            <span className="sf-learn-turn__speaker">Foundation</span>
+            <BlockLabel icon={Lightbulb}>Let’s explore an idea</BlockLabel>
             <h2>{foundation.title}</h2>
             <Md content={foundation.explanation} className="sf-learn-markdown" />
             {foundation.sections?.length > 0 && (
