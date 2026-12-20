@@ -1,0 +1,374 @@
+- generic [ref=f19e6]:
+  - link "Skip to main content" [ref=f19e7] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f19e8]:
+    - link "Euno home" [ref=f19e10] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f19e11]: Euno
+    - navigation "Primary" [ref=f19e12]:
+      - generic [ref=f19e13]:
+        - paragraph [ref=f19e14]: Study
+        - link "Dashboard" [ref=f19e15] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f19e20] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f19e24] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f19e29] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f19e34]:
+        - paragraph [ref=f19e35]: Tools
+        - link "AI Tutor" [ref=f19e36] [cursor=pointer]:
+          - /url: /chat
+        - link "Calendar" [ref=f19e41] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f19e45] [cursor=pointer]:
+          - /url: /progress
+    - generic [ref=f19e50]:
+      - generic [ref=f19e51]: E
+      - generic [ref=f19e52]:
+        - strong [ref=f19e53]: Euno
+        - generic [ref=f19e54]: Student workspace
+      - link "Settings" [ref=f19e55] [cursor=pointer]:
+        - /url: /settings
+  - generic [ref=f19e59]:
+    - banner [ref=f19e60]:
+      - generic [ref=f19e62]:
+        - paragraph [ref=f19e63]: Good afternoon, Euno
+        - paragraph [ref=f19e64]: Study reference
+      - generic [ref=f19e65]:
+        - button "Search" [ref=f19e66] [cursor=pointer]:
+          - generic [ref=f19e70]: Search anything...
+          - generic [ref=f19e71]: Ctrl K
+        - button "Switch to light theme" [ref=f19e72] [cursor=pointer]
+        - button "Notifications (3)" [ref=f19e80] [cursor=pointer]:
+          - generic [ref=f19e84]: "3"
+        - button "Account menu" [ref=f19e86] [cursor=pointer]: E
+    - main [ref=f19e87]:
+      - generic [ref=f19e88]:
+        - generic [ref=f19e90]:
+          - text: Aa
+          - generic [ref=f19e91]:
+            - heading "Glossary" [level=1] [ref=f19e92]
+            - paragraph [ref=f19e93]: Understand the key terms. Learn the language of your studies.
+        - generic [ref=f19e94]:
+          - generic [ref=f19e95]:
+            - generic [ref=f19e97]:
+              - textbox "Search glossary terms" [ref=f19e100]:
+                - /placeholder: Search concepts (e.g. domain, derivative, velocity, recursion, molarity)...
+              - generic "Press / to focus": /
+            - generic [ref=f19e101]:
+              - tablist "Discipline filter" [ref=f19e102]:
+                - tab "All Disciplines 26" [selected] [ref=f19e103] [cursor=pointer]:
+                  - generic [ref=f19e105]: All Disciplines
+                  - generic [ref=f19e106]: "26"
+                - tab "Computer Science 5" [ref=f19e107] [cursor=pointer]:
+                  - generic [ref=f19e109]: Computer Science
+                  - generic [ref=f19e110]: "5"
+                - tab "Mathematics 15" [ref=f19e111] [cursor=pointer]:
+                  - generic [ref=f19e113]: Mathematics
+                  - generic [ref=f19e114]: "15"
+                - tab "Physics 3" [ref=f19e115] [cursor=pointer]:
+                  - generic [ref=f19e117]: Physics
+                  - generic [ref=f19e118]: "3"
+                - tab "Chemistry 3" [ref=f19e119] [cursor=pointer]:
+                  - generic [ref=f19e121]: Chemistry
+                  - generic [ref=f19e122]: "3"
+              - generic [ref=f19e123]:
+                - generic [ref=f19e124]: "Sort:"
+                - combobox "Sort terms" [ref=f19e125] [cursor=pointer]:
+                  - option "A → Z" [selected]
+                  - option "Z → A"
+                  - option "By Discipline"
+            - generic "Alphabetical jump bar" [ref=f19e126]:
+              - button "All" [ref=f19e127] [cursor=pointer]
+              - button "A" [ref=f19e128] [cursor=pointer]
+              - button "B" [disabled] [ref=f19e129]
+              - button "C" [ref=f19e130] [cursor=pointer]
+              - button "D" [ref=f19e131] [cursor=pointer]
+              - button "E" [disabled] [ref=f19e132]
+              - button "F" [ref=f19e133] [cursor=pointer]
+              - button "G" [disabled] [ref=f19e134]
+              - button "H" [disabled] [ref=f19e135]
+              - button "I" [ref=f19e136] [cursor=pointer]
+              - button "J" [disabled] [ref=f19e137]
+              - button "K" [disabled] [ref=f19e138]
+              - button "L" [ref=f19e139] [cursor=pointer]
+              - button "M" [ref=f19e140] [cursor=pointer]
+              - button "N" [disabled] [ref=f19e141]
+              - button "O" [ref=f19e142] [cursor=pointer]
+              - button "P" [ref=f19e143] [cursor=pointer]
+              - button "Q" [disabled] [ref=f19e144]
+              - button "R" [ref=f19e145] [cursor=pointer]
+              - button "S" [disabled] [ref=f19e146]
+              - button "T" [disabled] [ref=f19e147]
+              - button "U" [disabled] [ref=f19e148]
+              - button "V" [ref=f19e149] [cursor=pointer]
+              - button "W" [disabled] [ref=f19e150]
+              - button "X" [disabled] [ref=f19e151]
+              - button "Y" [disabled] [ref=f19e152]
+              - button "Z" [disabled] [ref=f19e153]
+          - generic [ref=f19e154]:
+            - generic [ref=f19e155]:
+              - generic [ref=f19e156]:
+                - generic [ref=f19e157]: Showing 26 terms
+                - generic [ref=f19e160]:
+                  - generic [ref=f19e161]: ↑
+                  - generic [ref=f19e162]: ↓
+                  - text: navigate
+              - listbox "Glossary term list" [ref=f19e163]:
+                - option "Abstraction Computer Science Bookmark term Hiding internal complexity behind a clear, simplified interface. Software Engineering" [selected] [ref=f19e164] [cursor=pointer]:
+                  - generic [ref=f19e165]:
+                    - generic [ref=f19e166]: Abstraction
+                    - generic [ref=f19e167]:
+                      - generic [ref=f19e168]: Computer Science
+                      - button "Bookmark term" [ref=f19e169]
+                  - paragraph [ref=f19e172]: Hiding internal complexity behind a clear, simplified interface.
+                  - generic [ref=f19e173]: Software Engineering
+                - option "Algorithm Computer Science Bookmark term A finite, step-by-step procedure designed to perform a task or solve a problem. Algorithms & Data Structures" [ref=f19e178] [cursor=pointer]:
+                  - generic [ref=f19e179]:
+                    - generic [ref=f19e180]: Algorithm
+                    - generic [ref=f19e181]:
+                      - generic [ref=f19e182]: Computer Science
+                      - button "Bookmark term" [ref=f19e183]
+                  - paragraph [ref=f19e186]: A finite, step-by-step procedure designed to perform a task or solve a problem.
+                  - generic [ref=f19e187]: Algorithms & Data Structures
+                - option "Array Computer Science Bookmark term An ordered collection of elements stored at contiguous memory locations. Data Structures" [ref=f19e192] [cursor=pointer]:
+                  - generic [ref=f19e193]:
+                    - generic [ref=f19e194]: Array
+                    - generic [ref=f19e195]:
+                      - generic [ref=f19e196]: Computer Science
+                      - button "Bookmark term" [ref=f19e197]
+                  - paragraph [ref=f19e200]: An ordered collection of elements stored at contiguous memory locations.
+                  - generic [ref=f19e201]: Data Structures
+                - option "Codomain Mathematics Bookmark term The target set into which all output values of a function are declared to fall. Set Theory & Calculus" [ref=f19e206] [cursor=pointer]:
+                  - generic [ref=f19e207]:
+                    - generic [ref=f19e208]: Codomain
+                    - generic [ref=f19e209]:
+                      - generic [ref=f19e210]: Mathematics
+                      - button "Bookmark term" [ref=f19e211]
+                  - paragraph [ref=f19e214]: The target set into which all output values of a function are declared to fall.
+                  - generic [ref=f19e215]: Set Theory & Calculus
+                - option "Data Type Computer Science Bookmark term An attribute of data which tells the compiler or interpreter how the programmer intends to use the data. Programming Concepts" [ref=f19e220] [cursor=pointer]:
+                  - generic [ref=f19e221]:
+                    - generic [ref=f19e222]: Data Type
+                    - generic [ref=f19e223]:
+                      - generic [ref=f19e224]: Computer Science
+                      - button "Bookmark term" [ref=f19e225]
+                  - paragraph [ref=f19e228]: An attribute of data which tells the compiler or interpreter how the programmer intends to use the data.
+                  - generic [ref=f19e229]: Programming Concepts
+                - option "Derivative Mathematics Bookmark term The instantaneous rate of change of a function with respect to its variable. Calculus & Analysis" [ref=f19e234] [cursor=pointer]:
+                  - generic [ref=f19e235]:
+                    - generic [ref=f19e236]: Derivative
+                    - generic [ref=f19e237]:
+                      - generic [ref=f19e238]: Mathematics
+                      - button "Bookmark term" [ref=f19e239]
+                  - paragraph [ref=f19e242]: The instantaneous rate of change of a function with respect to its variable.
+                  - generic [ref=f19e243]: Calculus & Analysis
+                - option "Displacement Physics Bookmark term The straight-line vector distance from an object's initial to final position. Mechanics" [ref=f19e248] [cursor=pointer]:
+                  - generic [ref=f19e249]:
+                    - generic [ref=f19e250]: Displacement
+                    - generic [ref=f19e251]:
+                      - generic [ref=f19e252]: Physics
+                      - button "Bookmark term" [ref=f19e253]
+                  - paragraph [ref=f19e256]: The straight-line vector distance from an object's initial to final position.
+                  - generic [ref=f19e257]: Mechanics
+                - option "Domain Mathematics Bookmark term The set of all allowed input values for which a function is defined. Calculus & Analysis" [ref=f19e262] [cursor=pointer]:
+                  - generic [ref=f19e263]:
+                    - generic [ref=f19e264]: Domain
+                    - generic [ref=f19e265]:
+                      - generic [ref=f19e266]: Mathematics
+                      - button "Bookmark term" [ref=f19e267]
+                  - paragraph [ref=f19e270]: The set of all allowed input values for which a function is defined.
+                  - generic [ref=f19e271]: Calculus & Analysis
+                - option "Function Mathematics Bookmark term A mathematical relationship where each allowed input is assigned exactly one unique output. Calculus & Analysis" [ref=f19e276] [cursor=pointer]:
+                  - generic [ref=f19e277]:
+                    - generic [ref=f19e278]: Function
+                    - generic [ref=f19e279]:
+                      - generic [ref=f19e280]: Mathematics
+                      - button "Bookmark term" [ref=f19e281]
+                  - paragraph [ref=f19e284]: A mathematical relationship where each allowed input is assigned exactly one unique output.
+                  - generic [ref=f19e285]: Calculus & Analysis
+                - option "Input Mathematics Bookmark term The independent value supplied to a function or process. Calculus & Analysis" [ref=f19e290] [cursor=pointer]:
+                  - generic [ref=f19e291]:
+                    - generic [ref=f19e292]: Input
+                    - generic [ref=f19e293]:
+                      - generic [ref=f19e294]: Mathematics
+                      - button "Bookmark term" [ref=f19e295]
+                  - paragraph [ref=f19e298]: The independent value supplied to a function or process.
+                  - generic [ref=f19e299]: Calculus & Analysis
+                - option "Integral Mathematics Bookmark term The continuous accumulation or net area under a curve bounded by a function. Calculus & Analysis" [ref=f19e304] [cursor=pointer]:
+                  - generic [ref=f19e305]:
+                    - generic [ref=f19e306]: Integral
+                    - generic [ref=f19e307]:
+                      - generic [ref=f19e308]: Mathematics
+                      - button "Bookmark term" [ref=f19e309]
+                  - paragraph [ref=f19e312]: The continuous accumulation or net area under a curve bounded by a function.
+                  - generic [ref=f19e313]: Calculus & Analysis
+                - option "Ion Chemistry Bookmark term An atom or molecule with a net electric charge due to the loss or gain of electrons. General Chemistry" [ref=f19e318] [cursor=pointer]:
+                  - generic [ref=f19e319]:
+                    - generic [ref=f19e320]: Ion
+                    - generic [ref=f19e321]:
+                      - generic [ref=f19e322]: Chemistry
+                      - button "Bookmark term" [ref=f19e323]
+                  - paragraph [ref=f19e326]: An atom or molecule with a net electric charge due to the loss or gain of electrons.
+                  - generic [ref=f19e327]: General Chemistry
+                - option "Limit Mathematics Bookmark term The value that a function approaches as its input gets closer to a specified target point. Calculus & Analysis" [ref=f19e332] [cursor=pointer]:
+                  - generic [ref=f19e333]:
+                    - generic [ref=f19e334]: Limit
+                    - generic [ref=f19e335]:
+                      - generic [ref=f19e336]: Mathematics
+                      - button "Bookmark term" [ref=f19e337]
+                  - paragraph [ref=f19e340]: The value that a function approaches as its input gets closer to a specified target point.
+                  - generic [ref=f19e341]: Calculus & Analysis
+                - option "Mapping Mathematics Bookmark term An action or rule that pairs elements of one set with elements of another set. Set Theory & Algebra" [ref=f19e346] [cursor=pointer]:
+                  - generic [ref=f19e347]:
+                    - generic [ref=f19e348]: Mapping
+                    - generic [ref=f19e349]:
+                      - generic [ref=f19e350]: Mathematics
+                      - button "Bookmark term" [ref=f19e351]
+                  - paragraph [ref=f19e354]: An action or rule that pairs elements of one set with elements of another set.
+                  - generic [ref=f19e355]: Set Theory & Algebra
+                - option "Molarity Chemistry Bookmark term The concentration of a solution expressed as moles of solute per liter of solution. Physical Chemistry" [ref=f19e360] [cursor=pointer]:
+                  - generic [ref=f19e361]:
+                    - generic [ref=f19e362]: Molarity
+                    - generic [ref=f19e363]:
+                      - generic [ref=f19e364]: Chemistry
+                      - button "Bookmark term" [ref=f19e365]
+                  - paragraph [ref=f19e368]: The concentration of a solution expressed as moles of solute per liter of solution.
+                  - generic [ref=f19e369]: Physical Chemistry
+                - option "Momentum Physics Bookmark term The product of an object's mass and its velocity. Mechanics" [ref=f19e374] [cursor=pointer]:
+                  - generic [ref=f19e375]:
+                    - generic [ref=f19e376]: Momentum
+                    - generic [ref=f19e377]:
+                      - generic [ref=f19e378]: Physics
+                      - button "Bookmark term" [ref=f19e379]
+                  - paragraph [ref=f19e382]: The product of an object's mass and its velocity.
+                  - generic [ref=f19e383]: Mechanics
+                - option "Output Mathematics Bookmark term The resulting value produced by evaluating a function at a specific input. Calculus & Analysis" [ref=f19e388] [cursor=pointer]:
+                  - generic [ref=f19e389]:
+                    - generic [ref=f19e390]: Output
+                    - generic [ref=f19e391]:
+                      - generic [ref=f19e392]: Mathematics
+                      - button "Bookmark term" [ref=f19e393]
+                  - paragraph [ref=f19e396]: The resulting value produced by evaluating a function at a specific input.
+                  - generic [ref=f19e397]: Calculus & Analysis
+                - option "Oxidation Chemistry Bookmark term The loss of electrons during a reaction by a molecule, atom, or ion. Inorganic & Physical Chemistry" [ref=f19e402] [cursor=pointer]:
+                  - generic [ref=f19e403]:
+                    - generic [ref=f19e404]: Oxidation
+                    - generic [ref=f19e405]:
+                      - generic [ref=f19e406]: Chemistry
+                      - button "Bookmark term" [ref=f19e407]
+                  - paragraph [ref=f19e410]: The loss of electrons during a reaction by a molecule, atom, or ion.
+                  - generic [ref=f19e411]: Inorganic & Physical Chemistry
+                - option "Piecewise Function Mathematics Bookmark term A function defined by different sub-rules over distinct sub-intervals of its domain. Calculus & Analysis" [ref=f19e416] [cursor=pointer]:
+                  - generic [ref=f19e417]:
+                    - generic [ref=f19e418]: Piecewise Function
+                    - generic [ref=f19e419]:
+                      - generic [ref=f19e420]: Mathematics
+                      - button "Bookmark term" [ref=f19e421]
+                  - paragraph [ref=f19e424]: A function defined by different sub-rules over distinct sub-intervals of its domain.
+                  - generic [ref=f19e425]: Calculus & Analysis
+                - option "Range Mathematics Bookmark term The set of all actual output values produced by a function from its domain. Calculus & Analysis" [ref=f19e430] [cursor=pointer]:
+                  - generic [ref=f19e431]:
+                    - generic [ref=f19e432]: Range
+                    - generic [ref=f19e433]:
+                      - generic [ref=f19e434]: Mathematics
+                      - button "Bookmark term" [ref=f19e435]
+                  - paragraph [ref=f19e438]: The set of all actual output values produced by a function from its domain.
+                  - generic [ref=f19e439]: Calculus & Analysis
+                - option "Real Number Mathematics Bookmark term Any value along the continuous number line, including integers, fractions, and irrationals. Number Theory & Analysis" [ref=f19e444] [cursor=pointer]:
+                  - generic [ref=f19e445]:
+                    - generic [ref=f19e446]: Real Number
+                    - generic [ref=f19e447]:
+                      - generic [ref=f19e448]: Mathematics
+                      - button "Bookmark term" [ref=f19e449]
+                  - paragraph [ref=f19e452]: Any value along the continuous number line, including integers, fractions, and irrationals.
+                  - generic [ref=f19e453]: Number Theory & Analysis
+                - option "Real-Valued Mathematics Bookmark term Describing a function whose output values are real numbers. Calculus & Analysis" [ref=f19e458] [cursor=pointer]:
+                  - generic [ref=f19e459]:
+                    - generic [ref=f19e460]: Real-Valued
+                    - generic [ref=f19e461]:
+                      - generic [ref=f19e462]: Mathematics
+                      - button "Bookmark term" [ref=f19e463]
+                  - paragraph [ref=f19e466]: Describing a function whose output values are real numbers.
+                  - generic [ref=f19e467]: Calculus & Analysis
+                - option "Recursion Computer Science Bookmark term A method where a solution depends on solutions to smaller instances of the same problem. Programming Concepts" [ref=f19e472] [cursor=pointer]:
+                  - generic [ref=f19e473]:
+                    - generic [ref=f19e474]: Recursion
+                    - generic [ref=f19e475]:
+                      - generic [ref=f19e476]: Computer Science
+                      - button "Bookmark term" [ref=f19e477]
+                  - paragraph [ref=f19e480]: A method where a solution depends on solutions to smaller instances of the same problem.
+                  - generic [ref=f19e481]: Programming Concepts
+                - option "Relation Mathematics Bookmark term A collection of ordered pairs relating elements from one set to another. Set Theory & Algebra" [ref=f19e486] [cursor=pointer]:
+                  - generic [ref=f19e487]:
+                    - generic [ref=f19e488]: Relation
+                    - generic [ref=f19e489]:
+                      - generic [ref=f19e490]: Mathematics
+                      - button "Bookmark term" [ref=f19e491]
+                  - paragraph [ref=f19e494]: A collection of ordered pairs relating elements from one set to another.
+                  - generic [ref=f19e495]: Set Theory & Algebra
+                - option "Variable Mathematics Bookmark term A symbol (such as x or y) representing an unspecified element from a set of values. Algebra & Calculus" [ref=f19e500] [cursor=pointer]:
+                  - generic [ref=f19e501]:
+                    - generic [ref=f19e502]: Variable
+                    - generic [ref=f19e503]:
+                      - generic [ref=f19e504]: Mathematics
+                      - button "Bookmark term" [ref=f19e505]
+                  - paragraph [ref=f19e508]: A symbol (such as x or y) representing an unspecified element from a set of values.
+                  - generic [ref=f19e509]: Algebra & Calculus
+                - option "Velocity Physics Bookmark term The rate of change of displacement with respect to time. Mechanics" [ref=f19e514] [cursor=pointer]:
+                  - generic [ref=f19e515]:
+                    - generic [ref=f19e516]: Velocity
+                    - generic [ref=f19e517]:
+                      - generic [ref=f19e518]: Physics
+                      - button "Bookmark term" [ref=f19e519]
+                  - paragraph [ref=f19e522]: The rate of change of displacement with respect to time.
+                  - generic [ref=f19e523]: Mechanics
+            - generic [ref=f19e529]:
+              - generic [ref=f19e530]:
+                - generic [ref=f19e531]: Glossary
+                - generic [ref=f19e532]: /
+                - generic [ref=f19e533]: Computer Science
+                - generic [ref=f19e534]: /
+                - generic [ref=f19e535]: Software Engineering
+              - generic [ref=f19e536]:
+                - generic [ref=f19e537]:
+                  - generic [ref=f19e538]:
+                    - generic [ref=f19e539]: Computer Science
+                    - generic [ref=f19e540]: Software Engineering
+                  - heading "Abstraction" [level=2] [ref=f19e541]
+                - generic [ref=f19e542]:
+                  - button "Bookmark term" [ref=f19e543] [cursor=pointer]:
+                    - generic [ref=f19e546]: Star
+                  - button "Listen to definition" [ref=f19e547] [cursor=pointer]:
+                    - generic [ref=f19e550]: Listen
+                  - button "Copy definition" [ref=f19e551] [cursor=pointer]:
+                    - generic [ref=f19e554]: Copy
+                  - button "Copy link" [ref=f19e555] [cursor=pointer]:
+                    - generic [ref=f19e558]: Share
+                  - button "Ask AI" [ref=f19e559] [cursor=pointer]
+              - generic [ref=f19e564]:
+                - generic [ref=f19e565]: Brief Summary
+                - paragraph [ref=f19e569]: Hiding internal complexity behind a clear, simplified interface.
+              - generic [ref=f19e570]:
+                - generic [ref=f19e571]: In-Depth Explanation
+                - paragraph [ref=f19e577]:
+                  - strong [ref=f19e578]: Abstraction
+                  - text: is the technique of managing software complexity by hiding non-essential implementation details while exposing only essential properties and interfaces to the user or programmer.
+              - generic [ref=f19e579]:
+                - generic [ref=f19e580]: Worked Examples
+                - list [ref=f19e584]:
+                  - listitem [ref=f19e585]: ✦ A car steering wheel abstracts away the mechanical linkage and hydraulic pumps turning the wheels.
+                  - listitem [ref=f19e586]:
+                    - text: ✦ Calling
+                    - code [ref=f19e587]: array.sort()
+                    - text: abstracts the sorting algorithm implementation.
+              - generic [ref=f19e588]:
+                - generic [ref=f19e589]:
+                  - generic [ref=f19e590]: Related Terminology
+                  - button "← Back" [disabled] [ref=f19e595]
+                - generic [ref=f19e596]:
+                  - button "algorithm" [ref=f19e597] [cursor=pointer]
+                  - button "data-type" [ref=f19e601] [cursor=pointer]
+                  - button "function" [ref=f19e605] [cursor=pointer]

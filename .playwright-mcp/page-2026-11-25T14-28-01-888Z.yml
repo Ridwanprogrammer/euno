@@ -1,0 +1,151 @@
+- generic [ref=f12e2]:
+  - link "Skip to main content" [ref=f12e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f12e7]:
+    - complementary "Main navigation" [ref=f12e8]:
+      - link "StudyFlow home" [ref=f12e10] [cursor=pointer]:
+        - /url: /dashboard
+        - img "StudyFlow Logo" [ref=f12e11]
+        - generic [ref=f12e12]: StudyFlow
+      - navigation "Main navigation" [ref=f12e13]:
+        - link "Dashboard" [ref=f12e14] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f12e20] [cursor=pointer]:
+          - /url: /courses
+        - link "Global Glossary" [ref=f12e25] [cursor=pointer]:
+          - /url: /glossary
+        - link "AI Tutor Chat AI" [ref=f12e31] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f12e32]: AI Tutor Chat
+          - generic [ref=f12e37]: AI
+        - link "Semester Calendar" [ref=f12e38] [cursor=pointer]:
+          - /url: /calendar
+      - generic [ref=f12e44]:
+        - generic [ref=f12e45]: FUGUS · 200 Level
+        - paragraph [ref=f12e46]: 200L · B.Sc Computer Science
+        - paragraph [ref=f12e47]: Second Semester Workspace
+    - generic [ref=f12e48]:
+      - banner [ref=f12e49]:
+        - generic [ref=f12e51]:
+          - heading "Course Workspace" [level=1] [ref=f12e52]
+          - paragraph [ref=f12e53]: Read interactive notes, revise concepts, and practice problems.
+        - generic [ref=f12e54]:
+          - button "Quick Search" [ref=f12e56] [cursor=pointer]:
+            - generic [ref=f12e60]: Search notes & terms...
+            - generic [ref=f12e61]: Ctrl+K
+          - button "Open notifications" [ref=f12e64]:
+            - generic [ref=f12e68]: "5"
+          - link "✦ Ask AI Tutor" [ref=f12e69] [cursor=pointer]:
+            - /url: /chat
+            - generic [ref=f12e70]: ✦
+            - generic [ref=f12e71]: Ask AI Tutor
+          - button "Open account menu" [ref=f12e74] [cursor=pointer]: A
+      - main [ref=f12e75]:
+        - generic [ref=f12e76]:
+          - generic [ref=f12e77]:
+            - generic [ref=f12e79]:
+              - link "All Courses" [ref=f12e80] [cursor=pointer]:
+                - /url: /courses
+              - generic [ref=f12e84]: Computer Science
+            - generic [ref=f12e86]:
+              - 'heading "CSC215: Digital Logic Design" [level=1] [ref=f12e87]'
+              - paragraph [ref=f12e88]: Binary systems, logic gates, Boolean algebra, combinational & sequential circuits, registers, counters, and memory.
+            - generic [ref=f12e89]:
+              - link "Launch AI Tutor for CSC215" [ref=f12e90] [cursor=pointer]:
+                - /url: /chat?prompt=I%20want%20to%20study%20CSC215%3A%20Digital%20Logic%20Design.%20What%20are%20the%20foundational%20concepts%20I%20should%20begin%20with%3F
+              - link "View Related Glossary" [ref=f12e95] [cursor=pointer]:
+                - /url: /glossary?discipline=computer-science
+          - generic [ref=f12e99]:
+            - generic [ref=f12e100]:
+              - generic [ref=f12e101]:
+                - heading "Curriculum Topics" [level=2] [ref=f12e102]
+                - paragraph [ref=f12e103]: Structured lessons with step-by-step illustrations
+              - generic [ref=f12e104]: 9 Interactive Topics
+            - generic [ref=f12e105]:
+              - link "1 Number Systems and Codes 5 min read Start reading" [ref=f12e106] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t1
+                - generic [ref=f12e107]:
+                  - generic [ref=f12e108]: "1"
+                  - generic [ref=f12e110]:
+                    - heading "Number Systems and Codes" [level=3] [ref=f12e111]
+                    - generic [ref=f12e112]: 5 min read
+                - generic [ref=f12e118]: Start reading
+              - link "2 Boolean Algebra & Logic Gates 5 min read Start reading" [ref=f12e122] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t2
+                - generic [ref=f12e123]:
+                  - generic [ref=f12e124]: "2"
+                  - generic [ref=f12e126]:
+                    - heading "Boolean Algebra & Logic Gates" [level=3] [ref=f12e127]
+                    - generic [ref=f12e128]: 5 min read
+                - generic [ref=f12e134]: Start reading
+              - link "3 Simplification of Boolean Functions (K-Maps) 4 min read Start reading" [ref=f12e138] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t3
+                - generic [ref=f12e139]:
+                  - generic [ref=f12e140]: "3"
+                  - generic [ref=f12e142]:
+                    - heading "Simplification of Boolean Functions (K-Maps)" [level=3] [ref=f12e143]
+                    - generic [ref=f12e144]: 4 min read
+                - generic [ref=f12e150]: Start reading
+              - link "4 Combinational Logic Circuits 3 min read Start reading" [ref=f12e154] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t4
+                - generic [ref=f12e155]:
+                  - generic [ref=f12e156]: "4"
+                  - generic [ref=f12e158]:
+                    - heading "Combinational Logic Circuits" [level=3] [ref=f12e159]
+                    - generic [ref=f12e160]: 3 min read
+                - generic [ref=f12e166]: Start reading
+              - link "5 Sequential Logic Circuits 4 min read Start reading" [ref=f12e170] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t5
+                - generic [ref=f12e171]:
+                  - generic [ref=f12e172]: "5"
+                  - generic [ref=f12e174]:
+                    - heading "Sequential Logic Circuits" [level=3] [ref=f12e175]
+                    - generic [ref=f12e176]: 4 min read
+                - generic [ref=f12e182]: Start reading
+              - link "6 Registers and Counters 3 min read Start reading" [ref=f12e186] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t6
+                - generic [ref=f12e187]:
+                  - generic [ref=f12e188]: "6"
+                  - generic [ref=f12e190]:
+                    - heading "Registers and Counters" [level=3] [ref=f12e191]
+                    - generic [ref=f12e192]: 3 min read
+                - generic [ref=f12e198]: Start reading
+              - link "7 Memory Devices 11 min read Start reading" [ref=f12e202] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t7
+                - generic [ref=f12e203]:
+                  - generic [ref=f12e204]: "7"
+                  - generic [ref=f12e206]:
+                    - heading "Memory Devices" [level=3] [ref=f12e207]
+                    - generic [ref=f12e208]: 11 min read
+                - generic [ref=f12e214]: Start reading
+              - link "8 Canonical Forms & Standard Representations 8 min read Start reading" [ref=f12e218] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t8
+                - generic [ref=f12e219]:
+                  - generic [ref=f12e220]: "8"
+                  - generic [ref=f12e222]:
+                    - heading "Canonical Forms & Standard Representations" [level=3] [ref=f12e223]
+                    - generic [ref=f12e224]: 8 min read
+                - generic [ref=f12e230]: Start reading
+              - link "9 Exam Problem Workshop 3 min read Start reading" [ref=f12e234] [cursor=pointer]:
+                - /url: /courses/CSC215/topics/csc215-t9
+                - generic [ref=f12e235]:
+                  - generic [ref=f12e236]: "9"
+                  - generic [ref=f12e238]:
+                    - heading "Exam Problem Workshop" [level=3] [ref=f12e239]
+                    - generic [ref=f12e240]: 3 min read
+                - generic [ref=f12e246]: Start reading
+          - generic [ref=f12e250]:
+            - heading "Course Metadata" [level=3] [ref=f12e251]
+            - generic [ref=f12e252]:
+              - generic [ref=f12e253]:
+                - generic [ref=f12e254]: Level
+                - text: 200L
+              - generic [ref=f12e255]:
+                - generic [ref=f12e256]: Semester
+                - text: 2nd Semester
+              - generic [ref=f12e257]:
+                - generic [ref=f12e258]: Credit Units
+                - generic [ref=f12e259]: 3 Units
+              - generic [ref=f12e260]:
+                - generic [ref=f12e261]: Institution
+                - text: FUGUS

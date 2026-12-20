@@ -1,0 +1,275 @@
+- generic [ref=f7e7]:
+  - banner [ref=f7e8]:
+    - link "Euno dashboard" [ref=f7e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f7e10]: Euno
+    - navigation "Learning navigation" [ref=f7e11]:
+      - link "Back to course" [ref=f7e12] [cursor=pointer]:
+        - /url: /courses/COS201
+      - link "Dashboard" [ref=f7e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f7e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f7e15]:
+    - generic [ref=f7e19]:
+      - generic [ref=f7e20]:
+        - link "Back to COS201" [ref=f7e21] [cursor=pointer]:
+          - /url: /courses/COS201
+        - generic [ref=f7e25]:
+          - link "Open Learn session" [ref=f7e26] [cursor=pointer]:
+            - /url: /courses/COS201/topics/cos201-java-t13/learn
+          - button "Outline" [expanded] [ref=f7e27] [cursor=pointer]
+          - generic [ref=f7e31]: 2 min read
+          - generic "Note text size" [ref=f7e36]:
+            - button "Decrease note text size" [ref=f7e37] [cursor=pointer]: A-
+            - button "Increase note text size" [ref=f7e38] [cursor=pointer]: A+
+          - button "Search" [ref=f7e39] [cursor=pointer]
+          - link "Glossary" [ref=f7e44] [cursor=pointer]:
+            - /url: /glossary?originTopic=Recursion&originCourse=COS201&originTopicId=cos201-java-t13
+          - button "Export" [ref=f7e49] [cursor=pointer]
+      - generic [ref=f7e54]:
+        - complementary "Topic outline" [ref=f7e55]:
+          - generic [ref=f7e56]: In this lesson
+          - navigation "Lesson sections" [ref=f7e58]:
+            - link "A method that calls itself" [ref=f7e59] [cursor=pointer]:
+              - /url: "#topic-section-2"
+            - 'link "Example 1: factorial" [ref=f7e60] [cursor=pointer]':
+              - /url: "#topic-section-13"
+            - 'link "Example 2: reversing a string" [ref=f7e61] [cursor=pointer]':
+              - /url: "#topic-section-52"
+            - 'link "Example 3: Fibonacci" [ref=f7e62] [cursor=pointer]':
+              - /url: "#topic-section-65"
+            - link "Practice drills" [ref=f7e63] [cursor=pointer]:
+              - /url: "#topic-section-80"
+            - link "Check yourself" [ref=f7e64] [cursor=pointer]:
+              - /url: "#topic-section-91"
+          - generic [ref=f7e65]:
+            - generic [ref=f7e66]: 6 sections
+            - generic [ref=f7e67]: Read at your pace
+        - article [ref=f7e68]:
+          - generic [ref=f7e69]:
+            - generic [ref=f7e70]:
+              - generic [ref=f7e71]: COS201
+              - generic [ref=f7e72]: /Intro to Programming
+            - heading "Recursion" [level=1] [ref=f7e73]
+            - paragraph [ref=f7e74]: 2 minute read
+          - region "Study guide" [ref=f7e75]:
+            - generic [ref=f7e76]: A way into this topic
+          - generic [ref=f7e81]:
+            - heading "A method that calls itself" [level=2] [ref=f7e82]
+            - paragraph [ref=f7e83]:
+              - strong [ref=f7e84]: Recursion
+              - text: is a problem-solving technique where a method calls itself, directly or indirectly. Each call creates a new activation record on the stack with its own parameters and local variables.
+            - paragraph [ref=f7e85]: "A well-defined recursive method needs exactly two parts:"
+            - list [ref=f7e86]:
+              - listitem [ref=f7e87]:
+                - strong [ref=f7e88]: A base case
+                - text: — the stopping condition.
+              - listitem [ref=f7e89]:
+                - strong [ref=f7e90]: A recursive step
+                - text: — a call with an argument that is always
+                - emphasis [ref=f7e91]: closer
+                - text: to the base case.
+            - paragraph [ref=f7e92]:
+              - text: If either is missing or wrong, the calls never stop. In theory it runs forever; in practice the JVM throws a
+              - strong [ref=f7e93]: stack overflow
+              - text: error when the stack runs out.
+            - 'heading "Example 1: factorial" [level=2] [ref=f7e94]'
+            - paragraph [ref=f7e95]:
+              - generic [ref=f7e96]:
+                - math [ref=f7e98]:
+                  - generic [ref=f7e100]:
+                    - generic [ref=f7e101]: "n"
+                    - generic [ref=f7e102]: "!"
+                    - generic [ref=f7e103]: =
+                    - generic [ref=f7e104]:
+                      - generic [ref=f7e105]: "{"
+                      - generic [ref=f7e106]:
+                        - generic [ref=f7e107]:
+                          - generic [ref=f7e110]:
+                            - generic [ref=f7e111]: "n"
+                            - generic [ref=f7e112]: ⋅
+                            - generic [ref=f7e113]: (
+                            - generic [ref=f7e114]: "n"
+                            - generic [ref=f7e115]: −
+                            - generic [ref=f7e116]: "1"
+                            - generic [ref=f7e117]: )
+                            - generic [ref=f7e118]: "!"
+                          - generic [ref=f7e121]:
+                            - generic [ref=f7e122]: "n"
+                            - generic [ref=f7e123]: ">"
+                            - generic [ref=f7e124]: "0"
+                        - generic [ref=f7e125]:
+                          - generic [ref=f7e126]: "1"
+                          - generic [ref=f7e131]:
+                            - generic [ref=f7e132]: "n"
+                            - generic [ref=f7e133]: =
+                            - generic [ref=f7e134]: "0"
+                - generic [aria-hidden] [ref=f7e135]:
+                  - generic [ref=f7e136]: n! =
+                  - generic [ref=f7e138]:
+                    - generic [ref=f7e139]: "{"
+                    - generic [ref=f7e141]:
+                      - generic [ref=f7e145]:
+                        - generic [ref=f7e146]: n ⋅ (n − 1)!
+                        - generic [ref=f7e147]: "1"
+                      - generic [ref=f7e154]:
+                        - generic [ref=f7e155]: n > 0
+                        - generic [ref=f7e156]: n = 0
+            - generic [ref=f7e160]:
+              - generic [ref=f7e161]:
+                - generic [ref=f7e162]: java
+                - button "Copy code to clipboard" [ref=f7e163] [cursor=pointer]:
+                  - generic [ref=f7e167]: Copy
+              - code [ref=f7e169]: "public static long factorial(int n) { if (n == 0) return 1L; // base case else return n * factorial(n - 1); // recursive step }"
+            - paragraph [ref=f7e170]:
+              - text: Execution trace for
+              - code [ref=f7e171]: factorial(6)
+              - text: ":"
+            - generic [ref=f7e172]:
+              - generic [ref=f7e173]:
+                - generic [ref=f7e174]: code
+                - button "Copy code to clipboard" [ref=f7e175] [cursor=pointer]:
+                  - generic [ref=f7e179]: Copy
+              - code [ref=f7e181]: factorial(6) = 6 * factorial(5) = 6 * (5 * factorial(4)) = 6 * (5 * (4 * factorial(3))) = 6 * (5 * (4 * (3 * factorial(2)))) = 6 * (5 * (4 * (3 * (2 * factorial(1))))) = 6 * (5 * (4 * (3 * (2 * 1)))) = ... = 720
+            - paragraph [ref=f7e182]:
+              - text: The multiplications happen on the way
+              - emphasis [ref=f7e183]: back up
+              - text: after the base case returns.
+            - img "Diagram from the lesson" [ref=f7e184]:
+              - document [ref=f7e416]:
+                - generic [ref=f7e418]:
+                  - generic [ref=f7e419]:
+                    - paragraph [ref=f7e425]: 1 × 1 = 1
+                    - paragraph [ref=f7e431]: 2 × 1 = 2
+                    - paragraph [ref=f7e437]: 3 × 2 = 6
+                    - paragraph [ref=f7e443]: 4 × 6 = 24
+                  - generic [ref=f7e444]:
+                    - paragraph [ref=f7e451]: factorial(4)
+                    - paragraph [ref=f7e458]: factorial(3)
+                    - paragraph [ref=f7e465]: factorial(2)
+                    - paragraph [ref=f7e472]: factorial(1)
+                    - paragraph [ref=f7e479]: factorial(0) = 1
+                    - paragraph [ref=f7e486]: returns 1
+                    - paragraph [ref=f7e493]: returns 2
+                    - paragraph [ref=f7e500]: returns 6
+                    - paragraph [ref=f7e507]: returns 24
+            - 'heading "Example 2: reversing a string" [level=2] [ref=f7e278]'
+            - generic [ref=f7e279]:
+              - generic [ref=f7e280]:
+                - generic [ref=f7e281]: java
+                - button "Copy code to clipboard" [ref=f7e282] [cursor=pointer]:
+                  - generic [ref=f7e286]: Copy
+              - code [ref=f7e288]: "public void reverseString(String str, int i) { if (i < str.length()) { reverseString(str, i + 1); // recurse first System.out.print(str.charAt(i)); // print on the way back } }"
+            - paragraph [ref=f7e289]:
+              - text: For
+              - code [ref=f7e290]: "\"abc\""
+              - text: ", the recursion reaches the end before printing, so the characters print as"
+              - code [ref=f7e291]: cba
+              - text: .
+            - 'heading "Example 3: Fibonacci" [level=2] [ref=f7e292]'
+            - paragraph [ref=f7e293]:
+              - generic [ref=f7e294]:
+                - math [ref=f7e296]:
+                  - generic [ref=f7e298]:
+                    - generic [ref=f7e299]: f
+                    - generic [ref=f7e300]: i
+                    - generic [ref=f7e301]: b
+                    - generic [ref=f7e302]: (
+                    - generic [ref=f7e303]: "n"
+                    - generic [ref=f7e304]: )
+                    - generic [ref=f7e305]: =
+                    - generic [ref=f7e306]:
+                      - generic [ref=f7e307]: "{"
+                      - generic [ref=f7e308]:
+                        - generic [ref=f7e309]:
+                          - generic [ref=f7e312]:
+                            - generic [ref=f7e313]: f
+                            - generic [ref=f7e314]: i
+                            - generic [ref=f7e315]: b
+                            - generic [ref=f7e316]: (
+                            - generic [ref=f7e317]: "n"
+                            - generic [ref=f7e318]: −
+                            - generic [ref=f7e319]: "1"
+                            - generic [ref=f7e320]: )
+                            - generic [ref=f7e321]: +
+                            - generic [ref=f7e322]: f
+                            - generic [ref=f7e323]: i
+                            - generic [ref=f7e324]: b
+                            - generic [ref=f7e325]: (
+                            - generic [ref=f7e326]: "n"
+                            - generic [ref=f7e327]: −
+                            - generic [ref=f7e328]: "2"
+                            - generic [ref=f7e329]: )
+                          - generic [ref=f7e332]:
+                            - generic [ref=f7e333]: "n"
+                            - generic [ref=f7e334]: ≥
+                            - generic [ref=f7e335]: "2"
+                        - generic [ref=f7e336]:
+                          - generic [ref=f7e337]: "1"
+                          - generic [ref=f7e342]:
+                            - generic [ref=f7e343]: "n"
+                            - generic [ref=f7e344]: <
+                            - generic [ref=f7e345]: "2"
+                - generic [aria-hidden] [ref=f7e346]:
+                  - generic [ref=f7e347]: fib(n) =
+                  - generic [ref=f7e349]:
+                    - generic [ref=f7e350]: "{"
+                    - generic [ref=f7e352]:
+                      - generic [ref=f7e356]:
+                        - generic [ref=f7e357]: fib(n − 1) + fib(n − 2)
+                        - generic [ref=f7e358]: "1"
+                      - generic [ref=f7e365]:
+                        - generic [ref=f7e366]: n ≥ 2
+                        - generic [ref=f7e367]: n < 2
+            - generic [ref=f7e371]:
+              - generic [ref=f7e372]:
+                - generic [ref=f7e373]: java
+                - button "Copy code to clipboard" [ref=f7e374] [cursor=pointer]:
+                  - generic [ref=f7e378]: Copy
+              - code [ref=f7e380]: "public static long fibonacci(int n) { if (n < 2) return 1L; else return fibonacci(n - 1) + fibonacci(n - 2); }"
+            - paragraph [ref=f7e381]:
+              - text: The call tree for
+              - code [ref=f7e382]: fibonacci(4)
+              - text: computes
+              - code [ref=f7e383]: fibonacci(2)
+              - text: more than once. This naive version is exponential; memoization or iteration fixes it.
+            - heading "Practice drills" [level=2] [ref=f7e384]
+            - paragraph [ref=f7e385]: "Write recursive methods for:"
+            - list [ref=f7e386]:
+              - listitem [ref=f7e387]:
+                - code [ref=f7e388]: sumUpTo(n)
+                - text: → sum of 1..n.
+              - listitem [ref=f7e389]:
+                - code [ref=f7e390]: multiply(x, y)
+                - text: → x·y using repeated addition only.
+              - listitem [ref=f7e391]:
+                - code [ref=f7e392]: decimalToBinary(n)
+                - text: → print the binary form of n.
+              - listitem [ref=f7e393]:
+                - code [ref=f7e394]: isPalindrome(str)
+                - text: → true if the string reads the same both ways (
+                - code [ref=f7e395]: eye
+                - text: ","
+                - code [ref=f7e396]: radar
+                - text: ","
+                - code [ref=f7e397]: "202"
+                - text: ).
+            - paragraph [ref=f7e398]: "Hint for 4: compare the first and last characters, then recurse on the substring without them."
+            - heading "Check yourself" [level=2] [ref=f7e399]
+            - list [ref=f7e400]:
+              - listitem [ref=f7e401]: What two parts must every recursive method have?
+              - listitem [ref=f7e402]:
+                - text: Why does
+                - code [ref=f7e403]: factorial
+                - text: multiply on the way back rather than the way down?
+              - listitem [ref=f7e404]:
+                - text: Draw the call tree for
+                - code [ref=f7e405]: fibonacci(4)
+                - text: . How many calls are made?
+              - listitem [ref=f7e406]: What causes a stack overflow?
+          - generic [ref=f7e407]:
+            - link "Back to course topics" [ref=f7e408] [cursor=pointer]:
+              - /url: /courses/COS201
+            - link "Continue Learn session" [ref=f7e412] [cursor=pointer]:
+              - /url: /courses/COS201/topics/cos201-java-t13/learn

@@ -1,0 +1,83 @@
+- generic [ref=f23e6]:
+  - link "Skip to main content" [ref=f23e7] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f23e8]:
+    - link "StudyFlow home" [ref=f23e10] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f23e11]:
+        - strong [ref=f23e12]: Study
+        - emphasis [ref=f23e13]: Flow
+    - navigation "Primary" [ref=f23e14]:
+      - generic [ref=f23e15]:
+        - paragraph [ref=f23e16]: Study
+        - link "Dashboard" [ref=f23e17] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f23e22] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f23e26] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f23e31] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f23e36]:
+        - paragraph [ref=f23e37]: Tools
+        - link "AI Tutor AI" [ref=f23e38] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f23e42]: AI Tutor
+          - generic [ref=f23e43]: AI
+        - link "Calendar" [ref=f23e44] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f23e48] [cursor=pointer]:
+          - /url: /progress
+      - generic [ref=f23e52]:
+        - paragraph [ref=f23e53]: Account
+        - link "Settings" [ref=f23e54] [cursor=pointer]:
+          - /url: /settings
+        - link "Help & Support" [ref=f23e59] [cursor=pointer]:
+          - /url: /help
+    - generic [ref=f23e65]:
+      - generic [aria-hidden] [ref=f23e66]: A
+      - generic [ref=f23e67]:
+        - strong [ref=f23e68]: admin2
+        - generic [ref=f23e69]: Student workspace
+  - generic [ref=f23e70]:
+    - banner [ref=f23e71]:
+      - generic [ref=f23e73]:
+        - paragraph [ref=f23e74]: Good afternoon, admin2
+        - heading "Notes" [level=1] [ref=f23e75]
+      - generic [ref=f23e76]:
+        - button "Search" [ref=f23e77] [cursor=pointer]:
+          - generic [ref=f23e81]: Search anything...
+          - generic [ref=f23e82]: Ctrl K
+        - button "Switch to light theme" [ref=f23e83] [cursor=pointer]
+        - button "Notifications (4)" [ref=f23e91] [cursor=pointer]:
+          - generic [ref=f23e95]: "4"
+        - link "Ask AI Tutor" [ref=f23e96] [cursor=pointer]:
+          - /url: /chat
+        - button "Account menu" [ref=f23e101] [cursor=pointer]: A
+    - main [ref=f23e102]:
+      - generic [ref=f23e103]:
+        - generic [ref=f23e104]:
+          - paragraph [ref=f23e105]: Your library
+          - heading "Notes" [level=1] [ref=f23e106]
+          - paragraph [ref=f23e107]: Everything you have read, organised by course.
+        - generic [ref=f23e108]:
+          - complementary [ref=f23e109]:
+            - generic [ref=f23e110]:
+              - heading "Your notes" [level=2] [ref=f23e111]
+              - generic [ref=f23e112]: "0"
+            - textbox "Search notes" [ref=f23e117]:
+              - /placeholder: Search your notes...
+            - button "All notes 0" [ref=f23e118] [cursor=pointer]:
+              - generic [ref=f23e122]: All notes
+              - generic [ref=f23e123]: "0"
+            - generic [ref=f23e124]:
+              - paragraph [ref=f23e125]: Quick actions
+              - link "Browse courses" [ref=f23e126] [cursor=pointer]:
+                - /url: /courses
+              - link "Open glossary" [ref=f23e129] [cursor=pointer]:
+                - /url: /glossary
+          - generic [ref=f23e133]:
+            - heading "No notes here yet" [level=2] [ref=f23e137]
+            - paragraph [ref=f23e138]: Open a course topic to start building your library.
+            - link "Browse courses" [ref=f23e139] [cursor=pointer]:
+              - /url: /courses

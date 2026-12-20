@@ -1,0 +1,133 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - link "StudyFlow home" [ref=f1e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e7]:
+          - text: Study
+          - emphasis [ref=f1e8]: Flow
+      - navigation "Page navigation" [ref=f1e9]:
+        - link "Home" [ref=f1e10] [cursor=pointer]:
+          - /url: "#top"
+        - link "Courses" [ref=f1e11] [cursor=pointer]:
+          - /url: /courses
+        - link "Features" [ref=f1e12] [cursor=pointer]:
+          - /url: "#features"
+        - link "How it works" [ref=f1e13] [cursor=pointer]:
+          - /url: "#learning"
+      - link "Get started" [ref=f1e14] [cursor=pointer]:
+        - /url: /register
+  - main [ref=f1e18]:
+    - region "Learn Smarter. Not Harder." [ref=f1e19]:
+      - generic [ref=f1e20]:
+        - generic [ref=f1e21]:
+          - paragraph [ref=f1e22]: Smarter learning, better results
+          - heading "Learn Smarter. Not Harder." [level=1] [ref=f1e24]: Learn Smarter.Not Harder.
+          - paragraph [ref=f1e25]: StudyFlow is an adaptive learning workspace that teaches you, tests your understanding, and helps you study more effectively.
+          - generic [ref=f1e26]:
+            - link "Start learning" [ref=f1e27] [cursor=pointer]:
+              - /url: /register
+            - link "Watch demo" [ref=f1e31] [cursor=pointer]:
+              - /url: "#learning"
+        - navigation "StudyFlow learning tools" [ref=f1e35]:
+          - link "Course materials" [ref=f1e36] [cursor=pointer]:
+            - /url: /courses
+          - link "Structured notes" [ref=f1e40] [cursor=pointer]:
+            - /url: /notes
+          - link "Guided lessons" [ref=f1e45] [cursor=pointer]:
+            - /url: /courses
+          - link "Course glossary" [ref=f1e51] [cursor=pointer]:
+            - /url: /glossary
+          - link "AI tutor" [ref=f1e56] [cursor=pointer]:
+            - /url: /chat
+    - region "A learning experience that adapts to you." [ref=f1e66]:
+      - generic [ref=f1e67]:
+        - generic "Preview of an interactive StudyFlow lesson" [ref=f1e68]:
+          - generic [ref=f1e69]:
+            - generic [ref=f1e70]:
+              - generic [ref=f1e71]:
+                - text: Study
+                - emphasis [ref=f1e72]: Flow
+              - generic [ref=f1e73]: Lesson preview
+            - generic [ref=f1e74]:
+              - generic [ref=f1e75]: CSC 215
+              - heading "Propositional logic" [level=3] [ref=f1e76]
+              - paragraph [ref=f1e77]: A short example of how a guided lesson works.
+            - generic [ref=f1e78]:
+              - generic [ref=f1e83]:
+                - strong [ref=f1e84]: Let's explore an idea
+                - paragraph [ref=f1e85]: A logical proposition is a statement that can be either true or false. "The sky is blue" is a proposition.
+              - generic [ref=f1e92]:
+                - strong [ref=f1e93]: Quick check
+                - paragraph [ref=f1e94]: Is the following a proposition?
+                - blockquote [ref=f1e95]: "\"Read this sentence.\""
+                - generic [ref=f1e96]:
+                  - button "Yes, it is" [ref=f1e97] [cursor=pointer]
+                  - button "No, it's not" [ref=f1e98] [cursor=pointer]
+        - generic [ref=f1e99]:
+          - paragraph [ref=f1e100]: Adaptive learning
+          - heading "A learning experience that adapts to you." [level=2] [ref=f1e101]
+          - paragraph [ref=f1e102]: Get more than questions. StudyFlow introduces a concept, asks follow-up questions based on your answers, and fills the gaps step by step.
+          - list [ref=f1e103]:
+            - listitem [ref=f1e104]: Interactive lessons, not just quizzes
+            - listitem [ref=f1e107]: Explanations after every answer
+            - listitem [ref=f1e110]: Pick up where you left off
+          - link "Explore your courses" [ref=f1e113] [cursor=pointer]:
+            - /url: /courses
+    - region "Everything you need for academic success." [ref=f1e114]:
+      - generic [ref=f1e115]:
+        - generic [ref=f1e116]:
+          - paragraph [ref=f1e117]: More than a study app
+          - heading "Everything you need for academic success." [level=2] [ref=f1e118]
+          - paragraph [ref=f1e119]: From organised notes to AI-powered tutoring, the tools work together.
+        - generic [ref=f1e120]:
+          - link [ref=f1e121] [cursor=pointer]:
+            - /url: /courses
+            - heading "My courses" [level=3] [ref=f1e124]
+            - paragraph [ref=f1e125]: Your enrolled courses and their full topic libraries.
+          - link [ref=f1e126] [cursor=pointer]:
+            - /url: /notes
+            - heading "Structured notes" [level=3] [ref=f1e130]
+            - paragraph [ref=f1e131]: Clear, written explanations you can revisit anytime.
+          - link [ref=f1e132] [cursor=pointer]:
+            - /url: /chat
+            - heading "AI tutor" [level=3] [ref=f1e141]
+            - paragraph [ref=f1e142]: Ask questions and work through problems step by step.
+          - link [ref=f1e143] [cursor=pointer]:
+            - /url: /glossary
+            - heading "Course glossary" [level=3] [ref=f1e147]
+            - paragraph [ref=f1e148]: Definitions for the terms you meet in your reading.
+          - link [ref=f1e149] [cursor=pointer]:
+            - /url: /calendar
+            - heading "Calendar" [level=3] [ref=f1e152]
+            - paragraph [ref=f1e153]: Keep important academic dates in view.
+          - link [ref=f1e154] [cursor=pointer]:
+            - /url: /progress
+            - heading "Progress" [level=3] [ref=f1e157]
+            - paragraph [ref=f1e158]: See what you have finished and what is left.
+    - region "Ready to transform your study journey?" [ref=f1e159]:
+      - generic [ref=f1e160]:
+        - generic [ref=f1e161]:
+          - heading "Ready to transform your study journey?" [level=2] [ref=f1e162]
+          - paragraph [ref=f1e163]: Create an account to open your courses, notes, and study tools.
+        - link "Get started free" [ref=f1e164] [cursor=pointer]:
+          - /url: /register
+  - contentinfo [ref=f1e168]:
+    - generic [ref=f1e169]:
+      - link "StudyFlow home" [ref=f1e170] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e171]:
+          - text: Study
+          - emphasis [ref=f1e172]: Flow
+      - navigation "Footer navigation" [ref=f1e173]:
+        - link "Home" [ref=f1e174] [cursor=pointer]:
+          - /url: "#top"
+        - link "Features" [ref=f1e175] [cursor=pointer]:
+          - /url: "#features"
+        - link "Courses" [ref=f1e176] [cursor=pointer]:
+          - /url: /courses
+        - link "How it works" [ref=f1e177] [cursor=pointer]:
+          - /url: "#learning"
+        - link "Sign in" [ref=f1e178] [cursor=pointer]:
+          - /url: /login
+    - generic [ref=f1e179]: © 2026 StudyFlow. All rights reserved.

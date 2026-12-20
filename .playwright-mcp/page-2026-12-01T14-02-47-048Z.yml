@@ -1,0 +1,157 @@
+- generic [ref=f1e7]:
+  - banner [ref=f1e8]:
+    - link "StudyFlow dashboard" [ref=f1e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f1e10]:
+        - strong [ref=f1e11]: Study
+        - emphasis [ref=f1e12]: Flow
+    - navigation "Learning navigation" [ref=f1e13]:
+      - link "Back to course" [ref=f1e14] [cursor=pointer]:
+        - /url: /courses/MTH201
+      - link "Dashboard" [ref=f1e15] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f1e16] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f1e17]:
+    - generic [ref=f1e18]:
+      - generic [ref=f1e19]:
+        - link "MTH201" [ref=f1e20] [cursor=pointer]:
+          - /url: /courses/MTH201
+        - heading "Real-valued Functions of a Real Variable" [level=1] [ref=f1e24]
+        - paragraph [ref=f1e25]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f1e26] [cursor=pointer]:
+          - /url: /courses/MTH201/topics/mth201-t1/notes
+      - region "Guided learning session" [ref=f1e235]:
+        - generic [ref=f1e236]:
+          - article [ref=f1e237]:
+            - generic [ref=f1e238]: StudyFlow lesson
+            - 'heading "Breaking it down: one input cannot go to two outputs" [level=2] [ref=f1e1243]'
+            - paragraph [ref=f1e1391]:
+              - text: Let's slow down. The only rule a function must follow is
+              - strong [ref=f1e1392]: one output per allowed input
+              - text: . Picture inputs on the left and outputs on the right with arrows. A single input on the left is allowed to have only one arrow out.
+            - generic [ref=f1e242]:
+              - generic [ref=f1e1247]:
+                - heading "Two outputs from one input breaks it" [level=3] [ref=f1e1248]
+                - paragraph [ref=f1e1394]:
+                  - text: If input
+                  - generic [ref=f1e1395]:
+                    - math [ref=f1e1397]:
+                      - generic [ref=f1e1398]: "4"
+                    - generic [ref=f1e1402]: "4"
+                  - text: has arrows to both
+                  - generic [ref=f1e1403]:
+                    - math [ref=f1e1405]:
+                      - generic [ref=f1e1406]: "6"
+                    - generic [ref=f1e1410]: "6"
+                  - text: and
+                  - generic [ref=f1e1411]:
+                    - math [ref=f1e1413]:
+                      - generic [ref=f1e1414]: "9"
+                    - generic [ref=f1e1418]: "9"
+                  - text: ", then"
+                  - generic [ref=f1e1419]:
+                    - math [ref=f1e1421]:
+                      - generic [ref=f1e1422]: "4"
+                    - generic [ref=f1e1426]: "4"
+                  - text: has two outputs, so the rule is not a function.
+              - generic [ref=f1e1283]:
+                - heading "Two inputs to one output is fine" [level=3] [ref=f1e1284]
+                - paragraph [ref=f1e1428]:
+                  - text: Different inputs pointing to the
+                  - emphasis [ref=f1e1429]: same
+                  - text: "output is allowed: e.g."
+                  - generic [ref=f1e1430]:
+                    - math [ref=f1e1432]:
+                      - generic [ref=f1e1433]: "2"
+                    - generic [ref=f1e1437]: "2"
+                  - text: and
+                  - generic [ref=f1e1438]:
+                    - math [ref=f1e1440]:
+                      - generic [ref=f1e1442]:
+                        - generic [ref=f1e1443]: −
+                        - generic [ref=f1e1444]: "2"
+                    - generic [ref=f1e1446]: −2
+                  - text: both map to
+                  - generic [ref=f1e1447]:
+                    - math [ref=f1e1449]:
+                      - generic [ref=f1e1450]: "4"
+                    - generic [ref=f1e1454]: "4"
+                  - text: under squaring.
+            - generic [ref=f1e444]:
+              - generic [ref=f1e445]: Let’s work through an example
+              - paragraph [ref=f1e1456]:
+                - text: "Tracing one input:"
+                - generic [ref=f1e1457]:
+                  - math [ref=f1e1459]:
+                    - generic [ref=f1e1461]:
+                      - generic [ref=f1e1462]: "4"
+                      - generic [ref=f1e1463]: →
+                      - generic [ref=f1e1464]: "6"
+                  - generic [aria-hidden] [ref=f1e1465]:
+                    - generic [ref=f1e1466]: 4 →
+                    - generic [ref=f1e1467]: "6"
+                - text: and
+                - generic [ref=f1e1468]:
+                  - math [ref=f1e1470]:
+                    - generic [ref=f1e1472]:
+                      - generic [ref=f1e1473]: "4"
+                      - generic [ref=f1e1474]: →
+                      - generic [ref=f1e1475]: "9"
+                  - generic [aria-hidden] [ref=f1e1476]:
+                    - generic [ref=f1e1477]: 4 →
+                    - generic [ref=f1e1478]: "9"
+                - text: means two outputs for one input — not a function. But
+                - generic [ref=f1e1479]:
+                  - math [ref=f1e1481]:
+                    - generic [ref=f1e1483]:
+                      - generic [ref=f1e1484]: "2"
+                      - generic [ref=f1e1485]: →
+                      - generic [ref=f1e1486]: "4"
+                  - generic [aria-hidden] [ref=f1e1487]:
+                    - generic [ref=f1e1488]: 2 →
+                    - generic [ref=f1e1489]: "4"
+                - text: and
+                - generic [ref=f1e1490]:
+                  - math [ref=f1e1492]:
+                    - generic [ref=f1e1494]:
+                      - generic [ref=f1e1495]: −
+                      - generic [ref=f1e1496]: "2"
+                      - generic [ref=f1e1497]: →
+                      - generic [ref=f1e1498]: "4"
+                  - generic [aria-hidden] [ref=f1e1499]:
+                    - generic [ref=f1e1500]: −2 →
+                    - generic [ref=f1e1501]: "4"
+                - text: is fine.
+            - generic "Key terms" [ref=f1e528]:
+              - generic [ref=f1e529]: Don’t understand a keyword?
+              - list [ref=f1e530]:
+                - listitem [ref=f1e531]:
+                  - paragraph [ref=f1e1502]:
+                    - button "Function" [ref=f1e1503] [cursor=pointer]
+                - listitem [ref=f1e547]:
+                  - paragraph [ref=f1e1504]:
+                    - button "Input" [ref=f1e1505] [cursor=pointer]
+                - listitem [ref=f1e551]:
+                  - paragraph [ref=f1e1506]:
+                    - button "Output" [ref=f1e1507] [cursor=pointer]
+                - listitem [ref=f1e555]:
+                  - paragraph [ref=f1e1508]:
+                    - button "Mapping" [ref=f1e1509] [cursor=pointer]
+                - listitem [ref=f1e1368]:
+                  - paragraph [ref=f1e1510]:
+                    - button "Relation" [ref=f1e1511] [cursor=pointer]
+          - article [ref=f1e559]:
+            - generic [ref=f1e560]: Your turn
+            - generic [ref=f1e1372]: Follow-up check
+            - heading [level=3] [ref=f1e1373]:
+              - paragraph [ref=f1e1513]: A rule sends input 5 to output 8 only. Could it still fail to be a function?
+            - generic [ref=f1e1376]:
+              - group "Choose the reasoning that best answers the question" [ref=f1e1377]:
+                - generic [ref=f1e1379] [cursor=pointer]:
+                  - radio "No. If one input has only one output, the one-output rule is satisfied." [ref=f1e1380]
+                  - paragraph [ref=f1e1515]: No. If one input has only one output, the one-output rule is satisfied.
+                - generic [ref=f1e1384] [cursor=pointer]:
+                  - radio "Yes, because another input also mapping to 8 would break it." [checked] [active] [ref=f1e1385]
+                  - paragraph [ref=f1e1517]: Yes, because another input also mapping to 8 would break it.
+              - button "Check my reasoning" [ref=f1e1389] [cursor=pointer]

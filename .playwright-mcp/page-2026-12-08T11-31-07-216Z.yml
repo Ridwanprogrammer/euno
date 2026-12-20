@@ -1,0 +1,248 @@
+- generic [ref=f15e7]:
+  - banner [ref=f15e8]:
+    - link "Euno dashboard" [ref=f15e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f15e10]: Euno
+    - navigation "Learning navigation" [ref=f15e11]:
+      - link "Back to course" [ref=f15e12] [cursor=pointer]:
+        - /url: /courses/CSC215
+      - link "Dashboard" [ref=f15e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f15e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f15e15]:
+    - generic [ref=f15e16]:
+      - generic [ref=f15e17]:
+        - link "CSC215" [ref=f15e18] [cursor=pointer]:
+          - /url: /courses/CSC215
+        - heading "Number Systems and Codes" [level=1] [ref=f15e22]
+        - paragraph [ref=f15e23]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f15e24] [cursor=pointer]:
+          - /url: /courses/CSC215/topics/csc215-t1/notes
+      - navigation "Lesson path" [ref=f15e25]:
+        - list [ref=f15e27]:
+          - listitem [ref=f15e28]:
+            - generic [ref=f15e29]:
+              - generic [aria-hidden] [ref=f15e30]: "1"
+              - generic [ref=f15e31]:
+                - text: "Foundation: every digit has a place value"
+                - generic [ref=f15e32]: (current section)
+          - listitem [ref=f15e33]:
+            - generic [ref=f15e34]:
+              - generic [aria-hidden] [ref=f15e35]: "2"
+              - generic [ref=f15e36]:
+                - text: The same value, written in different bases
+                - generic [ref=f15e37]: (upcoming section)
+          - listitem [ref=f15e38]:
+            - generic [ref=f15e39]:
+              - generic [aria-hidden] [ref=f15e40]: "3"
+              - generic [ref=f15e41]:
+                - text: Convert by dividing whole numbers and multiplying fractions
+                - generic [ref=f15e42]: (upcoming section)
+          - listitem [ref=f15e43]:
+            - generic [ref=f15e44]:
+              - generic [aria-hidden] [ref=f15e45]: "4"
+              - generic [ref=f15e46]:
+                - text: Group bits to switch bases quickly
+                - generic [ref=f15e47]: (upcoming section)
+          - listitem [ref=f15e48]:
+            - generic [ref=f15e49]:
+              - generic [aria-hidden] [ref=f15e50]: "5"
+              - generic [ref=f15e51]:
+                - text: A bit pattern alone does not say whether it is negative
+                - generic [ref=f15e52]: (upcoming section)
+          - listitem [ref=f15e53]:
+            - generic [ref=f15e54]:
+              - generic [aria-hidden] [ref=f15e55]: "6"
+              - generic [ref=f15e56]:
+                - text: BCD stores decimal digits, not the binary value
+                - generic [ref=f15e57]: (upcoming section)
+      - region "Foundational introduction" [ref=f15e58]:
+        - generic [ref=f15e59]:
+          - article [ref=f15e60]:
+            - generic [ref=f15e61]: Foundation
+            - 'heading "Foundation: every digit has a place value" [level=2] [ref=f15e62]'
+            - paragraph [ref=f15e64]: A number is not its digits; the base gives each position its weight. Once you can read a number by its place values, every conversion becomes bookkeeping rather than guesswork.
+            - generic [ref=f15e65]:
+              - generic [ref=f15e66]:
+                - heading "Read a number from its positions" [level=3] [ref=f15e67]
+                - paragraph [ref=f15e69]:
+                  - text: In base
+                  - generic [ref=f15e70]:
+                    - math [ref=f15e72]:
+                      - generic [ref=f15e73]: b
+                    - generic [ref=f15e77]: b
+                  - text: ","
+                  - generic [ref=f15e78]:
+                    - math [ref=f15e80]:
+                      - generic [ref=f15e82]:
+                        - generic [ref=f15e83]: (
+                        - generic [ref=f15e84]:
+                          - generic [ref=f15e85]: d
+                          - generic [ref=f15e86]: "n"
+                        - generic [ref=f15e87]:
+                          - generic [ref=f15e88]: d
+                          - generic [ref=f15e89]:
+                            - generic [ref=f15e90]: "n"
+                            - generic [ref=f15e91]: −
+                            - generic [ref=f15e92]: "1"
+                        - generic [ref=f15e93]: …
+                        - generic [ref=f15e94]:
+                          - generic [ref=f15e95]: d
+                          - generic [ref=f15e96]: "0"
+                        - generic [ref=f15e97]:
+                          - generic [ref=f15e98]: )
+                          - generic [ref=f15e99]: b
+                        - generic [ref=f15e100]: =
+                        - generic [ref=f15e101]:
+                          - generic [ref=f15e102]: d
+                          - generic [ref=f15e103]: "n"
+                        - generic [ref=f15e104]:
+                          - generic [ref=f15e105]: b
+                          - generic [ref=f15e106]: "n"
+                        - generic [ref=f15e107]: +
+                        - generic [ref=f15e108]:
+                          - generic [ref=f15e109]: d
+                          - generic [ref=f15e110]:
+                            - generic [ref=f15e111]: "n"
+                            - generic [ref=f15e112]: −
+                            - generic [ref=f15e113]: "1"
+                        - generic [ref=f15e114]:
+                          - generic [ref=f15e115]: b
+                          - generic [ref=f15e116]:
+                            - generic [ref=f15e117]: "n"
+                            - generic [ref=f15e118]: −
+                            - generic [ref=f15e119]: "1"
+                        - generic [ref=f15e120]: +
+                        - generic [ref=f15e121]: ⋯
+                        - generic [ref=f15e122]: +
+                        - generic [ref=f15e123]:
+                          - generic [ref=f15e124]: d
+                          - generic [ref=f15e125]: "0"
+                        - generic [ref=f15e126]:
+                          - generic [ref=f15e127]: b
+                          - generic [ref=f15e128]: "0"
+                    - generic [aria-hidden] [ref=f15e129]:
+                      - generic [ref=f15e130]:
+                        - text: (
+                        - generic [ref=f15e131]:
+                          - text: d
+                          - generic [ref=f15e132]: "n"
+                        - generic [ref=f15e140]:
+                          - text: d
+                          - generic [ref=f15e141]: n−1
+                        - text: …
+                        - generic [ref=f15e150]:
+                          - text: d
+                          - generic [ref=f15e151]: "0"
+                        - generic [ref=f15e159]:
+                          - text: )
+                          - generic [ref=f15e160]: b
+                        - text: =
+                      - generic [ref=f15e168]:
+                        - generic [ref=f15e169]:
+                          - text: d
+                          - generic [ref=f15e170]: "n"
+                        - generic [ref=f15e178]:
+                          - text: b
+                          - generic [ref=f15e179]: "n"
+                        - text: +
+                      - generic [ref=f15e184]:
+                        - generic [ref=f15e185]:
+                          - text: d
+                          - generic [ref=f15e186]: n−1
+                        - generic [ref=f15e195]:
+                          - text: b
+                          - generic [ref=f15e196]: n−1
+                        - text: +
+                      - generic [ref=f15e202]: ⋯ +
+                      - generic [ref=f15e203]:
+                        - generic [ref=f15e204]:
+                          - text: d
+                          - generic [ref=f15e205]: "0"
+                        - generic [ref=f15e213]:
+                          - text: b
+                          - generic [ref=f15e214]: "0"
+                  - text: ". The subscript names the base: binary is base 2, octal base 8, decimal base 10, hexadecimal base 16."
+              - generic [ref=f15e219]:
+                - heading "The names you will reuse" [level=3] [ref=f15e220]
+                - paragraph [ref=f15e222]:
+                  - text: A binary digit is a
+                  - strong [ref=f15e223]: bit
+                  - text: ; a group of eight bits is a
+                  - strong [ref=f15e224]: byte
+                  - text: . Hexadecimal needs sixteen symbols, so it uses
+                  - generic [ref=f15e225]:
+                    - math [ref=f15e227]:
+                      - generic [ref=f15e228]: "0"
+                    - generic [ref=f15e232]: "0"
+                  - text: –
+                  - generic [ref=f15e233]:
+                    - math [ref=f15e235]:
+                      - generic [ref=f15e236]: "9"
+                    - generic [ref=f15e240]: "9"
+                  - text: and
+                  - generic [ref=f15e241]:
+                    - math [ref=f15e243]:
+                      - generic [ref=f15e244]: A
+                    - generic [ref=f15e248]: A
+                  - text: –
+                  - generic [ref=f15e249]:
+                    - math [ref=f15e251]:
+                      - generic [ref=f15e252]: F
+                    - generic [ref=f15e256]: F
+                  - text: for ten through fifteen.
+            - figure "One value, four spellings" [ref=f15e257]:
+              - generic [ref=f15e259]:
+                - generic [ref=f15e260]:
+                  - generic [ref=f15e261]: Decimal
+                  - paragraph [ref=f15e263]:
+                    - generic [ref=f15e264]:
+                      - math [ref=f15e266]:
+                        - generic [ref=f15e269]:
+                          - generic [ref=f15e270]: "13"
+                          - generic [ref=f15e271]: "10"
+                      - generic [ref=f15e273]:
+                        - text: "1"
+                        - generic [ref=f15e274]:
+                          - text: "3"
+                          - generic [ref=f15e275]: "10"
+                - generic [ref=f15e284]:
+                  - generic [ref=f15e285]: Binary
+                  - paragraph [ref=f15e287]:
+                    - generic [ref=f15e288]:
+                      - math [ref=f15e290]:
+                        - generic [ref=f15e293]:
+                          - generic [ref=f15e294]: "1101"
+                          - generic [ref=f15e295]: "2"
+                      - generic [ref=f15e297]:
+                        - text: "110"
+                        - generic [ref=f15e298]:
+                          - text: "1"
+                          - generic [ref=f15e299]: "2"
+                - generic [ref=f15e307]:
+                  - generic [ref=f15e308]: Octal
+                  - paragraph [ref=f15e310]:
+                    - generic [ref=f15e311]:
+                      - math [ref=f15e313]:
+                        - generic [ref=f15e316]:
+                          - generic [ref=f15e317]: "15"
+                          - generic [ref=f15e318]: "8"
+                      - generic [ref=f15e320]:
+                        - text: "1"
+                        - generic [ref=f15e321]:
+                          - text: "5"
+                          - generic [ref=f15e322]: "8"
+                - generic [ref=f15e330]:
+                  - generic [ref=f15e331]: Hexadecimal
+                  - paragraph [ref=f15e333]:
+                    - generic [ref=f15e334]:
+                      - math [ref=f15e336]:
+                        - generic [ref=f15e339]:
+                          - generic [ref=f15e340]: D
+                          - generic [ref=f15e341]: "16"
+                      - generic [ref=f15e344]:
+                        - text: D
+                        - generic [ref=f15e345]: "16"
+          - paragraph [ref=f15e354]: Take your time — nothing to answer here. Continue when you’re ready.
+          - button "Continue" [ref=f15e355] [cursor=pointer]

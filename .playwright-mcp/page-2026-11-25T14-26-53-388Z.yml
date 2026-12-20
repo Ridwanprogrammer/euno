@@ -1,0 +1,43 @@
+- generic [ref=f7e2]:
+  - link "Skip to main content" [ref=f7e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f7e7]:
+    - complementary "Main navigation" [ref=f7e8]:
+      - link "StudyFlow home" [ref=f7e10] [cursor=pointer]:
+        - /url: /dashboard
+        - img "StudyFlow Logo" [ref=f7e11]
+        - generic [ref=f7e12]: StudyFlow
+      - navigation "Main navigation" [ref=f7e13]:
+        - link "Dashboard" [ref=f7e14] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f7e20] [cursor=pointer]:
+          - /url: /courses
+        - link "Global Glossary" [ref=f7e25] [cursor=pointer]:
+          - /url: /glossary
+        - link "AI Tutor Chat AI" [ref=f7e31] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f7e32]: AI Tutor Chat
+          - generic [ref=f7e37]: AI
+        - link "Semester Calendar" [ref=f7e38] [cursor=pointer]:
+          - /url: /calendar
+      - generic [ref=f7e44]:
+        - generic [ref=f7e45]: FUGUS · 200 Level
+        - paragraph [ref=f7e46]: 200L · B.Sc Computer Science
+        - paragraph [ref=f7e47]: Second Semester Workspace
+    - generic [ref=f7e48]:
+      - banner [ref=f7e49]:
+        - generic [ref=f7e51]:
+          - heading "Enrolled Courses" [level=1] [ref=f7e52]
+          - paragraph [ref=f7e53]: B.Sc Computer Science · Course Catalog & Notes
+        - generic [ref=f7e54]:
+          - button "Quick Search" [ref=f7e56] [cursor=pointer]:
+            - generic [ref=f7e60]: Search notes & terms...
+            - generic [ref=f7e61]: Ctrl+K
+          - button "Open notifications" [ref=f7e64]:
+            - generic [ref=f7e68]: "5"
+          - link "✦ Ask AI Tutor" [ref=f7e69] [cursor=pointer]:
+            - /url: /chat
+            - generic [ref=f7e70]: ✦
+            - generic [ref=f7e71]: Ask AI Tutor
+          - button "Open account menu" [ref=f7e74] [cursor=pointer]: A
+      - main [ref=f7e75]

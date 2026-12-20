@@ -1,0 +1,108 @@
+- generic [ref=f16e7]:
+  - banner [ref=f16e8]:
+    - link "StudyFlow dashboard" [ref=f16e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f16e10]:
+        - strong [ref=f16e11]: Study
+        - emphasis [ref=f16e12]: Flow
+    - navigation "Learning navigation" [ref=f16e13]:
+      - link "Back to course" [ref=f16e14] [cursor=pointer]:
+        - /url: /courses/COS201
+      - link "Dashboard" [ref=f16e15] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f16e16] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f16e17]:
+    - generic [ref=f16e19]:
+      - generic [ref=f16e20]:
+        - link "Back to COS201" [ref=f16e21] [cursor=pointer]:
+          - /url: /courses/COS201
+        - generic [ref=f16e25]:
+          - link "Open Learn session" [ref=f16e26] [cursor=pointer]:
+            - /url: /courses/COS201/topics/cos201-se-t1/learn
+          - button "Outline" [expanded] [ref=f16e27] [cursor=pointer]
+          - generic [ref=f16e31]: 3 min read
+          - generic "Note text size" [ref=f16e36]:
+            - button "Decrease note text size" [ref=f16e37] [cursor=pointer]: A-
+            - button "Increase note text size" [ref=f16e38] [cursor=pointer]: A+
+          - button "Search" [ref=f16e39] [cursor=pointer]
+          - link "Glossary" [ref=f16e44] [cursor=pointer]:
+            - /url: /glossary?originTopic=Software%20Crisis%2C%20NATO%201968%20%26%20The%20Birth%20of%20Software%20Engineering&originCourse=COS201&originTopicId=cos201-se-t1
+          - button "Export" [ref=f16e49] [cursor=pointer]
+      - generic [ref=f16e54]:
+        - complementary "Topic outline" [ref=f16e55]:
+          - generic [ref=f16e56]: In this lesson
+          - navigation "Lesson sections" [ref=f16e58]:
+            - link "Why did software become difficult to build?" [ref=f16e59] [cursor=pointer]:
+              - /url: "#topic-section-2"
+            - link "What happened at NATO in 1968?" [ref=f16e60] [cursor=pointer]:
+              - /url: "#topic-section-8"
+            - link "From writing a program to delivering a system" [ref=f16e61] [cursor=pointer]:
+              - /url: "#topic-section-14"
+            - link "The engineering response" [ref=f16e62] [cursor=pointer]:
+              - /url: "#topic-section-23"
+            - link "A modern definition and its implications" [ref=f16e63] [cursor=pointer]:
+              - /url: "#topic-section-29"
+            - link "Keep the lesson in perspective" [ref=f16e64] [cursor=pointer]:
+              - /url: "#topic-section-40"
+          - generic [ref=f16e65]:
+            - generic [ref=f16e66]: 6 sections
+            - generic [ref=f16e67]: Read at your pace
+        - article [ref=f16e68]:
+          - generic [ref=f16e69]:
+            - generic [ref=f16e70]:
+              - generic [ref=f16e71]: COS201
+              - generic [ref=f16e72]: /Software Engineering & Java OOP
+            - heading "Software Crisis, NATO 1968 & The Birth of Software Engineering" [level=1] [ref=f16e73]
+            - paragraph [ref=f16e74]: 3 minute read
+          - generic [ref=f16e76]:
+            - heading "Why did software become difficult to build?" [level=2] [ref=f16e77]
+            - paragraph [ref=f16e78]: Early programs were small enough for one person to understand from beginning to end. As computers became more powerful, organizations asked software to control aircraft, keep financial records, and manage large systems. Teams and codebases grew, but the way software was planned and built often remained informal.
+            - paragraph [ref=f16e79]:
+              - text: The result was called the
+              - strong [ref=f16e80]: software crisis
+              - text: ": projects were late or over budget, unreliable after delivery, difficult to maintain, or failed to meet what users actually needed. The core problem was not simply that programmers could not write code. It was that building dependable, complex software required coordinated methods for requirements, design, testing, teams, and change."
+            - heading "What happened at NATO in 1968?" [level=2] [ref=f16e81]
+            - paragraph [ref=f16e82]:
+              - text: At a 1968 NATO conference, researchers and practitioners discussed these problems and helped establish the term
+              - strong [ref=f16e83]: software engineering
+              - text: ". The word “engineering” was deliberately provocative: software should be developed systematically, using disciplined processes and evidence, rather than relying only on individual craftsmanship."
+            - paragraph [ref=f16e84]: The conference did not instantly solve the crisis or create one universal method. It helped make the scale of the problem visible and encouraged a field focused on repeatable, organized development.
+            - heading "From writing a program to delivering a system" [level=2] [ref=f16e85]
+            - paragraph [ref=f16e86]: "A useful distinction is:"
+            - list [ref=f16e87]:
+              - listitem [ref=f16e88]:
+                - strong [ref=f16e89]: Programming
+                - text: writes and changes code.
+              - listitem [ref=f16e90]:
+                - strong [ref=f16e91]: Software engineering
+                - text: "coordinates the full life of a software product: understanding a need, deciding what to build, designing it, implementing it, testing it, deploying it, and maintaining it."
+            - paragraph [ref=f16e92]: Imagine a student registration system. Code is only one part. The team must understand registration rules, handle peak demand, protect student records, test unusual cases, train staff, and repair defects after launch. A program that runs on a developer's laptop but loses registrations at peak time is not a successful system.
+            - heading "The engineering response" [level=2] [ref=f16e93]
+            - paragraph [ref=f16e94]: Software engineering applies organized methods to control complexity and risk. Teams use requirements to agree on the problem, architecture to divide it into manageable parts, version control to coordinate changes, reviews to catch mistakes, and tests to provide evidence that behavior matches expectations.
+            - paragraph [ref=f16e95]: These practices do not guarantee perfection. They make decisions and failures easier to detect, explain, and correct. The right process depends on the system's size, risk, users, and rate of change.
+            - heading "A modern definition and its implications" [level=2] [ref=f16e96]
+            - paragraph [ref=f16e97]: "Software engineering is the systematic, disciplined, and measurable approach to developing, operating, maintaining, and evolving software. Each word matters:"
+            - list [ref=f16e98]:
+              - listitem [ref=f16e99]:
+                - strong [ref=f16e100]: "Systematic:"
+                - text: work follows a considered process rather than improvisation alone.
+              - listitem [ref=f16e101]:
+                - strong [ref=f16e102]: "Disciplined:"
+                - text: technical decisions and quality checks are applied consistently.
+              - listitem [ref=f16e103]:
+                - strong [ref=f16e104]: "Measurable:"
+                - text: teams use evidence such as tests, defect rates, delivery progress, and user outcomes.
+              - listitem [ref=f16e105]:
+                - strong [ref=f16e106]: "Evolving:"
+                - text: software continues to change after its first release.
+            - paragraph [ref=f16e107]:
+              - strong [ref=f16e108]: "Check your understanding:"
+              - text: A group delivers an app on time, but users cannot complete the main task and the team cannot safely change it. Was delivery alone enough to establish success? No; user needs, quality, and maintainability are part of the engineering problem too.
+            - heading "Keep the lesson in perspective" [level=2] [ref=f16e109]
+            - paragraph [ref=f16e110]: The software crisis is not a claim that every software project fails. It describes recurring difficulties that appear when complexity grows faster than a team's ability to plan, coordinate, verify, and maintain a system. Software engineering exists to manage those difficulties and improve the odds of delivering useful, dependable software.
+          - generic [ref=f16e111]:
+            - link "Back to course topics" [ref=f16e112] [cursor=pointer]:
+              - /url: /courses/COS201
+            - link "Continue Learn session" [ref=f16e116] [cursor=pointer]:
+              - /url: /courses/COS201/topics/cos201-se-t1/learn

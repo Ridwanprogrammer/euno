@@ -1,0 +1,81 @@
+- generic [ref=f14e2]:
+  - link "Skip to main content" [ref=f14e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f14e7]:
+    - complementary "Main navigation" [ref=f14e8]:
+      - generic [ref=f14e9]:
+        - link "StudyFlow home" [ref=f14e10] [cursor=pointer]:
+          - /url: /dashboard
+          - img "StudyFlow Logo" [ref=f14e11]
+          - generic [ref=f14e12]: StudyFlow
+        - button "Close navigation" [ref=f14e13] [cursor=pointer]
+      - navigation "Main navigation" [ref=f14e17]:
+        - link "Dashboard" [ref=f14e18] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f14e24] [cursor=pointer]:
+          - /url: /courses
+        - link "Global Glossary" [ref=f14e29] [cursor=pointer]:
+          - /url: /glossary
+        - link "AI Tutor Chat AI" [ref=f14e35] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f14e36]: AI Tutor Chat
+          - generic [ref=f14e41]: AI
+        - link "Semester Calendar" [ref=f14e42] [cursor=pointer]:
+          - /url: /calendar
+      - generic [ref=f14e48]:
+        - generic [ref=f14e49]: FUGUS · 200 Level
+        - paragraph [ref=f14e50]: 200L · B.Sc Computer Science
+        - paragraph [ref=f14e51]: Second Semester Workspace
+    - generic [ref=f14e52]:
+      - banner [ref=f14e53]:
+        - generic [ref=f14e54]:
+          - button "Toggle navigation drawer" [ref=f14e55] [cursor=pointer]
+          - heading "Welcome Back!" [level=1] [ref=f14e58]
+        - generic [ref=f14e59]:
+          - button "Quick Search" [ref=f14e61] [cursor=pointer]:
+            - generic [ref=f14e65]: Ctrl+K
+          - button "Open notifications" [ref=f14e68]:
+            - generic [ref=f14e72]: "5"
+          - button "Open account menu" [ref=f14e75] [cursor=pointer]: A
+      - main [ref=f14e76]:
+        - generic [ref=f14e78]:
+          - region "Make room for progress." [ref=f14e79]:
+            - generic [ref=f14e80]:
+              - paragraph [ref=f14e81]: Federal University, Gusau · 200 Level
+              - heading "Make room for progress." [level=2] [ref=f14e82]
+              - paragraph [ref=f14e83]: Choose a course to continue, explore interactive notes, or ask your AI tutor to work through a tricky problem with you.
+              - link "Start an AI study session" [ref=f14e84] [cursor=pointer]:
+                - /url: /chat
+                - text: Start an AI study session
+                - generic [aria-hidden] [ref=f14e85]: →
+            - generic "Study library overview" [ref=f14e86]:
+              - generic [ref=f14e87]:
+                - strong [ref=f14e88]: "4"
+                - generic [ref=f14e89]: Enrolled Courses
+              - generic [ref=f14e90]:
+                - strong [ref=f14e91]: "42"
+                - generic [ref=f14e92]: Interactive Topics
+          - generic [ref=f14e93]:
+            - generic [ref=f14e94]:
+              - generic [ref=f14e95]:
+                - generic [ref=f14e96]: ACADEMIC CURRICULUM
+                - heading "Enrolled Courses (4)" [level=2] [ref=f14e100]
+              - link "View all" [ref=f14e101] [cursor=pointer]:
+                - /url: /courses
+            - generic [ref=f14e105]:
+              - link "CSC203 Computer Science" [ref=f14e106] [cursor=pointer]:
+                - /url: /courses/CSC203
+                - generic [ref=f14e107]: CSC203
+                - generic [ref=f14e108]: Computer Science
+              - link "CSC215 Computer Science" [ref=f14e109] [cursor=pointer]:
+                - /url: /courses/CSC215
+                - generic [ref=f14e110]: CSC215
+                - generic [ref=f14e111]: Computer Science
+              - link "COS201 Computer Science" [ref=f14e112] [cursor=pointer]:
+                - /url: /courses/COS201
+                - generic [ref=f14e113]: COS201
+                - generic [ref=f14e114]: Computer Science
+              - link "MTH201 Mathematics" [ref=f14e115] [cursor=pointer]:
+                - /url: /courses/MTH201
+                - generic [ref=f14e116]: MTH201
+                - generic [ref=f14e117]: Mathematics

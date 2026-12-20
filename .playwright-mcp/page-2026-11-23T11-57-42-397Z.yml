@@ -1,0 +1,40 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e5]:
+    - generic [ref=f14e6]:
+      - img "StudyFlow logo" [ref=f14e8]
+      - heading "Create your account" [level=1] [ref=f14e9]
+      - paragraph [ref=f14e10]: Join StudyFlow and start learning smarter
+    - generic [ref=f14e11]:
+      - generic [ref=f14e12]:
+        - generic [ref=f14e13]: Full Name*
+        - textbox "Full Name" [ref=f14e15]:
+          - /placeholder: Enter your full name
+      - generic [ref=f14e16]:
+        - generic [ref=f14e17]: Username*
+        - textbox "Username" [ref=f14e19]:
+          - /placeholder: Choose a username
+      - generic [ref=f14e20]:
+        - generic [ref=f14e21]: Email*
+        - textbox "Email" [ref=f14e23]:
+          - /placeholder: Enter your email
+      - generic [ref=f14e24]:
+        - generic [ref=f14e25]: Password*
+        - generic [ref=f14e26]:
+          - textbox "Password" [ref=f14e27]:
+            - /placeholder: Create a password (min 8 chars)
+          - button [aria-hidden] [ref=f14e28]
+        - paragraph [ref=f14e32]: At least 8 characters
+      - generic [ref=f14e33]:
+        - generic [ref=f14e34]: Confirm Password*
+        - generic [ref=f14e35]:
+          - textbox "Confirm Password" [ref=f14e36]:
+            - /placeholder: Confirm your password
+          - button [aria-hidden] [ref=f14e37]
+      - button "Create Account" [ref=f14e41] [cursor=pointer]
+    - paragraph [ref=f14e42]:
+      - text: Already have an account?
+      - link "Sign in" [ref=f14e43] [cursor=pointer]:
+        - /url: /login
+  - iframe [ref=f14e44]:
+    - button "Powered by Netlify — build your own site" [ref=f15e3] [cursor=pointer]:
+      - generic [ref=f15e9]: Powered by Netlify

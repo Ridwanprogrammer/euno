@@ -1,0 +1,92 @@
+- generic [ref=f6e2]:
+  - link "Skip to main content" [ref=f6e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - main [ref=f6e8]:
+    - generic [ref=f6e10]:
+      - complementary "Chat history and settings" [ref=f6e11]:
+        - link [ref=f6e12] [cursor=pointer]:
+          - /url: /dashboard
+          - img "StudyFlow Logo" [ref=f6e13]
+          - generic [ref=f6e14]:
+            - strong [ref=f6e15]: Study
+            - text: Flow
+        - generic [ref=f6e16]:
+          - button "New chat" [ref=f6e17] [cursor=pointer]
+          - button "Close chat history" [ref=f6e21] [cursor=pointer]
+        - generic [ref=f6e24]:
+          - generic [ref=f6e25]: Recent Chats
+          - generic [ref=f6e26]:
+            - generic [ref=f6e27] [cursor=pointer]:
+              - generic [ref=f6e30]: "MTH201: Real-valued Functions of a Real Variable · Nov 13"
+              - button "Session options" [ref=f6e31]
+            - generic [ref=f6e36] [cursor=pointer]:
+              - generic [ref=f6e39]: "MTH201: Evaluation of Line and Multiple Integrals · Nov 11"
+              - button "Session options" [ref=f6e40]
+            - generic [ref=f6e45] [cursor=pointer]:
+              - generic [ref=f6e48]: "MTH201: Evaluation of Line and Multiple Integrals · Nov 11"
+              - button "Session options" [ref=f6e49]
+            - generic [ref=f6e54] [cursor=pointer]:
+              - generic [ref=f6e57]: "MTH201: Mean Value Theorem and Its Applications · Nov 7"
+              - button "Session options" [ref=f6e58]
+            - generic [ref=f6e63] [cursor=pointer]:
+              - generic [ref=f6e66]: New Chat · 2:57 PM
+              - button "Session options" [ref=f6e67]
+            - generic [ref=f6e72] [cursor=pointer]:
+              - generic [ref=f6e75]: New Chat · 1:56 PM
+              - button "Session options" [ref=f6e76]
+            - generic [ref=f6e81] [cursor=pointer]:
+              - generic [ref=f6e84]: "CSC215: Number Systems and Codes · Oct 28"
+              - button "Session options" [ref=f6e85]
+            - generic [ref=f6e90] [cursor=pointer]:
+              - generic [ref=f6e93]: "CSC215: Number Systems and Codes · Oct 28"
+              - button "Session options" [ref=f6e94]
+        - generic [ref=f6e99]:
+          - generic [ref=f6e100]: Course Quick Filter
+          - generic [ref=f6e101]:
+            - button "All courses" [ref=f6e102] [cursor=pointer]
+            - button "Discrete Structures" [ref=f6e103] [cursor=pointer]
+            - button "Digital Logic Design" [ref=f6e104] [cursor=pointer]
+            - button "Software Engineering" [ref=f6e105] [cursor=pointer]
+            - button "Mathematical Methods I" [ref=f6e106] [cursor=pointer]
+        - generic [ref=f6e107]:
+          - generic [ref=f6e108]: A
+          - generic [ref=f6e109]:
+            - generic [ref=f6e110]: admin2
+            - generic [ref=f6e111]: Federal University, Gusau
+      - generic [ref=f6e112]:
+        - generic [ref=f6e114]:
+          - link "Back to workspace" [ref=f6e115] [cursor=pointer]:
+            - /url: /dashboard
+            - text: Workspace
+          - generic [ref=f6e118]:
+            - generic [ref=f6e119]: AI Tutor
+            - generic [ref=f6e123]: "MTH201: Real-valued Functions of a Real Variable"
+            - generic [ref=f6e124]: All courses
+        - generic [ref=f6e127]:
+          - generic [ref=f6e128]:
+            - heading "What are you studying today?" [level=1] [ref=f6e129]
+            - paragraph [ref=f6e130]: Pick a course or ask anything. Your AI Tutor works from your study notes.
+          - generic [ref=f6e131]:
+            - button "Practice questions Work through exam-style problems with solutions" [ref=f6e132] [cursor=pointer]:
+              - generic [ref=f6e137]:
+                - text: Practice questions
+                - generic [ref=f6e138]: Work through exam-style problems with solutions
+            - button "Explain from first principles Build intuition before the formal definitions" [ref=f6e139] [cursor=pointer]:
+              - generic [ref=f6e149]:
+                - text: Explain from first principles
+                - generic [ref=f6e150]: Build intuition before the formal definitions
+            - button "Revision sheet Key formulas, definitions and common mistakes" [ref=f6e151] [cursor=pointer]:
+              - generic [ref=f6e155]:
+                - text: Revision sheet
+                - generic [ref=f6e156]: Key formulas, definitions and common mistakes
+            - button "Quiz me Test your understanding as you go" [ref=f6e157] [cursor=pointer]:
+              - generic [ref=f6e162]:
+                - text: Quiz me
+                - generic [ref=f6e163]: Test your understanding as you go
+        - generic [ref=f6e165]:
+          - generic [ref=f6e166]:
+            - button "Quick actions" [ref=f6e167] [cursor=pointer]
+            - textbox "Chat input" [ref=f6e170]:
+              - /placeholder: Ask a question, paste notes, or work through an exam problem...
+            - button "Send message" [disabled] [ref=f6e171]
+          - generic [ref=f6e175]: AI Tutor works from your StudyFlow notes. Check important formulas against your course material.

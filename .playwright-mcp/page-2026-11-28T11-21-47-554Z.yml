@@ -1,0 +1,73 @@
+- generic [ref=f7e6]:
+  - link "Skip to main content" [ref=f7e7] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f7e8]:
+    - link "StudyFlow home" [ref=f7e10] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f7e11]:
+        - strong [ref=f7e12]: Study
+        - emphasis [ref=f7e13]: Flow
+    - navigation "Primary" [ref=f7e14]:
+      - generic [ref=f7e15]:
+        - paragraph [ref=f7e16]: Study
+        - link "Dashboard" [ref=f7e17] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f7e22] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f7e26] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f7e31] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f7e36]:
+        - paragraph [ref=f7e37]: Tools
+        - link "AI Tutor" [ref=f7e38] [cursor=pointer]:
+          - /url: /chat
+        - link "Calendar" [ref=f7e43] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f7e47] [cursor=pointer]:
+          - /url: /progress
+      - generic [ref=f7e51]:
+        - paragraph [ref=f7e52]: Account
+        - link "Settings" [ref=f7e53] [cursor=pointer]:
+          - /url: /settings
+        - link "Help & Support" [ref=f7e58] [cursor=pointer]:
+          - /url: /help
+    - generic [ref=f7e64]:
+      - generic [aria-hidden] [ref=f7e65]: A
+      - generic [ref=f7e66]:
+        - strong [ref=f7e67]: admin2
+        - generic [ref=f7e68]: Student workspace
+  - generic [ref=f7e69]:
+    - banner [ref=f7e70]:
+      - generic [ref=f7e72]:
+        - paragraph [ref=f7e73]: Good afternoon, admin2
+        - paragraph [ref=f7e74]: Preferences
+      - generic [ref=f7e75]:
+        - button "Search" [ref=f7e76] [cursor=pointer]:
+          - generic [ref=f7e80]: Search anything...
+          - generic [ref=f7e81]: Ctrl K
+        - button "Switch to light theme" [ref=f7e82] [cursor=pointer]
+        - button "Notifications (4)" [ref=f7e90] [cursor=pointer]:
+          - generic [ref=f7e94]: "4"
+        - button "Account menu" [ref=f7e96] [cursor=pointer]: A
+    - main [ref=f7e97]:
+      - generic [ref=f7e98]:
+        - generic [ref=f7e99]:
+          - heading "Settings" [level=1] [ref=f7e100]
+          - paragraph [ref=f7e101]: Make the workspace feel like yours.
+        - generic [ref=f7e102]:
+          - heading "Appearance" [level=2] [ref=f7e103]
+          - paragraph [ref=f7e104]: Choose the theme that suits how you study.
+          - generic [ref=f7e105]:
+            - button "Dark" [ref=f7e106] [cursor=pointer]
+            - button "Light" [ref=f7e109] [cursor=pointer]
+        - generic [ref=f7e116]:
+          - heading "Notifications" [level=2] [ref=f7e117]
+          - paragraph [ref=f7e118]: Show upcoming academic deadlines in the header.
+          - generic [ref=f7e119] [cursor=pointer]:
+            - generic [ref=f7e123]: Deadline reminders
+            - checkbox "Deadline reminders" [checked] [ref=f7e124]
+        - generic [ref=f7e126]:
+          - heading "Account" [level=2] [ref=f7e127]
+          - paragraph [ref=f7e128]: Signed in as admin2 (admin2@test.com)
+          - button "Sign out" [ref=f7e129] [cursor=pointer]

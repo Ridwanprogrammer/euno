@@ -1,0 +1,84 @@
+- generic [ref=f11e2]:
+  - link "Skip to main content" [ref=f11e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f11e7]:
+    - complementary "Main navigation" [ref=f11e8]:
+      - link "StudyFlow home" [ref=f11e10] [cursor=pointer]:
+        - /url: /dashboard
+        - img "StudyFlow Logo" [ref=f11e11]
+        - generic [ref=f11e12]: StudyFlow
+      - navigation "Main navigation" [ref=f11e13]:
+        - link "Dashboard" [ref=f11e14] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f11e20] [cursor=pointer]:
+          - /url: /courses
+        - link "Global Glossary" [ref=f11e25] [cursor=pointer]:
+          - /url: /glossary
+        - link "AI Tutor Chat AI" [ref=f11e31] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f11e32]: AI Tutor Chat
+          - generic [ref=f11e37]: AI
+        - link "Semester Calendar" [ref=f11e38] [cursor=pointer]:
+          - /url: /calendar
+      - generic [ref=f11e44]:
+        - generic [ref=f11e45]: FUGUS · 200 Level
+        - paragraph [ref=f11e46]: 200L · B.Sc Computer Science
+        - paragraph [ref=f11e47]: Second Semester Workspace
+    - generic [ref=f11e48]:
+      - banner [ref=f11e49]:
+        - generic [ref=f11e51]:
+          - heading "Welcome Back!" [level=1] [ref=f11e52]
+          - paragraph [ref=f11e53]: FUGUS · 200 Level · Second Semester
+        - generic [ref=f11e54]:
+          - button "Quick Search" [ref=f11e56] [cursor=pointer]:
+            - generic [ref=f11e60]: Search notes & terms...
+            - generic [ref=f11e61]: Ctrl+K
+          - button "Open notifications" [ref=f11e64]:
+            - generic [ref=f11e68]: "5"
+          - link "✦ Ask AI Tutor" [ref=f11e69] [cursor=pointer]:
+            - /url: /chat
+            - generic [ref=f11e70]: ✦
+            - generic [ref=f11e71]: Ask AI Tutor
+          - button "Open account menu" [ref=f11e74] [cursor=pointer]: A
+      - main [ref=f11e75]:
+        - generic [ref=f11e77]:
+          - region "Make room for progress." [ref=f11e78]:
+            - generic [ref=f11e79]:
+              - paragraph [ref=f11e80]: Federal University, Gusau · 200 Level
+              - heading "Make room for progress." [level=2] [ref=f11e81]
+              - paragraph [ref=f11e82]: Choose a course to continue, explore interactive notes, or ask your AI tutor to work through a tricky problem with you.
+              - link "Start an AI study session" [ref=f11e83] [cursor=pointer]:
+                - /url: /chat
+                - text: Start an AI study session
+                - generic [aria-hidden] [ref=f11e84]: →
+            - generic "Study library overview" [ref=f11e85]:
+              - generic [ref=f11e86]:
+                - strong [ref=f11e87]: "4"
+                - generic [ref=f11e88]: Enrolled Courses
+              - generic [ref=f11e89]:
+                - strong [ref=f11e90]: "42"
+                - generic [ref=f11e91]: Interactive Topics
+          - generic [ref=f11e92]:
+            - generic [ref=f11e93]:
+              - generic [ref=f11e94]:
+                - generic [ref=f11e95]: ACADEMIC CURRICULUM
+                - heading "Enrolled Courses (4)" [level=2] [ref=f11e99]
+              - link "View all" [ref=f11e100] [cursor=pointer]:
+                - /url: /courses
+            - generic [ref=f11e104]:
+              - link "CSC203 Computer Science" [ref=f11e105] [cursor=pointer]:
+                - /url: /courses/CSC203
+                - generic [ref=f11e106]: CSC203
+                - generic [ref=f11e107]: Computer Science
+              - link "CSC215 Computer Science" [ref=f11e108] [cursor=pointer]:
+                - /url: /courses/CSC215
+                - generic [ref=f11e109]: CSC215
+                - generic [ref=f11e110]: Computer Science
+              - link "COS201 Computer Science" [ref=f11e111] [cursor=pointer]:
+                - /url: /courses/COS201
+                - generic [ref=f11e112]: COS201
+                - generic [ref=f11e113]: Computer Science
+              - link "MTH201 Mathematics" [ref=f11e114] [cursor=pointer]:
+                - /url: /courses/MTH201
+                - generic [ref=f11e115]: MTH201
+                - generic [ref=f11e116]: Mathematics

@@ -1,0 +1,14 @@
+- generic [ref=f4e7]:
+  - banner [ref=f4e8]:
+    - link "Euno dashboard" [ref=f4e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f4e10]: Euno
+    - navigation "Learning navigation" [ref=f4e11]:
+      - link "Back to course" [ref=f4e12] [cursor=pointer]:
+        - /url: /courses/CSC215
+      - link "Dashboard" [ref=f4e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f4e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f4e15]:
+    - status [ref=f4e16]: Loading this lessonâ€¦

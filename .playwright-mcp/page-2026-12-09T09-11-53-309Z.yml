@@ -1,0 +1,13 @@
+- generic [ref=f6e7]:
+  - banner [ref=f6e8]:
+    - link "Euno dashboard" [ref=f6e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f6e10]: Euno
+    - navigation "Learning navigation" [ref=f6e11]:
+      - link "Back to course" [ref=f6e12] [cursor=pointer]:
+        - /url: /courses/CSC215
+      - link "Dashboard" [ref=f6e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f6e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f6e15]

@@ -1,0 +1,66 @@
+/* Foundation layer: one source of truth for legacy token names.
+   Loaded after index.css so older page components inherit the same palette. */
+
+:root {
+  --ink: var(--sf-ink);
+  --slate: var(--sf-navy);
+  --mineral: var(--sf-navy-2);
+  --mist: var(--sf-text);
+  --sea-glass: var(--sf-cyan);
+  --citron: var(--sf-citron);
+
+  --brand-cyan: var(--sf-cyan);
+  --brand-blue: var(--sf-blue);
+  --brand-lime: var(--sf-cyan-soft);
+  --brand-green: var(--sf-success);
+
+  --bg: var(--sf-ink);
+  --bg-800: var(--sf-navy);
+  --bg-700: var(--sf-navy-2);
+
+  --panel: var(--sf-surface);
+  --panel-strong: var(--sf-surface-2);
+  --panel-raised: var(--sf-surface-3);
+
+  --line: var(--sf-line);
+  --border: var(--sf-line);
+  --border-strong: var(--sf-line-strong);
+  --grid-line: var(--sf-line);
+
+  --text: var(--sf-text);
+  --text-soft: var(--sf-text-2);
+  --text-secondary: var(--sf-text-2);
+  --text-muted: var(--sf-text-3);
+
+  --cyan: var(--sf-cyan);
+  --lime: var(--sf-cyan-soft);
+  --glow: var(--sf-cyan-18);
+
+  --font-interface: var(--sf-font);
+  --font-reading: var(--sf-font);
+  --font-hand: var(--sf-font-accent);
+
+  --warning-amber: var(--sf-warning);
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.28);
+
+  --success-emerald: var(--sf-success);
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.28);
+
+  --transition-snappy: var(--sf-t-fast);
+  --transition-smooth: var(--sf-t-base);
+}
+
+/* A single, high-contrast focus indicator. Unlayered, so it wins over utilities
+   that still carry focus:outline-none until those are removed. */
+:focus-visible {
+  outline: 3px solid var(--sf-cyan);
+  outline-offset: 3px;
+}
+
+/* Placeholder and hint text must stay readable at small sizes. */
+::placeholder {
+  color: var(--sf-text-3);
+  opacity: 1;
+}

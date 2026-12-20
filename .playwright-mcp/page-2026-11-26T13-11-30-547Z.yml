@@ -1,0 +1,183 @@
+- generic [ref=f5e6]:
+  - link "Skip to main content" [ref=f5e7] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f5e8]:
+    - link "StudyFlow home" [ref=f5e10] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f5e11]:
+        - strong [ref=f5e12]: Study
+        - emphasis [ref=f5e13]: Flow
+    - navigation "Primary" [ref=f5e14]:
+      - generic [ref=f5e15]:
+        - paragraph [ref=f5e16]: Study
+        - link "Dashboard" [ref=f5e17] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f5e22] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f5e26] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f5e31] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f5e36]:
+        - paragraph [ref=f5e37]: Tools
+        - link "AI Tutor AI" [ref=f5e38] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f5e42]: AI Tutor
+          - generic [ref=f5e43]: AI
+        - link "Calendar" [ref=f5e44] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f5e48] [cursor=pointer]:
+          - /url: /progress
+      - generic [ref=f5e52]:
+        - paragraph [ref=f5e53]: Account
+        - link "Settings" [ref=f5e54] [cursor=pointer]:
+          - /url: /settings
+        - link "Help & Support" [ref=f5e59] [cursor=pointer]:
+          - /url: /help
+    - generic [ref=f5e65]:
+      - generic [aria-hidden] [ref=f5e66]: A
+      - generic [ref=f5e67]:
+        - strong [ref=f5e68]: admin2
+        - generic [ref=f5e69]: Student workspace
+  - generic [ref=f5e70]:
+    - banner [ref=f5e71]:
+      - generic [ref=f5e73]:
+        - paragraph [ref=f5e74]: Good afternoon, admin2
+        - heading "Calendar" [level=1] [ref=f5e75]
+      - generic [ref=f5e76]:
+        - button "Search" [ref=f5e77] [cursor=pointer]:
+          - generic [ref=f5e81]: Search anything...
+          - generic [ref=f5e82]: Ctrl K
+        - button "Switch to light theme" [ref=f5e83] [cursor=pointer]
+        - button "Notifications (4)" [ref=f5e91] [cursor=pointer]:
+          - generic [ref=f5e95]: "4"
+        - link "Ask AI Tutor" [ref=f5e96] [cursor=pointer]:
+          - /url: /chat
+        - button "Account menu" [ref=f5e101] [cursor=pointer]: A
+    - main [ref=f5e102]:
+      - generic [ref=f5e103]:
+        - generic [ref=f5e104]:
+          - generic [ref=f5e105]:
+            - generic [ref=f5e106]: SEMESTER CALENDAR
+            - heading "Academic Timeline" [level=1] [ref=f5e110]
+            - paragraph [ref=f5e111]: FUGUS 200L · 1st Semester · Key dates, assessments & deadlines
+          - button "Today" [ref=f5e113] [cursor=pointer]
+        - generic [ref=f5e117]:
+          - generic [ref=f5e118]:
+            - button "Previous month" [ref=f5e119]
+            - generic [ref=f5e122]:
+              - heading "November 2026" [level=2] [ref=f5e123]
+              - generic [ref=f5e124]: 0 events
+            - button "Next month" [ref=f5e125]
+          - generic [ref=f5e128]:
+            - generic [ref=f5e129]: S
+            - generic [ref=f5e130]: M
+            - generic [ref=f5e131]: T
+            - generic [ref=f5e132]: W
+            - generic [ref=f5e133]: T
+            - generic [ref=f5e134]: F
+            - generic [ref=f5e135]: S
+          - generic [ref=f5e136]:
+            - group "November 1" [ref=f5e137]:
+              - generic [ref=f5e138]: "1"
+            - group "November 2" [ref=f5e139]:
+              - generic [ref=f5e140]: "2"
+            - group "November 3" [ref=f5e141]:
+              - generic [ref=f5e142]: "3"
+            - group "November 4" [ref=f5e143]:
+              - generic [ref=f5e144]: "4"
+            - group "November 5" [ref=f5e145]:
+              - generic [ref=f5e146]: "5"
+            - group "November 6" [ref=f5e147]:
+              - generic [ref=f5e148]: "6"
+            - group "November 7" [ref=f5e149]:
+              - generic [ref=f5e150]: "7"
+            - group "November 8" [ref=f5e151]:
+              - generic [ref=f5e152]: "8"
+            - group "November 9" [ref=f5e153]:
+              - generic [ref=f5e154]: "9"
+            - group "November 10" [ref=f5e155]:
+              - generic [ref=f5e156]: "10"
+            - group "November 11" [ref=f5e157]:
+              - generic [ref=f5e158]: "11"
+            - group "November 12" [ref=f5e159]:
+              - generic [ref=f5e160]: "12"
+            - group "November 13" [ref=f5e161]:
+              - generic [ref=f5e162]: "13"
+            - group "November 14" [ref=f5e163]:
+              - generic [ref=f5e164]: "14"
+            - group "November 15" [ref=f5e165]:
+              - generic [ref=f5e166]: "15"
+            - group "November 16" [ref=f5e167]:
+              - generic [ref=f5e168]: "16"
+            - group "November 17" [ref=f5e169]:
+              - generic [ref=f5e170]: "17"
+            - group "November 18" [ref=f5e171]:
+              - generic [ref=f5e172]: "18"
+            - group "November 19" [ref=f5e173]:
+              - generic [ref=f5e174]: "19"
+            - group "November 20" [ref=f5e175]:
+              - generic [ref=f5e176]: "20"
+            - group "November 21" [ref=f5e177]:
+              - generic [ref=f5e178]: "21"
+            - group "November 22" [ref=f5e179]:
+              - generic [ref=f5e180]: "22"
+            - group "November 23" [ref=f5e181]:
+              - generic [ref=f5e182]: "23"
+            - group "November 24" [ref=f5e183]:
+              - generic [ref=f5e184]: "24"
+            - group "November 25" [ref=f5e185]:
+              - generic [ref=f5e186]: "25"
+            - group "November 26, today" [ref=f5e187]:
+              - generic [ref=f5e188]: "26"
+            - group "November 27" [ref=f5e189]:
+              - generic [ref=f5e190]: "27"
+            - group "November 28" [ref=f5e191]:
+              - generic [ref=f5e192]: "28"
+            - group "November 29" [ref=f5e193]:
+              - generic [ref=f5e194]: "29"
+            - group "November 30" [ref=f5e195]:
+              - generic [ref=f5e196]: "30"
+        - generic [ref=f5e202]:
+          - generic [ref=f5e203]:
+            - heading "Upcoming Events" [level=2] [ref=f5e204]
+            - link "View All" [ref=f5e205] [cursor=pointer]:
+              - /url: /calendar
+          - generic [ref=f5e206]:
+            - generic [ref=f5e207]:
+              - generic [ref=f5e211]:
+                - paragraph [ref=f5e212]: CA Results Submission Starts
+                - paragraph [ref=f5e213]: Dec 7, 2026
+              - generic [ref=f5e214]: test
+            - generic [ref=f5e215]:
+              - generic [ref=f5e219]:
+                - paragraph [ref=f5e220]: CA Results Submission Ends
+                - paragraph [ref=f5e221]: Dec 11, 2026
+              - generic [ref=f5e222]: test
+            - generic [ref=f5e223]:
+              - generic [ref=f5e227]:
+                - paragraph [ref=f5e228]: Lectures End
+                - paragraph [ref=f5e229]: Dec 12, 2026
+              - generic [ref=f5e230]: milestone
+            - generic [ref=f5e231]:
+              - generic [ref=f5e235]:
+                - paragraph [ref=f5e236]: Examinations Begin
+                - paragraph [ref=f5e237]: Dec 14, 2026
+              - generic [ref=f5e238]: exam
+            - generic [ref=f5e239]:
+              - generic [ref=f5e243]:
+                - paragraph [ref=f5e244]: Examinations End
+                - paragraph [ref=f5e245]: Jan 9, 2027
+              - generic [ref=f5e246]: exam
+            - generic [ref=f5e247]:
+              - generic [ref=f5e251]:
+                - paragraph [ref=f5e252]: First Semester Break Begins
+                - paragraph [ref=f5e253]: Jan 11, 2027
+              - generic [ref=f5e254]: holiday
+        - generic [ref=f5e255]:
+          - generic [ref=f5e256]: "Legend:"
+          - generic [ref=f5e257]:
+            - generic [ref=f5e258]: Exams
+            - generic [ref=f5e260]: Assessments
+            - generic [ref=f5e262]: Milestones
+            - generic [ref=f5e264]: Holidays

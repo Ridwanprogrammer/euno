@@ -1,0 +1,301 @@
+- generic [ref=f1e7]:
+  - banner [ref=f1e8]:
+    - link "StudyFlow dashboard" [ref=f1e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f1e10]:
+        - strong [ref=f1e11]: Study
+        - emphasis [ref=f1e12]: Flow
+    - navigation "Learning navigation" [ref=f1e13]:
+      - link "Back to course" [ref=f1e14] [cursor=pointer]:
+        - /url: /courses/MTH201
+      - link "Dashboard" [ref=f1e15] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f1e16] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f1e17]:
+    - generic [ref=f1e18]:
+      - generic [ref=f1e19]:
+        - link "MTH201" [ref=f1e20] [cursor=pointer]:
+          - /url: /courses/MTH201
+        - heading "Real-valued Functions of a Real Variable" [level=1] [ref=f1e24]
+        - paragraph [ref=f1e25]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f1e26] [cursor=pointer]:
+          - /url: /courses/MTH201/topics/mth201-t1/notes
+      - region "Guided learning session" [ref=f1e235]:
+        - generic [ref=f1e236]:
+          - article [ref=f1e237]:
+            - generic [ref=f1e238]: StudyFlow lesson
+            - heading "A function is a rule that returns one answer" [level=2] [ref=f1e239]
+            - paragraph [ref=f1e241]: "Think of a function as a dependable machine: give it an allowed input, let it follow one rule, and it returns exactly one output. Different inputs may share an output, but one input cannot produce two different outputs."
+            - generic [ref=f1e242]:
+              - generic [ref=f1e243]:
+                - heading "Now name the parts" [level=3] [ref=f1e244]
+                - paragraph [ref=f1e246]:
+                  - text: A
+                  - strong [ref=f1e247]: function
+                  - text: assigns exactly one output to each allowed input. In
+                  - generic [ref=f1e248]:
+                    - math [ref=f1e250]:
+                      - generic [ref=f1e252]:
+                        - generic [ref=f1e253]: f
+                        - generic [ref=f1e254]: ":"
+                        - generic [ref=f1e255]: D
+                        - generic [ref=f1e256]: →
+                        - generic [ref=f1e257]: R
+                    - generic [aria-hidden] [ref=f1e258]:
+                      - generic [ref=f1e259]: "f :"
+                      - generic [ref=f1e260]: D →
+                      - generic [ref=f1e261]: R
+                  - text: ","
+                  - generic [ref=f1e262]:
+                    - math [ref=f1e264]:
+                      - generic [ref=f1e265]: f
+                    - generic [ref=f1e269]: f
+                  - text: names the rule,
+                  - generic [ref=f1e270]:
+                    - math [ref=f1e272]:
+                      - generic [ref=f1e273]: D
+                    - generic [ref=f1e277]: D
+                  - text: is the set of permitted inputs, and the arrow means “maps to.” The letter
+                  - generic [ref=f1e278]:
+                    - math [ref=f1e280]:
+                      - generic [ref=f1e281]: x
+                    - generic [ref=f1e285]: x
+                  - text: "is a variable: a symbol standing for an input that may change."
+              - generic [ref=f1e286]:
+                - heading "Read the notation out loud" [level=3] [ref=f1e287]
+                - paragraph [ref=f1e289]:
+                  - generic [ref=f1e290]:
+                    - math [ref=f1e292]:
+                      - generic [ref=f1e294]:
+                        - generic [ref=f1e295]: f
+                        - generic [ref=f1e296]: (
+                        - generic [ref=f1e297]: "2"
+                        - generic [ref=f1e298]: )
+                    - generic [ref=f1e300]: f(2)
+                  - text: means “the output of function
+                  - generic [ref=f1e301]:
+                    - math [ref=f1e303]:
+                      - generic [ref=f1e304]: f
+                    - generic [ref=f1e308]: f
+                  - text: when its input is 2.” It is not multiplication. With
+                  - generic [ref=f1e309]:
+                    - math [ref=f1e311]:
+                      - generic [ref=f1e313]:
+                        - generic [ref=f1e314]: f
+                        - generic [ref=f1e315]: (
+                        - generic [ref=f1e316]: x
+                        - generic [ref=f1e317]: )
+                        - generic [ref=f1e318]: =
+                        - generic [ref=f1e319]:
+                          - generic [ref=f1e320]: x
+                          - generic [ref=f1e321]: "2"
+                        - generic [ref=f1e322]: +
+                        - generic [ref=f1e323]: "3"
+                    - generic [aria-hidden] [ref=f1e324]:
+                      - generic [ref=f1e325]: f(x) =
+                      - generic [ref=f1e326]:
+                        - generic [ref=f1e327]:
+                          - text: x
+                          - generic [ref=f1e328]: "2"
+                        - text: +
+                      - generic [ref=f1e333]: "3"
+                  - text: ", substitute 2 for every"
+                  - generic [ref=f1e334]:
+                    - math [ref=f1e336]:
+                      - generic [ref=f1e337]: x
+                    - generic [ref=f1e341]: x
+                  - text: ":"
+                  - generic [ref=f1e342]:
+                    - math [ref=f1e344]:
+                      - generic [ref=f1e346]:
+                        - generic [ref=f1e347]: f
+                        - generic [ref=f1e348]: (
+                        - generic [ref=f1e349]: "2"
+                        - generic [ref=f1e350]: )
+                        - generic [ref=f1e351]: =
+                        - generic [ref=f1e352]:
+                          - generic [ref=f1e353]: "2"
+                          - generic [ref=f1e354]: "2"
+                        - generic [ref=f1e355]: +
+                        - generic [ref=f1e356]: "3"
+                        - generic [ref=f1e357]: =
+                        - generic [ref=f1e358]: "4"
+                        - generic [ref=f1e359]: +
+                        - generic [ref=f1e360]: "3"
+                        - generic [ref=f1e361]: =
+                        - generic [ref=f1e362]: "7"
+                    - generic [aria-hidden] [ref=f1e363]:
+                      - generic [ref=f1e364]: f(2) =
+                      - generic [ref=f1e365]:
+                        - generic [ref=f1e366]:
+                          - text: "2"
+                          - generic [ref=f1e367]: "2"
+                        - text: +
+                      - generic [ref=f1e372]: 3 =
+                      - generic [ref=f1e373]: 4 +
+                      - generic [ref=f1e374]: 3 =
+                      - generic [ref=f1e375]: "7"
+                  - text: .
+              - generic [ref=f1e376]:
+                - heading "What makes it a function?" [level=3] [ref=f1e377]
+                - paragraph [ref=f1e379]:
+                  - text: "The rule must be predictable: repeating the same allowed input cannot produce two different outputs. It is fine for two different inputs to share one output; for example,"
+                  - generic [ref=f1e380]:
+                    - math [ref=f1e382]:
+                      - generic [ref=f1e384]:
+                        - generic [ref=f1e385]:
+                          - generic [ref=f1e386]: "2"
+                          - generic [ref=f1e387]: "2"
+                        - generic [ref=f1e388]: =
+                        - generic [ref=f1e389]: (
+                        - generic [ref=f1e390]: −
+                        - generic [ref=f1e391]: "2"
+                        - generic [ref=f1e392]:
+                          - generic [ref=f1e393]: )
+                          - generic [ref=f1e394]: "2"
+                        - generic [ref=f1e395]: =
+                        - generic [ref=f1e396]: "4"
+                    - generic [aria-hidden] [ref=f1e397]:
+                      - generic [ref=f1e398]:
+                        - generic [ref=f1e399]:
+                          - text: "2"
+                          - generic [ref=f1e400]: "2"
+                        - text: =
+                      - generic [ref=f1e405]:
+                        - text: (−2
+                        - generic [ref=f1e406]:
+                          - text: )
+                          - generic [ref=f1e407]: "2"
+                        - text: =
+                      - generic [ref=f1e412]: "4"
+                  - text: .
+            - figure "Follow one input through the rule" [ref=f1e413]:
+              - generic [ref=f1e415]:
+                - generic [ref=f1e416]:
+                  - generic [ref=f1e417]: Input
+                  - paragraph [ref=f1e419]:
+                    - generic [ref=f1e420]:
+                      - math [ref=f1e422]:
+                        - generic [ref=f1e423]: "3"
+                      - generic [ref=f1e427]: "3"
+                - generic [ref=f1e428]:
+                  - generic [ref=f1e429]: Rule
+                  - paragraph [ref=f1e431]: Multiply by 2
+                - generic [ref=f1e432]:
+                  - generic [ref=f1e433]: Output
+                  - paragraph [ref=f1e435]:
+                    - generic [ref=f1e436]:
+                      - math [ref=f1e438]:
+                        - generic [ref=f1e439]: "6"
+                      - generic [ref=f1e443]: "6"
+            - generic [ref=f1e444]:
+              - generic [ref=f1e445]: Let’s work through an example
+              - paragraph [ref=f1e447]:
+                - text: For
+                - generic [ref=f1e448]:
+                  - math [ref=f1e450]:
+                    - generic [ref=f1e452]:
+                      - generic [ref=f1e453]: f
+                      - generic [ref=f1e454]: (
+                      - generic [ref=f1e455]: x
+                      - generic [ref=f1e456]: )
+                      - generic [ref=f1e457]: =
+                      - generic [ref=f1e458]:
+                        - generic [ref=f1e459]: x
+                        - generic [ref=f1e460]: "2"
+                      - generic [ref=f1e461]: +
+                      - generic [ref=f1e462]: "3"
+                  - generic [aria-hidden] [ref=f1e463]:
+                    - generic [ref=f1e464]: f(x) =
+                    - generic [ref=f1e465]:
+                      - generic [ref=f1e466]:
+                        - text: x
+                        - generic [ref=f1e467]: "2"
+                      - text: +
+                    - generic [ref=f1e472]: "3"
+                - text: ", input"
+                - generic [ref=f1e473]:
+                  - math [ref=f1e475]:
+                    - generic [ref=f1e476]: "2"
+                  - generic [ref=f1e480]: "2"
+                - text: gives
+                - generic [ref=f1e481]:
+                  - math [ref=f1e483]:
+                    - generic [ref=f1e485]:
+                      - generic [ref=f1e486]: f
+                      - generic [ref=f1e487]: (
+                      - generic [ref=f1e488]: "2"
+                      - generic [ref=f1e489]: )
+                      - generic [ref=f1e490]: =
+                      - generic [ref=f1e491]:
+                        - generic [ref=f1e492]: "2"
+                        - generic [ref=f1e493]: "2"
+                      - generic [ref=f1e494]: +
+                      - generic [ref=f1e495]: "3"
+                      - generic [ref=f1e496]: =
+                      - generic [ref=f1e497]: "7"
+                  - generic [aria-hidden] [ref=f1e498]:
+                    - generic [ref=f1e499]: f(2) =
+                    - generic [ref=f1e500]:
+                      - generic [ref=f1e501]:
+                        - text: "2"
+                        - generic [ref=f1e502]: "2"
+                      - text: +
+                    - generic [ref=f1e507]: 3 =
+                    - generic [ref=f1e508]: "7"
+                - text: . The notation
+                - generic [ref=f1e509]:
+                  - math [ref=f1e511]:
+                    - generic [ref=f1e513]:
+                      - generic [ref=f1e514]: f
+                      - generic [ref=f1e515]: (
+                      - generic [ref=f1e516]: "2"
+                      - generic [ref=f1e517]: )
+                  - generic [ref=f1e519]: f(2)
+                - text: means “the output when the input is 2,” not
+                - generic [ref=f1e520]:
+                  - math [ref=f1e522]:
+                    - generic [ref=f1e523]: f
+                  - generic [ref=f1e527]: f
+                - text: multiplied by 2.
+            - generic "Key terms" [ref=f1e528]:
+              - generic [ref=f1e529]: Don’t understand a keyword?
+              - list [ref=f1e530]:
+                - listitem [ref=f1e531]:
+                  - paragraph [ref=f1e533]:
+                    - button "Function" [ref=f1e534] [cursor=pointer]
+                - listitem [ref=f1e535]:
+                  - paragraph [ref=f1e537]:
+                    - button "Domain" [ref=f1e538] [cursor=pointer]
+                - listitem [ref=f1e539]:
+                  - paragraph [ref=f1e541]:
+                    - button "Range" [ref=f1e542] [cursor=pointer]
+                - listitem [ref=f1e543]:
+                  - paragraph [ref=f1e545]:
+                    - button "Variable" [ref=f1e546] [cursor=pointer]
+                - listitem [ref=f1e547]:
+                  - paragraph [ref=f1e549]:
+                    - button "Input" [ref=f1e550] [cursor=pointer]
+                - listitem [ref=f1e551]:
+                  - paragraph [ref=f1e553]:
+                    - button "Output" [ref=f1e554] [cursor=pointer]
+                - listitem [ref=f1e555]:
+                  - paragraph [ref=f1e557]:
+                    - button "Mapping" [ref=f1e558] [cursor=pointer]
+          - article [ref=f1e559]:
+            - generic [ref=f1e560]: Your turn
+            - heading [level=3] [ref=f1e561]:
+              - paragraph [ref=f1e563]: A rule sends input 4 to both 6 and 9. Which reason tells you whether it is a function?
+            - generic [ref=f1e564]:
+              - group "Choose the reasoning that best answers the question" [ref=f1e565]:
+                - generic [ref=f1e567] [cursor=pointer]:
+                  - 'radio "It is not a function: one input has two outputs." [ref=f1e568]'
+                  - paragraph [ref=f1e571]: "It is not a function: one input has two outputs."
+                - generic [ref=f1e572] [cursor=pointer]:
+                  - 'radio "It is a function: different inputs are allowed to share outputs." [ref=f1e573]'
+                  - paragraph [ref=f1e576]: "It is a function: different inputs are allowed to share outputs."
+                - generic [ref=f1e577] [cursor=pointer]:
+                  - radio "It is not a function because 4 is not a real number." [ref=f1e578]
+                  - paragraph [ref=f1e581]: It is not a function because 4 is not a real number.
+              - button "Check my reasoning" [disabled] [ref=f1e582]

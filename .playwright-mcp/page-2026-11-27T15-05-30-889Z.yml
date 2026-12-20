@@ -1,0 +1,139 @@
+- generic [ref=f3e6]:
+  - link "Skip to main content" [ref=f3e7] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f3e8]:
+    - link "StudyFlow home" [ref=f3e10] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f3e11]:
+        - strong [ref=f3e12]: Study
+        - emphasis [ref=f3e13]: Flow
+    - navigation "Primary" [ref=f3e14]:
+      - generic [ref=f3e15]:
+        - paragraph [ref=f3e16]: Study
+        - link "Dashboard" [ref=f3e17] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f3e22] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f3e26] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f3e31] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f3e36]:
+        - paragraph [ref=f3e37]: Tools
+        - link "AI Tutor AI" [ref=f3e38] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f3e42]: AI Tutor
+          - generic [ref=f3e43]: AI
+        - link "Calendar" [ref=f3e44] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f3e48] [cursor=pointer]:
+          - /url: /progress
+      - generic [ref=f3e52]:
+        - paragraph [ref=f3e53]: Account
+        - link "Settings" [ref=f3e54] [cursor=pointer]:
+          - /url: /settings
+        - link "Help & Support" [ref=f3e59] [cursor=pointer]:
+          - /url: /help
+    - generic [ref=f3e65]:
+      - generic [aria-hidden] [ref=f3e66]: A
+      - generic [ref=f3e67]:
+        - strong [ref=f3e68]: admin2
+        - generic [ref=f3e69]: Student workspace
+  - generic [ref=f3e70]:
+    - banner [ref=f3e71]:
+      - generic [ref=f3e73]:
+        - paragraph [ref=f3e74]: Good afternoon, admin2
+        - paragraph [ref=f3e75]: Your workspace
+      - generic [ref=f3e76]:
+        - button "Search" [ref=f3e77] [cursor=pointer]:
+          - generic [ref=f3e81]: Search anything...
+          - generic [ref=f3e82]: Ctrl K
+        - button "Switch to dark theme" [ref=f3e83] [cursor=pointer]
+        - button "Notifications (4)" [ref=f3e87] [cursor=pointer]:
+          - generic [ref=f3e91]: "4"
+        - link "Ask AI Tutor" [ref=f3e92] [cursor=pointer]:
+          - /url: /chat
+        - button "Account menu" [ref=f3e97] [cursor=pointer]: A
+    - main [ref=f3e98]:
+      - generic [ref=f3e99]:
+        - generic [ref=f3e100]:
+          - generic [ref=f3e101]:
+            - paragraph [ref=f3e102]: Federal University, Gusau
+            - heading "Make room for progress." [level=2] [ref=f3e103]
+            - paragraph [ref=f3e104]: Choose a course to continue, explore your notes, or ask your AI tutor to work through a tricky problem.
+            - generic [ref=f3e105]:
+              - link "Start an AI study session" [ref=f3e106] [cursor=pointer]:
+                - /url: /chat
+              - link "Browse courses" [ref=f3e109] [cursor=pointer]:
+                - /url: /courses
+          - generic [ref=f3e110]:
+            - generic [ref=f3e111]:
+              - strong [ref=f3e114]: "4"
+              - generic [ref=f3e115]: Enrolled courses
+            - generic [ref=f3e116]:
+              - strong [ref=f3e120]: "42"
+              - generic [ref=f3e121]: Topics available
+            - generic [ref=f3e122]:
+              - strong [ref=f3e125]: "3"
+              - generic [ref=f3e126]: Upcoming dates
+            - generic [ref=f3e127]:
+              - strong [ref=f3e131]: 0%
+              - generic [ref=f3e132]: Topics completed
+        - generic [ref=f3e133]:
+          - generic [ref=f3e134]:
+            - generic [ref=f3e135]:
+              - heading "Continue learning" [level=3] [ref=f3e136]
+              - link "View all" [ref=f3e137] [cursor=pointer]:
+                - /url: /courses
+            - generic [ref=f3e140]:
+              - paragraph [ref=f3e141]: Pick up where you left off. Your last opened topic will appear here.
+              - link "Choose a course" [ref=f3e142] [cursor=pointer]:
+                - /url: /courses
+          - generic [ref=f3e143]:
+            - heading "Quick access" [level=3] [ref=f3e145]
+            - generic [ref=f3e146]:
+              - link "Ask AI Tutor" [ref=f3e147] [cursor=pointer]:
+                - /url: /chat
+              - link "Open notes" [ref=f3e154] [cursor=pointer]:
+                - /url: /notes
+              - link "Explore glossary" [ref=f3e161] [cursor=pointer]:
+                - /url: /glossary
+              - link "View calendar" [ref=f3e168] [cursor=pointer]:
+                - /url: /calendar
+          - generic [ref=f3e174]:
+            - generic [ref=f3e175]:
+              - heading "Upcoming" [level=3] [ref=f3e176]
+              - link "Calendar" [ref=f3e177] [cursor=pointer]:
+                - /url: /calendar
+            - generic [ref=f3e180]:
+              - generic [ref=f3e181]:
+                - generic [ref=f3e182]: Dec 7
+                - generic [ref=f3e183]: CA Results Submission Starts
+              - generic [ref=f3e184]:
+                - generic [ref=f3e185]: Dec 11
+                - generic [ref=f3e186]: CA Results Submission Ends
+              - generic [ref=f3e187]:
+                - generic [ref=f3e188]: Dec 12
+                - generic [ref=f3e189]: Lectures End
+          - generic [ref=f3e190]:
+            - generic [ref=f3e191]:
+              - heading "Your courses" [level=3] [ref=f3e192]
+              - link "View all" [ref=f3e193] [cursor=pointer]:
+                - /url: /courses
+            - generic [ref=f3e196]:
+              - link "CSC203 Discrete Structures" [ref=f3e197] [cursor=pointer]:
+                - /url: /courses/CSC203
+                - strong [ref=f3e198]: CSC203
+                - generic [ref=f3e199]: Discrete Structures
+              - link "CSC215 Digital Logic Design" [ref=f3e202] [cursor=pointer]:
+                - /url: /courses/CSC215
+                - strong [ref=f3e203]: CSC215
+                - generic [ref=f3e204]: Digital Logic Design
+              - link "COS201 Software Engineering & Java OOP" [ref=f3e207] [cursor=pointer]:
+                - /url: /courses/COS201
+                - strong [ref=f3e208]: COS201
+                - generic [ref=f3e209]: Software Engineering & Java OOP
+              - link "MTH201 Mathematical Methods I" [ref=f3e212] [cursor=pointer]:
+                - /url: /courses/MTH201
+                - strong [ref=f3e213]: MTH201
+                - generic [ref=f3e214]: Mathematical Methods I

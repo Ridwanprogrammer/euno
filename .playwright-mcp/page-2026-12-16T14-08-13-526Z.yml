@@ -1,0 +1,135 @@
+- generic [ref=f15e6]:
+  - link "Skip to main content" [ref=f15e7] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f15e8]:
+    - link "Euno home" [ref=f15e10] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f15e11]: Euno
+    - navigation "Primary" [ref=f15e12]:
+      - generic [ref=f15e13]:
+        - paragraph [ref=f15e14]: Study
+        - link "Dashboard" [ref=f15e15] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f15e20] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f15e24] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f15e29] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f15e34]:
+        - paragraph [ref=f15e35]: Tools
+        - link "AI Tutor" [ref=f15e36] [cursor=pointer]:
+          - /url: /chat
+        - link "Calendar" [ref=f15e41] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f15e45] [cursor=pointer]:
+          - /url: /progress
+    - generic [ref=f15e50]:
+      - generic [ref=f15e51]: E
+      - generic [ref=f15e52]:
+        - strong [ref=f15e53]: Euno
+        - generic [ref=f15e54]: Student workspace
+      - link "Settings" [ref=f15e55] [cursor=pointer]:
+        - /url: /settings
+  - generic [ref=f15e59]:
+    - banner [ref=f15e60]:
+      - generic [ref=f15e62]:
+        - paragraph [ref=f15e63]: Good afternoon, Euno
+        - paragraph [ref=f15e64]: Your workspace
+      - generic [ref=f15e65]:
+        - button "Search" [ref=f15e66] [cursor=pointer]:
+          - generic [ref=f15e70]: Search anything...
+          - generic [ref=f15e71]: Ctrl K
+        - button "Switch to light theme" [ref=f15e72] [cursor=pointer]
+        - button "Notifications (3)" [ref=f15e80] [cursor=pointer]:
+          - generic [ref=f15e84]: "3"
+        - button "Account menu" [ref=f15e86] [cursor=pointer]: E
+    - main [ref=f15e87]:
+      - generic [ref=f15e88]:
+        - generic [ref=f15e89]:
+          - generic [ref=f15e90]:
+            - paragraph [ref=f15e91]: Good afternoon, Euno
+            - heading "Learn. Grow. Achieve." [level=2] [ref=f15e92]
+            - paragraph [ref=f15e93]: Continue a lesson, review a course, or ask for help with a problem.
+            - generic [ref=f15e94]:
+              - link "Start an AI study session" [ref=f15e95] [cursor=pointer]:
+                - /url: /chat
+              - link "Browse courses" [ref=f15e98] [cursor=pointer]:
+                - /url: /courses
+          - generic [ref=f15e99]:
+            - generic [ref=f15e100]:
+              - strong [ref=f15e105]: "5"
+              - generic [ref=f15e106]: Enrolled courses
+            - generic [ref=f15e107]:
+              - strong [ref=f15e113]: "0"
+              - generic [ref=f15e114]: Topics available
+            - generic [ref=f15e115]:
+              - strong [ref=f15e120]: "3"
+              - generic [ref=f15e121]: Upcoming dates
+            - generic [ref=f15e122]:
+              - strong [ref=f15e128]: 0%
+              - generic [ref=f15e129]: Topics completed
+        - generic [ref=f15e130]:
+          - generic [ref=f15e131]:
+            - generic [ref=f15e132]:
+              - heading "Continue learning" [level=3] [ref=f15e133]
+              - link "View all" [ref=f15e134] [cursor=pointer]:
+                - /url: /courses
+            - link "CSC201 UML Class Diagrams & Relationships Continue" [ref=f15e137] [cursor=pointer]:
+              - /url: /courses/CSC201/topics/cos201-se-t3/learn
+              - generic [ref=f15e141]:
+                - generic [ref=f15e142]: CSC201
+                - strong [ref=f15e143]: UML Class Diagrams & Relationships
+              - generic [ref=f15e144]: Continue
+          - generic [ref=f15e147]:
+            - heading "Quick access" [level=3] [ref=f15e149]
+            - generic [ref=f15e150]:
+              - link "Ask AI Tutor" [ref=f15e151] [cursor=pointer]:
+                - /url: /chat
+              - link "Open notes" [ref=f15e158] [cursor=pointer]:
+                - /url: /notes
+              - link "Explore glossary" [ref=f15e165] [cursor=pointer]:
+                - /url: /glossary
+              - link "View calendar" [ref=f15e172] [cursor=pointer]:
+                - /url: /calendar
+          - generic [ref=f15e178]:
+            - generic [ref=f15e179]:
+              - heading "Upcoming" [level=3] [ref=f15e180]
+              - link "Calendar" [ref=f15e181] [cursor=pointer]:
+                - /url: /calendar
+            - generic [ref=f15e184]:
+              - generic [ref=f15e185]:
+                - generic [ref=f15e186]: Jan 9
+                - generic [ref=f15e187]: Examinations End
+              - generic [ref=f15e188]:
+                - generic [ref=f15e189]: Jan 11
+                - generic [ref=f15e190]: First Semester Break Begins
+              - generic [ref=f15e191]:
+                - generic [ref=f15e192]: Jan 24
+                - generic [ref=f15e193]: First Semester Break Ends
+          - generic [ref=f15e194]:
+            - generic [ref=f15e195]:
+              - heading "Your courses" [level=3] [ref=f15e196]
+              - link "View all" [ref=f15e197] [cursor=pointer]:
+                - /url: /courses
+            - generic [ref=f15e200]:
+              - link "CSC203 Discrete Structure" [ref=f15e201] [cursor=pointer]:
+                - /url: /courses/CSC203
+                - strong [ref=f15e202]: CSC203
+                - generic [ref=f15e203]: Discrete Structure
+              - link "CSC215 Digital Logic" [ref=f15e206] [cursor=pointer]:
+                - /url: /courses/CSC215
+                - strong [ref=f15e207]: CSC215
+                - generic [ref=f15e208]: Digital Logic
+              - link "COS201 Intro to Programming" [ref=f15e211] [cursor=pointer]:
+                - /url: /courses/COS201
+                - strong [ref=f15e212]: COS201
+                - generic [ref=f15e213]: Intro to Programming
+              - link "CSC201 Intro to Software Engineering" [ref=f15e216] [cursor=pointer]:
+                - /url: /courses/CSC201
+                - strong [ref=f15e217]: CSC201
+                - generic [ref=f15e218]: Intro to Software Engineering
+              - link "MTH201 Mathematical Methods I" [ref=f15e221] [cursor=pointer]:
+                - /url: /courses/MTH201
+                - strong [ref=f15e222]: MTH201
+                - generic [ref=f15e223]: Mathematical Methods I

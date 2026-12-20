@@ -1,0 +1,854 @@
+/* Hallmark · v2.0.0 — corrections to legacy page styles */
+/* critique: these rules only reconcile old light-workspace selectors with current tokens. */
+
+/* Corrections for legacy page styles that assumed the old light workspace wrapper. */
+
+/* Courses filter pills */
+.sf-course-filter {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-pill);
+  background: var(--sf-surface-2);
+  color: var(--sf-text-2);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: border-color var(--sf-t-fast) var(--sf-ease), background var(--sf-t-fast) var(--sf-ease), color var(--sf-t-fast) var(--sf-ease);
+}
+.sf-course-filter:hover { border-color: var(--sf-cyan); color: var(--sf-text); }
+.sf-course-filter.is-active { border-color: var(--sf-cyan); background: var(--sf-cyan-15); color: var(--sf-text); font-weight: 700; }
+.sf-courses-count { color: var(--sf-text-3); }
+.sf-courses-count strong { color: var(--sf-text); }
+
+/* Calendar — match the shell surface */
+.sf-calendar-page { color: var(--sf-text); }
+.sf-calendar-overview h1 { color: var(--sf-text); }
+.sf-calendar-overview p { color: var(--sf-text-2); }
+.sf-calendar-today { border: 1px solid var(--sf-blue); background: var(--sf-blue); color: var(--sf-on-dark); cursor: pointer; }
+.sf-calendar-today:hover { background: var(--sf-cyan); }
+.sf-calendar-grid-panel, .sf-upcoming-events { border-color: var(--sf-line); background: var(--sf-surface); box-shadow: var(--sf-shadow-1); }
+.sf-calendar-month, .sf-calendar-weekdays, .sf-upcoming-events__header { border-color: var(--sf-line); background: var(--sf-surface-2); }
+.sf-calendar-month-title, .sf-upcoming-events__header h2 { color: var(--sf-text); }
+.sf-calendar-event-count { border-color: var(--sf-cyan-25); background: var(--sf-cyan-10); color: var(--sf-cyan); }
+.sf-calendar-nav-button { color: var(--sf-text-3); }
+.sf-calendar-nav-button:hover { background: var(--sf-cyan-10); color: var(--sf-cyan); }
+.sf-calendar-weekdays { color: var(--sf-text-3); }
+.sf-calendar-days { gap: 0.25rem; background: var(--sf-surface); }
+.sf-calendar-days > div { border-radius: 10px; background: transparent; }
+.sf-calendar-day { border: 1px solid var(--sf-line); background: var(--sf-surface-2); color: var(--sf-text-2); }
+.sf-calendar-day-number { color: var(--sf-text); }
+.sf-calendar-day.is-today { border-color: var(--sf-cyan); background: var(--sf-cyan-10); box-shadow: inset 0 0 0 1px var(--sf-cyan); }
+.sf-calendar-day.is-today .sf-calendar-day-number { background: var(--sf-cyan); color: var(--sf-ink); }
+
+/* Course detail + topic reader inherit the shell text colour */
+.sf-course-detail-page, .sf-study-workspace { color: var(--sf-text); }
+.sf-course-detail-hero h1, .sf-course-topic-section h2 { color: var(--sf-text); }
+.sf-course-topic-card { border-color: var(--sf-line); background: var(--sf-surface); }
+.sf-course-topic-card:hover { border-color: var(--sf-cyan); }
+.sf-course-topic-title { color: var(--sf-text); }
+.sf-course-metadata { border-color: var(--sf-line); background: var(--sf-surface); }
+.sf-course-metadata-item { border-color: var(--sf-line); background: var(--sf-surface-2); }
+
+/* The calendar keeps its photo-led hero; the glossary follows workspace surfaces. */
+.sf-calendar-overview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--sf-cyan) 22%, transparent);
+  border-radius: var(--sf-radius-xl);
+  background:
+    linear-gradient(90deg, var(--sf-ink) 0%, color-mix(in srgb, var(--sf-ink) 94%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 92%, transparent) 100%),
+    url('/images/hero.png') right center / auto 158% no-repeat;
+  box-shadow: var(--sf-shadow-2);
+  color: var(--sf-on-dark);
+  animation: sfPageIn var(--sf-t-slow) var(--sf-ease) both;
+}
+.sf-calendar-overview h1 {
+  color: var(--sf-on-dark);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+.sf-calendar-overview p {
+  color: var(--sf-on-dark-2);
+  line-height: 1.7;
+}
+
+.glossary-page .sf-glossary-page-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: var(--sf-line);
+  background: var(--sf-surface);
+  box-shadow: var(--sf-shadow-1);
+  color: var(--sf-text);
+}
+
+.glossary-page .sf-glossary-hero-band {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-space-4);
+}
+
+.glossary-page .sf-glossary-page-header h1 {
+  color: var(--sf-text);
+}
+
+.glossary-page .sf-glossary-page-header .sf-glossary-hero-band p {
+  margin: 0.4rem 0 0;
+  color: var(--sf-text-2);
+}
+
+.glossary-page .sf-glossary-page-header__icon {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-cyan-12);
+  color: var(--sf-cyan);
+}
+
+/* Course detail uses the same hero band as the rest of the workspace */
+.sf-main-workspace--course-detail .sf-course-detail-hero,
+.sf-course-detail-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sf-cyan) 22%, transparent);
+  border-radius: var(--sf-radius-xl);
+  background:
+    linear-gradient(90deg, var(--sf-ink) 0%, color-mix(in srgb, var(--sf-ink) 94%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 92%, transparent) 100%),
+    url('/images/hero.png') right center / auto 158% no-repeat;
+  box-shadow: var(--sf-shadow-2);
+  animation: sfPageIn var(--sf-t-slow) var(--sf-ease) both;
+}
+.sf-course-detail-hero h1 {
+  color: var(--sf-on-dark);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+.sf-course-detail-hero p {
+  color: var(--sf-on-dark-2);
+}
+
+/* Compact date cells — half the previous height */
+.sf-calendar-days {
+  min-height: 200px;
+}
+
+.sf-calendar-day {
+  min-height: 60px;
+  aspect-ratio: auto;
+  padding: 0.4rem;
+}
+
+.sf-calendar-day-number {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .sf-course-filter { font-size: 0.7rem; padding-inline: 0.6rem; }
+  .sf-calendar-day { min-height: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-course-detail-hero { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glossary-page .sf-glossary-page-header,
+  .sf-calendar-overview { animation: none; }
+}
+
+/* The glossary has legacy light-only declarations in index.css. Override
+   them when the workspace is in its default dark theme. */
+:root:not([data-theme='light']) .glossary-page {
+  color: var(--sf-text-2);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-glossary-page-header,
+:root:not([data-theme='light']) .glossary-page .sf-glossary-controls-card,
+:root:not([data-theme='light']) .glossary-page .sf-glossary-list-panel,
+:root:not([data-theme='light']) .glossary-page .sf-glossary-detail-panel {
+  border-color: var(--sf-line);
+  background: var(--sf-surface);
+  box-shadow: var(--sf-shadow-1);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-glossary-page-header h1,
+:root:not([data-theme='light']) .glossary-page .sf-detail-title,
+:root:not([data-theme='light']) .glossary-page .sf-detail-placeholder h3,
+:root:not([data-theme='light']) .glossary-page .sf-term-card-name {
+  color: var(--sf-text);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-glossary-page-header > div > p:last-child,
+:root:not([data-theme='light']) .glossary-page .sf-detail-placeholder,
+:root:not([data-theme='light']) .glossary-page .sf-detail-placeholder p,
+:root:not([data-theme='light']) .glossary-page .sf-term-card-sub,
+:root:not([data-theme='light']) .glossary-page .sf-term-card-category,
+:root:not([data-theme='light']) .glossary-page .sf-markdown-body,
+:root:not([data-theme='light']) .glossary-page .sf-md-p,
+:root:not([data-theme='light']) .glossary-page .sf-examples-list li {
+  color: var(--sf-text-2);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-glossary-page-header__icon,
+:root:not([data-theme='light']) .glossary-page .sf-empty-icon-wrap {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-cyan-10);
+  color: var(--sf-cyan);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-search-input-wrap,
+:root:not([data-theme='light']) .glossary-page .sf-sort-select,
+:root:not([data-theme='light']) .glossary-page .sf-pill,
+:root:not([data-theme='light']) .glossary-page .sf-term-card,
+:root:not([data-theme='light']) .glossary-page .sf-tool-btn,
+:root:not([data-theme='light']) .glossary-page .sf-mobile-back-btn,
+:root:not([data-theme='light']) .glossary-page .sf-copy-latex-btn,
+:root:not([data-theme='light']) .glossary-page .sf-category-tag,
+:root:not([data-theme='light']) .glossary-page .sf-related-chip,
+:root:not([data-theme='light']) .glossary-page .sf-crumb-nav-btn {
+  border-color: var(--sf-line);
+  background: var(--sf-surface-2);
+  color: var(--sf-text-2);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-clear-btn {
+  background: var(--sf-surface-3);
+  color: var(--sf-text-2);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-clear-btn:hover {
+  background: var(--sf-cyan-10);
+  color: var(--sf-text);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-search-input-wrap input,
+:root:not([data-theme='light']) .glossary-page .sf-sort-select option {
+  color: var(--sf-text);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-search-input-wrap .sf-search-icon {
+  color: var(--sf-cyan);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-search-input-wrap input::placeholder,
+:root:not([data-theme='light']) .glossary-page .sf-sort-label,
+:root:not([data-theme='light']) .glossary-page .sf-az-btn,
+:root:not([data-theme='light']) .glossary-page .sf-list-stats,
+:root:not([data-theme='light']) .glossary-page .sf-detail-breadcrumbs,
+:root:not([data-theme='light']) .glossary-page .sf-crumb-root,
+:root:not([data-theme='light']) .glossary-page .sf-crumb-cat,
+:root:not([data-theme='light']) .glossary-page .sf-section-label {
+  color: var(--sf-text-3);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-search-input-wrap:focus-within,
+:root:not([data-theme='light']) .glossary-page .sf-az-btn:hover:not(:disabled),
+:root:not([data-theme='light']) .glossary-page .sf-tool-btn:hover,
+:root:not([data-theme='light']) .glossary-page .sf-mobile-back-btn:hover,
+:root:not([data-theme='light']) .glossary-page .sf-copy-latex-btn:hover,
+:root:not([data-theme='light']) .glossary-page .sf-crumb-nav-btn:hover:not(:disabled),
+:root:not([data-theme='light']) .glossary-page .sf-related-chip:hover {
+  border-color: var(--sf-cyan);
+  background: var(--sf-cyan-10);
+  color: var(--sf-text);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-search-shortcut-hint,
+:root:not([data-theme='light']) .glossary-page .sf-pill-count,
+:root:not([data-theme='light']) .glossary-page .sf-list-header,
+:root:not([data-theme='light']) .glossary-page .sf-list-keyboard-hint kbd,
+:root:not([data-theme='light']) .glossary-page .sf-term-disc-tag,
+:root:not([data-theme='light']) .glossary-page .sf-markdown-body code,
+:root:not([data-theme='light']) .glossary-page .sf-formal-box,
+:root:not([data-theme='light']) .glossary-page .sf-examples-list li {
+  border-color: var(--sf-line);
+  background: var(--sf-surface-3);
+  color: var(--sf-text-2);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-pill.active,
+:root:not([data-theme='light']) .glossary-page .sf-az-btn.active {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-cyan-12);
+  color: var(--sf-cyan);
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-pill.active .sf-pill-count {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-surface-3);
+  color: var(--sf-cyan);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-pill-starred.active {
+  border-color: var(--sf-citron-25);
+  background: var(--sf-citron-10);
+  color: var(--sf-citron);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-pill-starred.active .sf-pill-count {
+  border-color: var(--sf-citron-25);
+  background: var(--sf-surface-3);
+  color: var(--sf-citron);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-term-card:hover,
+:root:not([data-theme='light']) .glossary-page .sf-term-card.selected,
+:root:not([data-theme='light']) .glossary-page .sf-term-card[data-discipline="Computer Science"].selected,
+:root:not([data-theme='light']) .glossary-page .sf-term-card[data-discipline="Physics"].selected,
+:root:not([data-theme='light']) .glossary-page .sf-term-card[data-discipline="Chemistry"].selected {
+  border-color: var(--sf-cyan-25);
+  border-left-color: var(--sf-cyan);
+  background: var(--sf-cyan-08);
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-term-card.selected .sf-term-card-name,
+:root:not([data-theme='light']) .glossary-page .sf-term-card-arrow,
+:root:not([data-theme='light']) .glossary-page .sf-term-card.selected .sf-term-card-arrow,
+:root:not([data-theme='light']) .glossary-page .sf-crumb-disc,
+:root:not([data-theme='light']) .glossary-page .sf-md-h2,
+:root:not([data-theme='light']) .glossary-page .sf-md-h3,
+:root:not([data-theme='light']) .glossary-page .sf-glossary-page-header__icon,
+:root:not([data-theme='light']) .glossary-page .sf-origin-info strong {
+  color: var(--sf-cyan);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-term-disc-tag.disc-math,
+:root:not([data-theme='light']) .glossary-page .sf-term-disc-tag.disc-cs,
+:root:not([data-theme='light']) .glossary-page .sf-discipline-badge.disc-math,
+:root:not([data-theme='light']) .glossary-page .sf-discipline-badge.disc-cs,
+:root:not([data-theme='light']) .glossary-page .sf-tool-btn.sf-tool-ai {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-cyan-10);
+  color: var(--sf-cyan);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-detail-header,
+:root:not([data-theme='light']) .glossary-page .sf-term-card-footer,
+:root:not([data-theme='light']) .glossary-page .sf-az-scrubber-bar {
+  border-color: var(--sf-line);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-short-def-box,
+:root:not([data-theme='light']) .glossary-page .sf-origin-return-bar {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-cyan-08);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-markdown-body strong,
+:root:not([data-theme='light']) .glossary-page .sf-md-h1,
+:root:not([data-theme='light']) .glossary-page .sf-md-h3,
+:root:not([data-theme='light']) .glossary-page .sf-short-def-box p {
+  color: var(--sf-text);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-crumb-sep {
+  color: var(--sf-text-3);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-origin-info {
+  color: var(--sf-text-2);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-return-topic-btn.secondary-return {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-surface-2);
+  color: var(--sf-cyan);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-return-topic-btn.secondary-return:hover {
+  background: var(--sf-cyan-10);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-no-terms h4 {
+  color: var(--sf-text);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-no-terms p {
+  color: var(--sf-text-2);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-terms-scroll-list::-webkit-scrollbar-thumb {
+  background: var(--sf-line-strong);
+}
+
+:root:not([data-theme='light']) .glossary-page .sf-terms-scroll-list::-webkit-scrollbar-thumb:hover {
+  background: var(--sf-cyan-25);
+}
+
+/* ─── Notes page (review_1.png) ────────────────────────────── */
+
+.sf-notes-page {
+  max-width: var(--sf-container);
+  margin: 0 auto;
+}
+
+.sf-notes-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: var(--sf-space-6);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--sf-cyan) 22%, transparent);
+  border-radius: var(--sf-radius-xl);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 96%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 94%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 92%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--sf-blue) 18%, transparent), transparent 60%),
+    url('/images/hero.png') right center / auto 158% no-repeat;
+  box-shadow: var(--sf-shadow-2);
+  color: var(--sf-on-dark);
+  animation: sfPageIn var(--sf-t-slow) var(--sf-ease) both;
+}
+
+.sf-notes-hero-icon {
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  background: color-mix(in srgb, var(--sf-cyan) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sf-cyan) 35%, transparent);
+  border-radius: var(--sf-radius-lg);
+}
+
+.sf-notes-hero h1 {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--sf-on-dark);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.sf-notes-hero p {
+  margin: 0;
+  color: var(--sf-on-dark-2);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.sf-notes-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--sf-space-6);
+  align-items: start;
+}
+
+/* Library panel */
+.sf-notes-library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sf-space-5);
+}
+
+.sf-notes-library-header h2 {
+  margin: 0;
+  color: var(--sf-text);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sf-notes-new-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--sf-radius-pill);
+  background: var(--sf-cyan);
+  color: var(--sf-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--sf-t-fast) var(--sf-ease), background var(--sf-t-fast) var(--sf-ease);
+}
+
+.sf-notes-new-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--sf-citron-20);
+}
+
+.sf-notes-library-search {
+  position: relative;
+  margin-bottom: var(--sf-space-5);
+}
+
+.sf-notes-library-search input {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.75rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-md);
+  background: var(--sf-surface-2);
+  color: var(--sf-text);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.sf-notes-library-search input::placeholder {
+  color: var(--sf-text-3);
+}
+
+.sf-notes-library-search svg {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sf-text-3);
+}
+
+.sf-notes-course-filter {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: var(--sf-space-5);
+  color: var(--sf-text-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sf-notes-course-filter select {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-md);
+  background: var(--sf-surface-2);
+  color: var(--sf-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sf-notes-course-filter select:focus-visible {
+  outline: 2px solid var(--sf-cyan);
+  outline-offset: 2px;
+}
+
+button.sf-notes-related-item {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+}
+
+.sf-notes-index {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-xl);
+  background: var(--sf-surface);
+}
+
+.sf-notes-index-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: var(--sf-space-5);
+  padding-bottom: var(--sf-space-4);
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.sf-notes-index-header h2 {
+  margin: 0;
+  color: var(--sf-text);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.sf-notes-index-header p {
+  margin: 0.3rem 0 0;
+  color: var(--sf-text-3);
+  font-size: 0.82rem;
+}
+
+.sf-notes-index-header > span {
+  flex: none;
+  color: var(--sf-text-3);
+  font-size: 0.78rem;
+}
+
+.sf-notes-index-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sf-notes-index-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-lg);
+  background: var(--sf-canvas);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--sf-t-fast) var(--sf-ease), background var(--sf-t-fast) var(--sf-ease), transform var(--sf-t-fast) var(--sf-ease);
+}
+
+.sf-notes-index-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--sf-cyan-35);
+  background: var(--sf-cyan-05);
+}
+
+.sf-notes-index-card:focus-visible {
+  outline: 2px solid var(--sf-cyan);
+  outline-offset: 2px;
+}
+
+.sf-notes-index-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--sf-cyan-22);
+  border-radius: var(--sf-radius-md);
+  background: var(--sf-cyan-08);
+  color: var(--sf-cyan);
+}
+
+.sf-notes-index-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.22rem;
+}
+
+.sf-notes-index-course {
+  overflow: hidden;
+  color: var(--sf-text-3);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sf-notes-index-copy strong {
+  color: var(--sf-text);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.sf-notes-index-snippet {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--sf-text-2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sf-notes-index-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  color: var(--sf-text-3);
+  font-size: 0.72rem;
+}
+
+/* Detail panel */
+.sf-notes-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-space-4);
+  margin-bottom: var(--sf-space-6);
+  padding-bottom: var(--sf-space-4);
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.sf-notes-detail-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--sf-text-3);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.sf-notes-detail-breadcrumbs a {
+  color: var(--sf-cyan);
+  text-decoration: none;
+}
+
+.sf-notes-detail-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.sf-notes-detail-head h1 {
+  margin: 0;
+  color: var(--sf-text);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.sf-notes-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--sf-text-3);
+  font-size: 0.82rem;
+}
+
+.sf-notes-detail-body h1 {
+  margin: 0 0 var(--sf-space-4);
+  color: var(--sf-text);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.sf-notes-key-takeaway {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: var(--sf-space-6);
+  padding: var(--sf-space-5);
+  border: 1px solid color-mix(in srgb, var(--sf-cyan) 25%, transparent);
+  border-radius: var(--sf-radius-lg);
+  background: color-mix(in srgb, var(--sf-cyan) 8%, var(--sf-surface));
+}
+
+.sf-key-takeaway-icon {
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  background: var(--sf-cyan-10);
+  border: 1px solid color-mix(in srgb, var(--sf-cyan) 25%, transparent);
+  border-radius: var(--sf-radius-md);
+}
+
+.sf-key-takeaway-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--sf-cyan);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-notes-content {
+  margin-bottom: var(--sf-space-6);
+}
+
+.sf-notes-takeaway {
+  padding: var(--sf-space-5);
+  border: 1px solid var(--sf-line-strong);
+  border-radius: var(--sf-radius-md);
+  background: var(--sf-cyan-07);
+}
+
+.sf-notes-takeaway strong {
+  color: var(--sf-cyan);
+  font-size: 0.8rem;
+}
+
+.sf-notes-takeaway p {
+  margin: 0.4rem 0 0;
+  color: var(--sf-text-2);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Related sidebar */
+.sf-notes-related {
+  margin-top: var(--sf-space-6);
+}
+
+.sf-notes-related h3 {
+  margin: 0 0 var(--sf-space-4);
+  color: var(--sf-text);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sf-notes-related-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: var(--sf-radius-md);
+  background: transparent;
+  color: var(--sf-text-2);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--sf-t-fast) var(--sf-ease);
+}
+
+.sf-notes-related-item:hover {
+  background: var(--sf-cyan-08);
+  color: var(--sf-text);
+}
+
+/* Pager */
+.sf-notes-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--sf-space-6);
+  padding-top: var(--sf-space-5);
+  border-top: 1px solid var(--sf-line);
+}
+
+.sf-notes-pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--sf-radius-pill);
+  background: transparent;
+  color: var(--sf-text-2);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--sf-line);
+  transition: all var(--sf-t-fast) var(--sf-ease);
+}
+
+.sf-notes-pager-btn:hover:not(:disabled) {
+  border-color: var(--sf-cyan);
+  background: var(--sf-cyan-08);
+  color: var(--sf-text);
+}
+
+.sf-notes-pager-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .sf-notes-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-notes-library {
+    border-bottom: 1px solid var(--sf-line);
+    padding-bottom: var(--sf-space-6);
+    margin-bottom: var(--sf-space-6);
+  }
+}

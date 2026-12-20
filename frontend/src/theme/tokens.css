@@ -1,0 +1,154 @@
+/* Euno UI Elevation — design tokens
+   Hallmark floor: every colour and font lives here; nothing literal past this block. */
+:root {
+  /* Core palette — deep navy, electric blue, cyan accents */
+  --sf-ink: #06101c;
+  --sf-navy: #0a1729;
+  --sf-navy-2: #0e2038;
+  --sf-blue: #0a63e6;
+  --sf-cyan: #2ba9ff;
+  --sf-cyan-soft: #8bd4ff;
+  --sf-citron: #fbbf24;
+  --sf-success: #34d399;
+  --sf-warning: #fbbf24;
+  --sf-paper: #f4f8fc;
+  --sf-white: #ffffff;
+
+  /* Text */
+  --sf-text: #eaf3ff;
+  --sf-text-2: #a9bdd4;
+  --sf-text-3: #9bb0c7;
+  --sf-text-dark: #0d2137;
+
+  /* Surfaces */
+  --sf-surface: rgba(13, 28, 48, 0.86);
+  --sf-surface-2: rgba(17, 36, 61, 0.92);
+  --sf-surface-3: rgba(22, 45, 74, 0.96);
+  --sf-line: rgba(138, 180, 224, 0.13);
+  --sf-line-strong: rgba(138, 180, 224, 0.24);
+
+  /* Type — one interface family, one accent family */
+  --sf-font: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --sf-font-accent: 'Lemon', cursive;
+
+  /* Spatial scale */
+  --sf-space-1: 0.25rem;
+  --sf-space-2: 0.5rem;
+  --sf-space-3: 0.75rem;
+  --sf-space-4: 1rem;
+  --sf-space-5: 1.5rem;
+  --sf-space-6: 2rem;
+  --sf-space-7: 3rem;
+  --sf-space-8: 4rem;
+
+  /* Radii */
+  --sf-radius-sm: 8px;
+  --sf-radius-md: 12px;
+  --sf-radius-lg: 20px;
+  --sf-radius-xl: 28px;
+  --sf-radius-pill: 999px;
+
+  /* Shadows */
+  --sf-shadow-1: 0 4px 18px rgba(0, 0, 0, 0.18);
+  --sf-shadow-2: 0 18px 48px rgba(0, 0, 0, 0.28);
+  --sf-shadow-glow: 0 0 32px rgba(43, 169, 255, 0.18);
+
+  /* Alpha steps — every translucent surface resolves through a token */
+  --sf-cyan-06: rgba(43, 169, 255, 0.06);
+  --sf-cyan-07: rgba(43, 169, 255, 0.07);
+  --sf-cyan-08: rgba(43, 169, 255, 0.08);
+  --sf-cyan-09: rgba(43, 169, 255, 0.09);
+  --sf-cyan-10: rgba(43, 169, 255, 0.1);
+  --sf-cyan-12: rgba(43, 169, 255, 0.12);
+  --sf-cyan-13: rgba(43, 169, 255, 0.13);
+  --sf-cyan-14: rgba(43, 169, 255, 0.14);
+  --sf-cyan-15: rgba(43, 169, 255, 0.15);
+  --sf-cyan-18: rgba(43, 169, 255, 0.18);
+  --sf-cyan-20: rgba(43, 169, 255, 0.2);
+  --sf-cyan-22: rgba(43, 169, 255, 0.22);
+  --sf-cyan-25: rgba(43, 169, 255, 0.25);
+  --sf-cyan-28: rgba(43, 169, 255, 0.28);
+  --sf-cyan-32: rgba(43, 169, 255, 0.32);
+  --sf-cyan-34: rgba(43, 169, 255, 0.34);
+  --sf-citron-10: rgba(43, 169, 255, 0.1);
+  --sf-citron-20: rgba(43, 169, 255, 0.2);
+  --sf-citron-24: rgba(43, 169, 255, 0.24);
+  --sf-citron-25: rgba(43, 169, 255, 0.25);
+  --sf-white-03: rgba(255, 255, 255, 0.03);
+  --sf-white-05: rgba(255, 255, 255, 0.05);
+  --sf-white-92: rgba(255, 255, 255, 0.92);
+  --sf-white-96: rgba(255, 255, 255, 0.96);
+  --sf-ink-88: rgba(6, 16, 28, 0.88);
+  --sf-paper-90: rgba(244, 248, 252, 0.9);
+  --sf-paper-98: rgba(244, 248, 252, 0.98);
+  --sf-black-18: rgba(0, 0, 0, 0.18);
+  --sf-black-28: rgba(0, 0, 0, 0.28);
+  --sf-black-32: rgba(0, 0, 0, 0.32);
+  --sf-backdrop: rgba(3, 8, 15, 0.66);
+  --sf-danger: #ff9b9b;
+  --sf-danger-strong: #b42318;
+  --sf-danger-border: #ff8f8f;
+  --sf-danger-10: rgba(255, 100, 100, 0.1);
+  --sf-danger-30: rgba(255, 120, 120, 0.3);
+  --sf-navy-side: #0c1d33;
+
+  /* Light canvas values — declared here so no rule needs a literal colour */
+  --sf-light-text: #10263f;
+  --sf-light-text-2: #405a74;
+  --sf-light-text-3: #526377;
+  --sf-light-text-soft: #334a61;
+  --sf-light-surface: #ffffff;
+  --sf-light-surface-2: #f8fafd;
+  --sf-light-surface-3: #eef3f8;
+  --sf-light-line: rgba(13, 33, 55, 0.12);
+  --sf-light-line-strong: rgba(13, 33, 55, 0.2);
+  --sf-light-accent: #005fc8;
+  --sf-light-citron: #a16207;
+  --sf-light-danger: #a3211a;
+  --sf-on-dark: #eaf3ff;
+  --sf-on-dark-2: #a9bdd4;
+
+  /* Motion — transform + opacity only */
+  --sf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sf-t-fast: 150ms;
+  --sf-t-base: 240ms;
+  --sf-t-slow: 420ms;
+
+  /* Container */
+  --sf-container: 1400px;
+}
+
+/* Light theme: only the document canvas flips. Dark regions (rail, topbar,
+   chat, marketing hero) keep their own tokens so text never loses contrast. */
+:root[data-theme='light'] {
+  --bg: #f4f8fc;
+  --text: #10263f;
+  --bg-gradient: radial-gradient(circle at top right, rgba(0, 124, 254, 0.08), transparent 40%);
+}
+
+:root[data-theme='light'] body {
+  background-color: var(--bg);
+  background-image: var(--bg-gradient);
+  color: var(--text);
+}
+
+/* Reduced motion — all animation collapses */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus — instant, always visible */
+:focus-visible {
+  outline: 2px solid var(--sf-cyan);
+  outline-offset: 3px;
+}
+
+/* No horizontal overflow anywhere */
+html, body {
+  overflow-x: clip;
+}

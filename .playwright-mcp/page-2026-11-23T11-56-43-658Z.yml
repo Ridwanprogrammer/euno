@@ -1,0 +1,31 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e5]:
+    - generic [ref=f8e6]:
+      - img "StudyFlow logo" [ref=f8e8]
+      - heading "Welcome back" [level=1] [ref=f8e9]
+      - paragraph [ref=f8e10]: Sign in to continue your learning journey
+    - generic [ref=f8e11]:
+      - generic [ref=f8e12]:
+        - generic [ref=f8e13]: Email*
+        - textbox "Email" [ref=f8e15]:
+          - /placeholder: Enter your email
+      - generic [ref=f8e16]:
+        - generic [ref=f8e17]: Password*
+        - generic [ref=f8e18]:
+          - textbox "Password" [ref=f8e19]:
+            - /placeholder: Enter your password
+          - button [aria-hidden] [ref=f8e20]
+      - generic [ref=f8e24]:
+        - generic [ref=f8e25] [cursor=pointer]:
+          - checkbox "Remember me" [ref=f8e26]
+          - generic [ref=f8e27]: Remember me
+        - link "Forgot password?" [ref=f8e28] [cursor=pointer]:
+          - /url: /forgot-password
+      - button "Sign In" [ref=f8e29] [cursor=pointer]
+    - paragraph [ref=f8e30]:
+      - text: Don't have an account?
+      - link "Create one" [ref=f8e31] [cursor=pointer]:
+        - /url: /register
+  - iframe [ref=f8e32]:
+    - button "Powered by Netlify — build your own site" [ref=f9e3] [cursor=pointer]:
+      - generic [ref=f9e9]: Powered by Netlify

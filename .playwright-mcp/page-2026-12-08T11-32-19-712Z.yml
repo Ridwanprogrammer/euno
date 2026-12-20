@@ -1,0 +1,398 @@
+- generic [ref=f15e7]:
+  - banner [ref=f15e8]:
+    - link "Euno dashboard" [ref=f15e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f15e10]: Euno
+    - navigation "Learning navigation" [ref=f15e11]:
+      - link "Back to course" [ref=f15e12] [cursor=pointer]:
+        - /url: /courses/CSC215
+      - link "Dashboard" [ref=f15e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f15e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f15e15]:
+    - generic [ref=f15e16]:
+      - generic [ref=f15e17]:
+        - link "CSC215" [ref=f15e18] [cursor=pointer]:
+          - /url: /courses/CSC215
+        - heading "Number Systems and Codes" [level=1] [ref=f15e22]
+        - paragraph [ref=f15e23]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f15e24] [cursor=pointer]:
+          - /url: /courses/CSC215/topics/csc215-t1/notes
+      - region "Guided learning session" [ref=f15e356]:
+        - navigation "Lesson progress" [ref=f15e357]:
+          - generic [ref=f15e358]: Lesson path
+          - list [ref=f15e359]:
+            - listitem [ref=f15e360]:
+              - 'generic "Current step: The same value, written in different bases" [ref=f15e361]':
+                - generic [aria-hidden] [ref=f15e362]: "1"
+                - generic [ref=f15e363]: The same value, written in different bases
+            - listitem [ref=f15e364]:
+              - 'generic "Up next: Convert by dividing whole numbers and multiplying fractions" [ref=f15e365]':
+                - generic [aria-hidden] [ref=f15e366]: "2"
+                - generic [ref=f15e367]: Convert by dividing whole numbers and multiplying fractions
+            - listitem [ref=f15e368]:
+              - 'generic "Up next: Group bits to switch bases quickly" [ref=f15e369]':
+                - generic [aria-hidden] [ref=f15e370]: "3"
+                - generic [ref=f15e371]: Group bits to switch bases quickly
+            - listitem [ref=f15e372]:
+              - 'generic "Up next: A bit pattern alone does not say whether it is negative" [ref=f15e373]':
+                - generic [aria-hidden] [ref=f15e374]: "4"
+                - generic [ref=f15e375]: A bit pattern alone does not say whether it is negative
+            - listitem [ref=f15e376]:
+              - 'generic "Up next: BCD stores decimal digits, not the binary value" [ref=f15e377]':
+                - generic [aria-hidden] [ref=f15e378]: "5"
+                - generic [ref=f15e379]: BCD stores decimal digits, not the binary value
+        - generic [ref=f15e380]:
+          - article [ref=f15e381]:
+            - heading "The same value, written in different bases" [level=2] [ref=f15e382]
+            - paragraph [ref=f15e939]: The base tells you what each position is worth. In binary each place is a power of 2, so a bit pattern is a sum of powers of two.
+            - generic [ref=f15e385]:
+              - generic [ref=f15e386]:
+                - heading "Add the place values" [level=3] [ref=f15e387]
+                - paragraph [ref=f15e941]:
+                  - text: For
+                  - generic [ref=f15e942]:
+                    - math [ref=f15e944]:
+                      - generic [ref=f15e946]:
+                        - generic [ref=f15e947]: (
+                        - generic [ref=f15e948]:
+                          - generic [ref=f15e949]: d
+                          - generic [ref=f15e950]: "n"
+                        - generic [ref=f15e951]:
+                          - generic [ref=f15e952]: d
+                          - generic [ref=f15e953]:
+                            - generic [ref=f15e954]: "n"
+                            - generic [ref=f15e955]: −
+                            - generic [ref=f15e956]: "1"
+                        - generic [ref=f15e957]: …
+                        - generic [ref=f15e958]:
+                          - generic [ref=f15e959]: d
+                          - generic [ref=f15e960]: "0"
+                        - generic [ref=f15e961]:
+                          - generic [ref=f15e962]: )
+                          - generic [ref=f15e963]: b
+                    - generic [ref=f15e965]:
+                      - text: (
+                      - generic [ref=f15e966]:
+                        - text: d
+                        - generic [ref=f15e967]: "n"
+                      - generic [ref=f15e975]:
+                        - text: d
+                        - generic [ref=f15e976]: n−1
+                      - text: …
+                      - generic [ref=f15e985]:
+                        - text: d
+                        - generic [ref=f15e986]: "0"
+                      - generic [ref=f15e994]:
+                        - text: )
+                        - generic [ref=f15e995]: b
+                  - text: the value is
+                  - generic [ref=f15e1003]:
+                    - math [ref=f15e1005]:
+                      - generic [ref=f15e1007]:
+                        - generic [ref=f15e1008]: ∑
+                        - generic [ref=f15e1009]:
+                          - generic [ref=f15e1010]: d
+                          - generic [ref=f15e1011]: i
+                        - generic [ref=f15e1012]:
+                          - generic [ref=f15e1013]: b
+                          - generic [ref=f15e1014]: i
+                    - generic [ref=f15e1016]:
+                      - text: ∑
+                      - generic [ref=f15e1017]:
+                        - text: d
+                        - generic [ref=f15e1018]: i
+                      - generic [ref=f15e1026]:
+                        - text: b
+                        - generic [ref=f15e1027]: i
+                  - text: . For
+                  - generic [ref=f15e1032]:
+                    - math [ref=f15e1034]:
+                      - generic [ref=f15e1037]:
+                        - generic [ref=f15e1038]: "1101"
+                        - generic [ref=f15e1039]: "2"
+                    - generic [ref=f15e1041]:
+                      - text: "110"
+                      - generic [ref=f15e1042]:
+                        - text: "1"
+                        - generic [ref=f15e1043]: "2"
+                  - text: ":"
+                  - generic [ref=f15e1051]:
+                    - math [ref=f15e1053]:
+                      - generic [ref=f15e1055]:
+                        - generic [ref=f15e1056]: "1"
+                        - generic [ref=f15e1057]: ⋅
+                        - generic [ref=f15e1058]: "8"
+                        - generic [ref=f15e1059]: +
+                        - generic [ref=f15e1060]: "1"
+                        - generic [ref=f15e1061]: ⋅
+                        - generic [ref=f15e1062]: "4"
+                        - generic [ref=f15e1063]: +
+                        - generic [ref=f15e1064]: "0"
+                        - generic [ref=f15e1065]: ⋅
+                        - generic [ref=f15e1066]: "2"
+                        - generic [ref=f15e1067]: +
+                        - generic [ref=f15e1068]: "1"
+                        - generic [ref=f15e1069]: ⋅
+                        - generic [ref=f15e1070]: "1"
+                        - generic [ref=f15e1071]: =
+                        - generic [ref=f15e1072]: "13"
+                    - generic [aria-hidden] [ref=f15e1073]:
+                      - generic [ref=f15e1074]: 1 ⋅
+                      - generic [ref=f15e1075]: 8 +
+                      - generic [ref=f15e1076]: 1 ⋅
+                      - generic [ref=f15e1077]: 4 +
+                      - generic [ref=f15e1078]: 0 ⋅
+                      - generic [ref=f15e1079]: 2 +
+                      - generic [ref=f15e1080]: 1 ⋅
+                      - generic [ref=f15e1081]: 1 =
+                      - generic [ref=f15e1082]: "13"
+                  - text: .
+              - generic [ref=f15e531]:
+                - heading "Why binary at all?" [level=3] [ref=f15e532]
+                - paragraph [ref=f15e1084]: "A digital circuit has two stable states, so 0 and 1 are a natural representation. Other bases are shorthand for the same bits: one hexadecimal digit is exactly four bits."
+            - generic [ref=f15e535]:
+              - generic [ref=f15e536]: Let’s work through an example
+              - paragraph [ref=f15e1086]:
+                - generic [ref=f15e1087]:
+                  - math [ref=f15e1089]:
+                    - generic [ref=f15e1091]:
+                      - generic [ref=f15e1092]: "2"
+                      - generic [ref=f15e1093]: B
+                      - generic [ref=f15e1094]:
+                        - generic [ref=f15e1095]: "6"
+                        - generic [ref=f15e1096]: "16"
+                      - generic [ref=f15e1097]: =
+                      - generic [ref=f15e1098]: "2"
+                      - generic [ref=f15e1099]: ⋅
+                      - generic [ref=f15e1100]: "256"
+                      - generic [ref=f15e1101]: +
+                      - generic [ref=f15e1102]: "11"
+                      - generic [ref=f15e1103]: ⋅
+                      - generic [ref=f15e1104]: "16"
+                      - generic [ref=f15e1105]: +
+                      - generic [ref=f15e1106]: "6"
+                      - generic [ref=f15e1107]: =
+                      - generic [ref=f15e1108]:
+                        - generic [ref=f15e1109]: "694"
+                        - generic [ref=f15e1110]: "10"
+                  - generic [aria-hidden] [ref=f15e1111]:
+                    - generic [ref=f15e1112]:
+                      - text: 2B
+                      - generic [ref=f15e1113]:
+                        - text: "6"
+                        - generic [ref=f15e1114]: "16"
+                      - text: =
+                    - generic [ref=f15e1123]: 2 ⋅
+                    - generic [ref=f15e1124]: 256 +
+                    - generic [ref=f15e1125]: 11 ⋅
+                    - generic [ref=f15e1126]: 16 +
+                    - generic [ref=f15e1127]: 6 =
+                    - generic [ref=f15e1128]:
+                      - text: "69"
+                      - generic [ref=f15e1129]:
+                        - text: "4"
+                        - generic [ref=f15e1130]: "10"
+                - text: ". In bits:"
+                - generic [ref=f15e1139]:
+                  - math [ref=f15e1141]:
+                    - generic [ref=f15e1143]:
+                      - generic [ref=f15e1144]: "0010"
+                      - generic [ref=f15e1145]: "1011"
+                      - generic [ref=f15e1146]: "0110"
+                  - generic [ref=f15e1148]: "001010110110"
+                - text: .
+          - article [ref=f15e603]:
+            - generic [ref=f15e604]: Your turn
+            - heading [level=3] [ref=f15e605]:
+              - paragraph [ref=f15e1152]:
+                - text: What is
+                - generic [ref=f15e1153]:
+                  - math [ref=f15e1155]:
+                    - generic [ref=f15e1158]:
+                      - generic [ref=f15e1159]: "1101"
+                      - generic [ref=f15e1160]: "2"
+                  - generic [ref=f15e1162]:
+                    - text: "110"
+                    - generic [ref=f15e1163]:
+                      - text: "1"
+                      - generic [ref=f15e1164]: "2"
+                - text: in decimal?
+            - generic [ref=f15e1172]:
+              - generic [ref=f15e1173]: You
+              - paragraph [ref=f15e1174]: $13$
+            - generic [ref=f15e1175]:
+              - paragraph [ref=f15e1177]:
+                - text: "Exactly:"
+                - generic [ref=f15e1178]:
+                  - math [ref=f15e1180]:
+                    - generic [ref=f15e1182]:
+                      - generic [ref=f15e1183]: "8"
+                      - generic [ref=f15e1184]: +
+                      - generic [ref=f15e1185]: "4"
+                      - generic [ref=f15e1186]: +
+                      - generic [ref=f15e1187]: "0"
+                      - generic [ref=f15e1188]: +
+                      - generic [ref=f15e1189]: "1"
+                      - generic [ref=f15e1190]: =
+                      - generic [ref=f15e1191]: "13"
+                  - generic [aria-hidden] [ref=f15e1192]:
+                    - generic [ref=f15e1193]: 8 +
+                    - generic [ref=f15e1194]: 4 +
+                    - generic [ref=f15e1195]: 0 +
+                    - generic [ref=f15e1196]: 1 =
+                    - generic [ref=f15e1197]: "13"
+                - text: .
+              - generic "Why each option is right or wrong" [ref=f15e1198]:
+                - generic [ref=f15e1199]: Check every option
+                - list [ref=f15e1200]:
+                  - listitem [ref=f15e1201]:
+                    - paragraph [ref=f15e1203]:
+                      - generic [ref=f15e1204]:
+                        - math [ref=f15e1206]:
+                          - generic [ref=f15e1207]: "13"
+                        - generic [ref=f15e1211]: "13"
+                    - paragraph [ref=f15e1213]:
+                      - text: "Correct:"
+                      - generic [ref=f15e1214]:
+                        - math [ref=f15e1216]:
+                          - generic [ref=f15e1218]:
+                            - generic [ref=f15e1219]:
+                              - generic [ref=f15e1220]: "1101"
+                              - generic [ref=f15e1221]: "2"
+                            - generic [ref=f15e1222]: =
+                            - generic [ref=f15e1223]: "1"
+                            - generic [ref=f15e1224]: ⋅
+                            - generic [ref=f15e1225]: "8"
+                            - generic [ref=f15e1226]: +
+                            - generic [ref=f15e1227]: "1"
+                            - generic [ref=f15e1228]: ⋅
+                            - generic [ref=f15e1229]: "4"
+                            - generic [ref=f15e1230]: +
+                            - generic [ref=f15e1231]: "0"
+                            - generic [ref=f15e1232]: ⋅
+                            - generic [ref=f15e1233]: "2"
+                            - generic [ref=f15e1234]: +
+                            - generic [ref=f15e1235]: "1"
+                            - generic [ref=f15e1236]: ⋅
+                            - generic [ref=f15e1237]: "1"
+                            - generic [ref=f15e1238]: =
+                            - generic [ref=f15e1239]: "13"
+                        - generic [aria-hidden] [ref=f15e1240]:
+                          - generic [ref=f15e1241]:
+                            - text: "110"
+                            - generic [ref=f15e1242]:
+                              - text: "1"
+                              - generic [ref=f15e1243]: "2"
+                            - text: =
+                          - generic [ref=f15e1251]: 1 ⋅
+                          - generic [ref=f15e1252]: 8 +
+                          - generic [ref=f15e1253]: 1 ⋅
+                          - generic [ref=f15e1254]: 4 +
+                          - generic [ref=f15e1255]: 0 ⋅
+                          - generic [ref=f15e1256]: 2 +
+                          - generic [ref=f15e1257]: 1 ⋅
+                          - generic [ref=f15e1258]: 1 =
+                          - generic [ref=f15e1259]: "13"
+                      - text: .
+                  - listitem [ref=f15e1260]:
+                    - paragraph [ref=f15e1262]:
+                      - generic [ref=f15e1263]:
+                        - math [ref=f15e1265]:
+                          - generic [ref=f15e1266]: "11"
+                        - generic [ref=f15e1270]: "11"
+                    - paragraph [ref=f15e1272]:
+                      - text: Not quite.
+                      - generic [ref=f15e1273]:
+                        - math [ref=f15e1275]:
+                          - generic [ref=f15e1278]:
+                            - generic [ref=f15e1279]: "11"
+                            - generic [ref=f15e1280]: "10"
+                        - generic [ref=f15e1282]:
+                          - text: "1"
+                          - generic [ref=f15e1283]:
+                            - text: "1"
+                            - generic [ref=f15e1284]: "10"
+                      - text: is
+                      - generic [ref=f15e1293]:
+                        - math [ref=f15e1295]:
+                          - generic [ref=f15e1298]:
+                            - generic [ref=f15e1299]: "1011"
+                            - generic [ref=f15e1300]: "2"
+                        - generic [ref=f15e1302]:
+                          - text: "101"
+                          - generic [ref=f15e1303]:
+                            - text: "1"
+                            - generic [ref=f15e1304]: "2"
+                      - text: ; with digits
+                      - generic [ref=f15e1312]:
+                        - math [ref=f15e1314]:
+                          - generic [ref=f15e1315]: "1101"
+                        - generic [ref=f15e1319]: "1101"
+                      - text: the 2's place is 0, giving
+                      - generic [ref=f15e1320]:
+                        - math [ref=f15e1322]:
+                          - generic [ref=f15e1324]:
+                            - generic [ref=f15e1325]: "8"
+                            - generic [ref=f15e1326]: +
+                            - generic [ref=f15e1327]: "4"
+                            - generic [ref=f15e1328]: +
+                            - generic [ref=f15e1329]: "1"
+                            - generic [ref=f15e1330]: =
+                            - generic [ref=f15e1331]: "13"
+                        - generic [aria-hidden] [ref=f15e1332]:
+                          - generic [ref=f15e1333]: 8 +
+                          - generic [ref=f15e1334]: 4 +
+                          - generic [ref=f15e1335]: 1 =
+                          - generic [ref=f15e1336]: "13"
+                      - text: .
+                  - listitem [ref=f15e1337]:
+                    - paragraph [ref=f15e1339]:
+                      - generic [ref=f15e1340]:
+                        - math [ref=f15e1342]:
+                          - generic [ref=f15e1343]: "14"
+                        - generic [ref=f15e1347]: "14"
+                    - paragraph [ref=f15e1349]:
+                      - text: Not quite.
+                      - generic [ref=f15e1350]:
+                        - math [ref=f15e1352]:
+                          - generic [ref=f15e1355]:
+                            - generic [ref=f15e1356]: "14"
+                            - generic [ref=f15e1357]: "10"
+                        - generic [ref=f15e1359]:
+                          - text: "1"
+                          - generic [ref=f15e1360]:
+                            - text: "4"
+                            - generic [ref=f15e1361]: "10"
+                      - text: is
+                      - generic [ref=f15e1370]:
+                        - math [ref=f15e1372]:
+                          - generic [ref=f15e1375]:
+                            - generic [ref=f15e1376]: "1110"
+                            - generic [ref=f15e1377]: "2"
+                        - generic [ref=f15e1379]:
+                          - text: "111"
+                          - generic [ref=f15e1380]:
+                            - text: "0"
+                            - generic [ref=f15e1381]: "2"
+                      - text: ; here the last bit is 1 and the third bit is 0, so
+                      - generic [ref=f15e1389]:
+                        - math [ref=f15e1391]:
+                          - generic [ref=f15e1393]:
+                            - generic [ref=f15e1394]: "8"
+                            - generic [ref=f15e1395]: +
+                            - generic [ref=f15e1396]: "4"
+                            - generic [ref=f15e1397]: +
+                            - generic [ref=f15e1398]: "1"
+                            - generic [ref=f15e1399]: =
+                            - generic [ref=f15e1400]: "13"
+                        - generic [aria-hidden] [ref=f15e1401]:
+                          - generic [ref=f15e1402]: 8 +
+                          - generic [ref=f15e1403]: 4 +
+                          - generic [ref=f15e1404]: 1 =
+                          - generic [ref=f15e1405]: "13"
+                      - text: .
+          - navigation "Lesson navigation" [ref=f15e670]:
+            - button "Previous" [disabled] [ref=f15e671]
+            - button "Continue" [ref=f15e1406] [cursor=pointer]

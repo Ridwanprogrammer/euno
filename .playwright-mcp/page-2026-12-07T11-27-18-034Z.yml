@@ -1,0 +1,50 @@
+- generic [ref=f8e7]:
+  - banner [ref=f8e8]:
+    - link "Euno dashboard" [ref=f8e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f8e10]: Euno
+    - navigation "Learning navigation" [ref=f8e11]:
+      - link "Back to course" [ref=f8e12] [cursor=pointer]:
+        - /url: /courses/MTH201
+      - link "Dashboard" [ref=f8e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f8e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f8e15]:
+    - generic [ref=f8e16]:
+      - generic [ref=f8e17]:
+        - link "MTH201" [ref=f8e18] [cursor=pointer]:
+          - /url: /courses/MTH201
+        - heading "Domain and Range" [level=1] [ref=f8e22]
+        - paragraph [ref=f8e23]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f8e24] [cursor=pointer]:
+          - /url: /courses/MTH201/topics/domain/notes
+      - region "Guided learning session" [ref=f8e25]:
+        - generic [ref=f8e26]:
+          - article [ref=f8e27]:
+            - heading "Domain is what can go in" [level=2] [ref=f8e28]
+            - paragraph [ref=f8e30]: The domain is the set of permitted inputs. The range is the set of outputs the rule actually produces.
+            - generic [ref=f8e32]:
+              - heading "Why it matters" [level=3] [ref=f8e33]
+              - paragraph [ref=f8e35]: Two rules can look different but share a domain; the domain decides which inputs are legal.
+            - generic [ref=f8e36]:
+              - generic [ref=f8e37]: Let’s work through an example
+              - paragraph [ref=f8e39]: For f(x) = 1/x on R, negative inputs are allowed, but 0 is not.
+          - article [ref=f8e40]:
+            - generic [ref=f8e41]: Your turn
+            - heading [level=3] [ref=f8e42]:
+              - paragraph [ref=f8e44]: Which value is excluded from the domain of f(x) = 1/x?
+            - generic [ref=f8e45]:
+              - group "Choose the reasoning that best answers the question" [ref=f8e46]:
+                - generic [ref=f8e48] [cursor=pointer]:
+                  - radio "-1" [ref=f8e49]
+                  - paragraph [ref=f8e52]: "-1"
+                - generic [ref=f8e53] [cursor=pointer]:
+                  - radio "0" [ref=f8e54]
+                  - paragraph [ref=f8e57]: "0"
+                - generic [ref=f8e58] [cursor=pointer]:
+                  - radio "1" [ref=f8e59]
+                  - paragraph [ref=f8e62]: "1"
+              - button "Check my reasoning" [disabled] [ref=f8e63]
+          - navigation "Lesson navigation" [ref=f8e64]:
+            - button "Previous" [disabled] [ref=f8e65]

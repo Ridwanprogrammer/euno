@@ -1,0 +1,79 @@
+- generic [ref=f8e6]:
+  - link "Skip to main content" [ref=f8e7] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f8e8]:
+    - link "StudyFlow home" [ref=f8e10] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f8e11]:
+        - strong [ref=f8e12]: Study
+        - emphasis [ref=f8e13]: Flow
+    - navigation "Primary" [ref=f8e14]:
+      - generic [ref=f8e15]:
+        - paragraph [ref=f8e16]: Study
+        - link "Dashboard" [ref=f8e17] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f8e22] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f8e26] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f8e31] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f8e36]:
+        - paragraph [ref=f8e37]: Tools
+        - link "AI Tutor" [ref=f8e38] [cursor=pointer]:
+          - /url: /chat
+        - link "Calendar" [ref=f8e43] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f8e47] [cursor=pointer]:
+          - /url: /progress
+      - generic [ref=f8e51]:
+        - paragraph [ref=f8e52]: Account
+        - link "Settings" [ref=f8e53] [cursor=pointer]:
+          - /url: /settings
+        - link "Help & Support" [ref=f8e58] [cursor=pointer]:
+          - /url: /help
+    - generic [ref=f8e64]:
+      - generic [aria-hidden] [ref=f8e65]: A
+      - generic [ref=f8e66]:
+        - strong [ref=f8e67]: admin2
+        - generic [ref=f8e68]: Student workspace
+  - generic [ref=f8e69]:
+    - banner [ref=f8e70]:
+      - generic [ref=f8e72]:
+        - paragraph [ref=f8e73]: Good afternoon, admin2
+        - paragraph [ref=f8e74]: Support
+      - generic [ref=f8e75]:
+        - button "Search" [ref=f8e76] [cursor=pointer]:
+          - generic [ref=f8e80]: Search anything...
+          - generic [ref=f8e81]: Ctrl K
+        - button "Switch to light theme" [ref=f8e82] [cursor=pointer]
+        - button "Notifications (4)" [ref=f8e90] [cursor=pointer]:
+          - generic [ref=f8e94]: "4"
+        - button "Account menu" [ref=f8e96] [cursor=pointer]: A
+    - main [ref=f8e97]:
+      - generic [ref=f8e98]:
+        - generic [ref=f8e99]:
+          - heading "Help & Support" [level=1] [ref=f8e100]
+          - paragraph [ref=f8e101]: Find your way around the workspace.
+        - generic [ref=f8e102]:
+          - generic [ref=f8e103]:
+            - heading "Frequently asked" [level=2] [ref=f8e104]
+            - generic [ref=f8e105]:
+              - button "How do I start a guided lesson?" [expanded] [ref=f8e106] [cursor=pointer]
+              - paragraph [ref=f8e109]: Open a course, choose a topic, then select Learn. Guided sessions are available for topics that have them; every topic also has structured notes you can read at your own pace.
+            - button "Where do I find a definition for a term?" [ref=f8e111] [cursor=pointer]
+            - button "How are my notes organised?" [ref=f8e115] [cursor=pointer]
+            - button "Can I ask the tutor about any course?" [ref=f8e119] [cursor=pointer]
+          - generic [ref=f8e122]:
+            - heading "Quick links" [level=2] [ref=f8e123]
+            - generic [ref=f8e124]:
+              - link "My Courses" [ref=f8e125] [cursor=pointer]:
+                - /url: /courses
+              - link "Notes" [ref=f8e130] [cursor=pointer]:
+                - /url: /notes
+              - link "Glossary" [ref=f8e136] [cursor=pointer]:
+                - /url: /glossary
+              - link "AI Tutor" [ref=f8e142] [cursor=pointer]:
+                - /url: /chat
+              - link "Calendar" [ref=f8e148] [cursor=pointer]:
+                - /url: /calendar

@@ -1,0 +1,828 @@
+- generic [ref=f16e7]:
+  - banner [ref=f16e8]:
+    - link "StudyFlow dashboard" [ref=f16e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f16e10]:
+        - strong [ref=f16e11]: Study
+        - emphasis [ref=f16e12]: Flow
+    - navigation "Learning navigation" [ref=f16e13]:
+      - link "Back to course" [ref=f16e14] [cursor=pointer]:
+        - /url: /courses/CSC215
+      - link "Dashboard" [ref=f16e15] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f16e16] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f16e17]:
+    - generic [ref=f16e19]:
+      - generic [ref=f16e20]:
+        - link "Back to CSC215" [ref=f16e21] [cursor=pointer]:
+          - /url: /courses/CSC215
+        - generic [ref=f16e25]:
+          - link "Open Learn session" [ref=f16e26] [cursor=pointer]:
+            - /url: /courses/CSC215/topics/csc215-t1/learn
+          - button "Outline" [expanded] [ref=f16e27] [cursor=pointer]
+          - generic [ref=f16e31]: 5 min read
+          - generic "Note text size" [ref=f16e36]:
+            - button "Decrease note text size" [ref=f16e37] [cursor=pointer]: A-
+            - button "Increase note text size" [ref=f16e38] [cursor=pointer]: A+
+          - button "Search" [ref=f16e39] [cursor=pointer]
+          - link "Glossary" [ref=f16e44] [cursor=pointer]:
+            - /url: /glossary?originTopic=Number%20Systems%20and%20Codes&originCourse=CSC215&originTopicId=csc215-t1
+          - button "Export" [ref=f16e49] [cursor=pointer]
+      - generic [ref=f16e54]:
+        - complementary "Topic outline" [ref=f16e55]:
+          - generic [ref=f16e56]: In this lesson
+          - navigation "Lesson sections" [ref=f16e58]:
+            - link "Different symbols can describe the same quantity" [ref=f16e59] [cursor=pointer]:
+              - /url: "#topic-section-2"
+            - link "Read a number using its base" [ref=f16e60] [cursor=pointer]:
+              - /url: "#topic-section-8"
+            - link "Convert between decimal and binary" [ref=f16e61] [cursor=pointer]:
+              - /url: "#topic-section-29"
+            - 'link "Whole-number conversion: divide and collect remainders" [ref=f16e62] [cursor=pointer]':
+              - /url: "#topic-section-31"
+            - 'link "Fraction conversion: multiply and collect whole parts" [ref=f16e63] [cursor=pointer]':
+              - /url: "#topic-section-51"
+            - link "Use grouping to convert binary quickly" [ref=f16e64] [cursor=pointer]:
+              - /url: "#topic-section-65"
+            - link "Bits alone do not tell you whether a number is negative" [ref=f16e65] [cursor=pointer]:
+              - /url: "#topic-section-73"
+            - link "Binary-coded decimal stores decimal digits separately" [ref=f16e66] [cursor=pointer]:
+              - /url: "#topic-section-83"
+            - link "A safe conversion routine" [ref=f16e67] [cursor=pointer]:
+              - /url: "#topic-section-89"
+          - generic [ref=f16e68]:
+            - generic [ref=f16e69]: 9 sections
+            - generic [ref=f16e70]: Read at your pace
+        - article [ref=f16e71]:
+          - generic [ref=f16e72]:
+            - generic [ref=f16e73]:
+              - generic [ref=f16e74]: CSC215
+              - generic [ref=f16e75]: /Digital Logic Design
+            - heading "Number Systems and Codes" [level=1] [ref=f16e76]
+            - paragraph [ref=f16e77]: 5 minute read
+          - generic [ref=f16e79]:
+            - heading "Different symbols can describe the same quantity" [level=2] [ref=f16e80]
+            - paragraph [ref=f16e81]:
+              - text: "People usually write numbers in decimal, using ten symbols:"
+              - generic [ref=f16e82]:
+                - math [ref=f16e84]:
+                  - generic [ref=f16e85]: "0"
+                - generic [ref=f16e89]: "0"
+              - text: through
+              - generic [ref=f16e90]:
+                - math [ref=f16e92]:
+                  - generic [ref=f16e93]: "9"
+                - generic [ref=f16e97]: "9"
+              - text: . A digital circuit is built from two stable states, commonly represented as 0 and 1, so binary is a natural way to represent information inside it. Decimal and binary are not different kinds of quantity; they are different ways to write a value.
+            - paragraph [ref=f16e98]:
+              - text: The key is
+              - strong [ref=f16e99]: place value
+              - text: . In decimal, each position is a power of 10. In binary, each position is a power of 2. Once the place values are clear, conversions are bookkeeping rather than guesswork.
+            - heading "Read a number using its base" [level=2] [ref=f16e100]
+            - paragraph [ref=f16e101]:
+              - text: The
+              - strong [ref=f16e102]: base
+              - text: (or radix) tells you how many digit symbols are used and what each position is worth. For a base-
+              - generic [ref=f16e103]:
+                - math [ref=f16e105]:
+                  - generic [ref=f16e106]: b
+                - generic [ref=f16e110]: b
+              - text: number,
+            - paragraph [ref=f16e111]:
+              - generic [ref=f16e112]:
+                - math [ref=f16e114]:
+                  - generic [ref=f16e116]:
+                    - generic [ref=f16e117]: (
+                    - generic [ref=f16e118]:
+                      - generic [ref=f16e119]: d
+                      - generic [ref=f16e120]: "n"
+                    - generic [ref=f16e121]:
+                      - generic [ref=f16e122]: d
+                      - generic [ref=f16e123]:
+                        - generic [ref=f16e124]: "n"
+                        - generic [ref=f16e125]: −
+                        - generic [ref=f16e126]: "1"
+                    - generic [ref=f16e127]: …
+                    - generic [ref=f16e128]:
+                      - generic [ref=f16e129]: d
+                      - generic [ref=f16e130]: "0"
+                    - generic [ref=f16e131]:
+                      - generic [ref=f16e132]: )
+                      - generic [ref=f16e133]: b
+                    - generic [ref=f16e134]: =
+                    - generic [ref=f16e135]:
+                      - generic [ref=f16e136]: ∑
+                      - generic [ref=f16e137]:
+                        - generic [ref=f16e138]: i
+                        - generic [ref=f16e139]: =
+                        - generic [ref=f16e140]: "0"
+                      - generic [ref=f16e141]: "n"
+                    - generic [ref=f16e142]:
+                      - generic [ref=f16e143]: d
+                      - generic [ref=f16e144]: i
+                    - generic [ref=f16e145]:
+                      - generic [ref=f16e146]: b
+                      - generic [ref=f16e147]: i
+                    - generic [ref=f16e148]: .
+                - generic [aria-hidden] [ref=f16e149]:
+                  - generic [ref=f16e150]:
+                    - text: (
+                    - generic [ref=f16e151]:
+                      - text: d
+                      - generic [ref=f16e152]: "n"
+                    - generic [ref=f16e160]:
+                      - text: d
+                      - generic [ref=f16e161]: n−1
+                    - text: …
+                    - generic [ref=f16e170]:
+                      - text: d
+                      - generic [ref=f16e171]: "0"
+                    - generic [ref=f16e179]:
+                      - text: )
+                      - generic [ref=f16e180]: b
+                    - text: =
+                  - generic [ref=f16e188]:
+                    - generic [ref=f16e189]:
+                      - text: ∑
+                      - generic [ref=f16e193]:
+                        - generic [ref=f16e194]: i=0
+                        - generic [ref=f16e196]: "n"
+                    - generic [ref=f16e201]:
+                      - text: d
+                      - generic [ref=f16e202]: i
+                    - generic [ref=f16e210]:
+                      - text: b
+                      - generic [ref=f16e211]: i
+                    - text: .
+            - paragraph [ref=f16e216]:
+              - text: The subscript
+              - generic [ref=f16e217]:
+                - math [ref=f16e219]:
+                  - generic [ref=f16e220]: b
+                - generic [ref=f16e224]: b
+              - text: names the base. For example,
+            - paragraph [ref=f16e225]:
+              - generic [ref=f16e226]:
+                - math [ref=f16e228]:
+                  - generic [ref=f16e230]:
+                    - generic [ref=f16e231]:
+                      - generic [ref=f16e232]: "1011"
+                      - generic [ref=f16e233]: "2"
+                    - generic [ref=f16e234]: =
+                    - generic [ref=f16e235]: "1"
+                    - generic [ref=f16e236]: (
+                    - generic [ref=f16e237]:
+                      - generic [ref=f16e238]: "2"
+                      - generic [ref=f16e239]: "3"
+                    - generic [ref=f16e240]: )
+                    - generic [ref=f16e241]: +
+                    - generic [ref=f16e242]: "0"
+                    - generic [ref=f16e243]: (
+                    - generic [ref=f16e244]:
+                      - generic [ref=f16e245]: "2"
+                      - generic [ref=f16e246]: "2"
+                    - generic [ref=f16e247]: )
+                    - generic [ref=f16e248]: +
+                    - generic [ref=f16e249]: "1"
+                    - generic [ref=f16e250]: (
+                    - generic [ref=f16e251]:
+                      - generic [ref=f16e252]: "2"
+                      - generic [ref=f16e253]: "1"
+                    - generic [ref=f16e254]: )
+                    - generic [ref=f16e255]: +
+                    - generic [ref=f16e256]: "1"
+                    - generic [ref=f16e257]: (
+                    - generic [ref=f16e258]:
+                      - generic [ref=f16e259]: "2"
+                      - generic [ref=f16e260]: "0"
+                    - generic [ref=f16e261]: )
+                    - generic [ref=f16e262]: =
+                    - generic [ref=f16e263]: "8"
+                    - generic [ref=f16e264]: +
+                    - generic [ref=f16e265]: "0"
+                    - generic [ref=f16e266]: +
+                    - generic [ref=f16e267]: "2"
+                    - generic [ref=f16e268]: +
+                    - generic [ref=f16e269]: "1"
+                    - generic [ref=f16e270]: =
+                    - generic [ref=f16e271]:
+                      - generic [ref=f16e272]: "11"
+                      - generic [ref=f16e273]: "10"
+                    - generic [ref=f16e274]: .
+                - generic [aria-hidden] [ref=f16e275]:
+                  - generic [ref=f16e276]:
+                    - text: "101"
+                    - generic [ref=f16e277]:
+                      - text: "1"
+                      - generic [ref=f16e278]: "2"
+                    - text: =
+                  - generic [ref=f16e286]:
+                    - text: 1(
+                    - generic [ref=f16e287]:
+                      - text: "2"
+                      - generic [ref=f16e288]: "3"
+                    - text: ) +
+                  - generic [ref=f16e293]:
+                    - text: 0(
+                    - generic [ref=f16e294]:
+                      - text: "2"
+                      - generic [ref=f16e295]: "2"
+                    - text: ) +
+                  - generic [ref=f16e300]:
+                    - text: 1(
+                    - generic [ref=f16e301]:
+                      - text: "2"
+                      - generic [ref=f16e302]: "1"
+                    - text: ) +
+                  - generic [ref=f16e307]:
+                    - text: 1(
+                    - generic [ref=f16e308]:
+                      - text: "2"
+                      - generic [ref=f16e309]: "0"
+                    - text: ) =
+                  - generic [ref=f16e314]: 8 +
+                  - generic [ref=f16e315]: 0 +
+                  - generic [ref=f16e316]: 2 +
+                  - generic [ref=f16e317]: 1 =
+                  - generic [ref=f16e318]:
+                    - text: "1"
+                    - generic [ref=f16e319]:
+                      - text: "1"
+                      - generic [ref=f16e320]: "10"
+                    - text: .
+            - paragraph [ref=f16e329]:
+              - text: The same value in decimal is
+              - generic [ref=f16e330]:
+                - math [ref=f16e332]:
+                  - generic [ref=f16e333]: "11"
+                - generic [ref=f16e337]: "11"
+              - text: . A binary digit is called a
+              - strong [ref=f16e338]: bit
+              - text: . The rightmost bit is the
+              - generic [ref=f16e339]:
+                - math [ref=f16e341]:
+                  - generic [ref=f16e344]:
+                    - generic [ref=f16e345]: "2"
+                    - generic [ref=f16e346]: "0"
+                - generic [ref=f16e349]:
+                  - text: "2"
+                  - generic [ref=f16e350]: "0"
+              - text: place; moving left multiplies the place value by 2 each time.
+            - paragraph [ref=f16e355]:
+              - text: Hexadecimal uses base 16. Since ten symbols are not enough, it uses
+              - generic [ref=f16e356]:
+                - math [ref=f16e358]:
+                  - generic [ref=f16e359]: A
+                - generic [ref=f16e363]: A
+              - text: through
+              - generic [ref=f16e364]:
+                - math [ref=f16e366]:
+                  - generic [ref=f16e367]: F
+                - generic [ref=f16e371]: F
+              - text: "for values 10 through 15. One hexadecimal digit represents exactly four bits:"
+            - table [ref=f16e372]:
+              - rowgroup [ref=f16e373]:
+                - row [ref=f16e374]:
+                  - columnheader "Hex digit" [ref=f16e375]
+                  - columnheader "Binary" [ref=f16e376]
+                  - columnheader "Hex digit" [ref=f16e377]
+                  - columnheader "Binary" [ref=f16e378]
+              - rowgroup [ref=f16e379]:
+                - row [ref=f16e380]:
+                  - cell "0–3" [ref=f16e381]
+                  - cell "0000–0011" [ref=f16e382]
+                  - cell "8–B" [ref=f16e383]
+                  - cell "1000–1011" [ref=f16e384]
+                - row [ref=f16e385]:
+                  - cell "4–7" [ref=f16e386]
+                  - cell "0100–0111" [ref=f16e387]
+                  - cell "C–F" [ref=f16e388]
+                  - cell "1100–1111" [ref=f16e389]
+            - paragraph [ref=f16e390]:
+              - text: For instance,
+              - generic [ref=f16e391]:
+                - math [ref=f16e393]:
+                  - generic [ref=f16e395]:
+                    - generic [ref=f16e396]: "2"
+                    - generic [ref=f16e397]: B
+                    - generic [ref=f16e398]:
+                      - generic [ref=f16e399]: "6"
+                      - generic [ref=f16e400]: "16"
+                    - generic [ref=f16e401]: =
+                    - generic [ref=f16e402]: "2"
+                    - generic [ref=f16e403]: (
+                    - generic [ref=f16e404]:
+                      - generic [ref=f16e405]: "16"
+                      - generic [ref=f16e406]: "2"
+                    - generic [ref=f16e407]: )
+                    - generic [ref=f16e408]: +
+                    - generic [ref=f16e409]: "11"
+                    - generic [ref=f16e410]: (
+                    - generic [ref=f16e411]: "16"
+                    - generic [ref=f16e412]: )
+                    - generic [ref=f16e413]: +
+                    - generic [ref=f16e414]: "6"
+                    - generic [ref=f16e415]: =
+                    - generic [ref=f16e416]:
+                      - generic [ref=f16e417]: "694"
+                      - generic [ref=f16e418]: "10"
+                - generic [aria-hidden] [ref=f16e419]:
+                  - generic [ref=f16e420]:
+                    - text: 2B
+                    - generic [ref=f16e421]:
+                      - text: "6"
+                      - generic [ref=f16e422]: "16"
+                    - text: =
+                  - generic [ref=f16e431]:
+                    - text: 2(1
+                    - generic [ref=f16e432]:
+                      - text: "6"
+                      - generic [ref=f16e433]: "2"
+                    - text: ) +
+                  - generic [ref=f16e438]: 11(16) +
+                  - generic [ref=f16e439]: 6 =
+                  - generic [ref=f16e440]:
+                    - text: "69"
+                    - generic [ref=f16e441]:
+                      - text: "4"
+                      - generic [ref=f16e442]: "10"
+              - text: . Converting each hex digit to four bits gives
+              - generic [ref=f16e451]:
+                - math [ref=f16e453]:
+                  - generic [ref=f16e455]:
+                    - generic [ref=f16e456]: "0010"
+                    - generic [ref=f16e457]: "1011"
+                    - generic [ref=f16e458]:
+                      - generic [ref=f16e459]: "0110"
+                      - generic [ref=f16e460]: "2"
+                - generic [ref=f16e462]:
+                  - text: "00101011011"
+                  - generic [ref=f16e465]:
+                    - text: "0"
+                    - generic [ref=f16e466]: "2"
+              - text: ; leading zeros may be dropped when they do not represent a fixed-width word.
+            - heading "Convert between decimal and binary" [level=2] [ref=f16e474]
+            - 'heading "Whole-number conversion: divide and collect remainders" [level=3] [ref=f16e475]'
+            - paragraph [ref=f16e476]: To convert a positive decimal integer to base 2, divide by 2 repeatedly. Each remainder is the next binary digit, starting from the rightmost place. Read the remainders from bottom to top.
+            - paragraph [ref=f16e477]:
+              - text: For
+              - generic [ref=f16e478]:
+                - math [ref=f16e480]:
+                  - generic [ref=f16e483]:
+                    - generic [ref=f16e484]: "73"
+                    - generic [ref=f16e485]: "10"
+                - generic [ref=f16e487]:
+                  - text: "7"
+                  - generic [ref=f16e488]:
+                    - text: "3"
+                    - generic [ref=f16e489]: "10"
+              - text: ":"
+            - generic [ref=f16e498]:
+              - generic [ref=f16e499]:
+                - generic [ref=f16e500]: text
+                - button "Copy code to clipboard" [ref=f16e501] [cursor=pointer]:
+                  - generic [ref=f16e505]: Copy
+              - code [ref=f16e507]: 73 ÷ 2 = 36 remainder 1 36 ÷ 2 = 18 remainder 0 18 ÷ 2 = 9 remainder 0 9 ÷ 2 = 4 remainder 1 4 ÷ 2 = 2 remainder 0 2 ÷ 2 = 1 remainder 0 1 ÷ 2 = 0 remainder 1
+            - paragraph [ref=f16e508]:
+              - text: Reading upward gives
+              - generic [ref=f16e509]:
+                - math [ref=f16e511]:
+                  - generic [ref=f16e514]:
+                    - generic [ref=f16e515]: "1001001"
+                    - generic [ref=f16e516]: "2"
+                - generic [ref=f16e518]:
+                  - text: "100100"
+                  - generic [ref=f16e519]:
+                    - text: "1"
+                    - generic [ref=f16e520]: "2"
+              - text: ". Check by place value:"
+              - generic [ref=f16e528]:
+                - math [ref=f16e530]:
+                  - generic [ref=f16e532]:
+                    - generic [ref=f16e533]: "64"
+                    - generic [ref=f16e534]: +
+                    - generic [ref=f16e535]: "8"
+                    - generic [ref=f16e536]: +
+                    - generic [ref=f16e537]: "1"
+                    - generic [ref=f16e538]: =
+                    - generic [ref=f16e539]: "73"
+                - generic [aria-hidden] [ref=f16e540]:
+                  - generic [ref=f16e541]: 64 +
+                  - generic [ref=f16e542]: 8 +
+                  - generic [ref=f16e543]: 1 =
+                  - generic [ref=f16e544]: "73"
+              - text: . This check is useful because reversing the remainders is an easy mistake.
+            - paragraph [ref=f16e545]:
+              - text: "The same method works in another base: divide by that base and read remainders upward. For example,"
+              - generic [ref=f16e546]:
+                - math [ref=f16e548]:
+                  - generic [ref=f16e551]:
+                    - generic [ref=f16e552]: "47"
+                    - generic [ref=f16e553]: "10"
+                - generic [ref=f16e555]:
+                  - text: "4"
+                  - generic [ref=f16e556]:
+                    - text: "7"
+                    - generic [ref=f16e557]: "10"
+              - text: in base 8 gives remainders 7 and 5, so
+              - generic [ref=f16e566]:
+                - math [ref=f16e568]:
+                  - generic [ref=f16e570]:
+                    - generic [ref=f16e571]:
+                      - generic [ref=f16e572]: "47"
+                      - generic [ref=f16e573]: "10"
+                    - generic [ref=f16e574]: =
+                    - generic [ref=f16e575]:
+                      - generic [ref=f16e576]: "57"
+                      - generic [ref=f16e577]: "8"
+                - generic [aria-hidden] [ref=f16e578]:
+                  - generic [ref=f16e579]:
+                    - text: "4"
+                    - generic [ref=f16e580]:
+                      - text: "7"
+                      - generic [ref=f16e581]: "10"
+                    - text: =
+                  - generic [ref=f16e590]:
+                    - text: "5"
+                    - generic [ref=f16e591]:
+                      - text: "7"
+                      - generic [ref=f16e592]: "8"
+              - text: .
+            - 'heading "Fraction conversion: multiply and collect whole parts" [level=3] [ref=f16e600]'
+            - paragraph [ref=f16e601]: For a decimal fraction between 0 and 1, multiply by 2 repeatedly. At each step, the whole-number part is the next bit after the binary point; continue with the remaining fractional part.
+            - paragraph [ref=f16e602]:
+              - text: For
+              - generic [ref=f16e603]:
+                - math [ref=f16e605]:
+                  - generic [ref=f16e608]:
+                    - generic [ref=f16e609]: "0.125"
+                    - generic [ref=f16e610]: "10"
+                - generic [ref=f16e612]:
+                  - text: "0.12"
+                  - generic [ref=f16e613]:
+                    - text: "5"
+                    - generic [ref=f16e614]: "10"
+              - text: ":"
+            - generic [ref=f16e623]:
+              - generic [ref=f16e624]:
+                - generic [ref=f16e625]: text
+                - button "Copy code to clipboard" [ref=f16e626] [cursor=pointer]:
+                  - generic [ref=f16e630]: Copy
+              - code [ref=f16e632]: 0.125 × 2 = 0.25 → bit 0 0.25 × 2 = 0.5 → bit 0 0.5 × 2 = 1.0 → bit 1; stop
+            - paragraph [ref=f16e633]:
+              - text: Reading downward gives
+              - generic [ref=f16e634]:
+                - math [ref=f16e636]:
+                  - generic [ref=f16e639]:
+                    - generic [ref=f16e640]: "0.001"
+                    - generic [ref=f16e641]: "2"
+                - generic [ref=f16e643]:
+                  - text: "0.00"
+                  - generic [ref=f16e644]:
+                    - text: "1"
+                    - generic [ref=f16e645]: "2"
+              - text: ". Check:"
+              - generic [ref=f16e653]:
+                - math [ref=f16e655]:
+                  - generic [ref=f16e657]:
+                    - generic [ref=f16e658]: "0"
+                    - generic [ref=f16e659]: (
+                    - generic [ref=f16e660]:
+                      - generic [ref=f16e661]: "2"
+                      - generic [ref=f16e662]:
+                        - generic [ref=f16e663]: −
+                        - generic [ref=f16e664]: "1"
+                    - generic [ref=f16e665]: )
+                    - generic [ref=f16e666]: +
+                    - generic [ref=f16e667]: "0"
+                    - generic [ref=f16e668]: (
+                    - generic [ref=f16e669]:
+                      - generic [ref=f16e670]: "2"
+                      - generic [ref=f16e671]:
+                        - generic [ref=f16e672]: −
+                        - generic [ref=f16e673]: "2"
+                    - generic [ref=f16e674]: )
+                    - generic [ref=f16e675]: +
+                    - generic [ref=f16e676]: "1"
+                    - generic [ref=f16e677]: (
+                    - generic [ref=f16e678]:
+                      - generic [ref=f16e679]: "2"
+                      - generic [ref=f16e680]:
+                        - generic [ref=f16e681]: −
+                        - generic [ref=f16e682]: "3"
+                    - generic [ref=f16e683]: )
+                    - generic [ref=f16e684]: =
+                    - generic [ref=f16e685]: "1"
+                    - generic [ref=f16e686]: /
+                    - generic [ref=f16e687]: "8"
+                    - generic [ref=f16e688]: =
+                    - generic [ref=f16e689]: "0.125"
+                - generic [aria-hidden] [ref=f16e690]:
+                  - generic [ref=f16e691]:
+                    - text: 0(
+                    - generic [ref=f16e692]:
+                      - text: "2"
+                      - generic [ref=f16e693]: −1
+                    - text: ) +
+                  - generic [ref=f16e699]:
+                    - text: 0(
+                    - generic [ref=f16e700]:
+                      - text: "2"
+                      - generic [ref=f16e701]: −2
+                    - text: ) +
+                  - generic [ref=f16e707]:
+                    - text: 1(
+                    - generic [ref=f16e708]:
+                      - text: "2"
+                      - generic [ref=f16e709]: −3
+                    - text: ) =
+                  - generic [ref=f16e715]: 1/8 =
+                  - generic [ref=f16e716]: "0.125"
+              - text: . Some fractions do not terminate in binary, just as
+              - generic [ref=f16e717]:
+                - math [ref=f16e719]:
+                  - generic [ref=f16e721]:
+                    - generic [ref=f16e722]: "1"
+                    - generic [ref=f16e723]: /
+                    - generic [ref=f16e724]: "3"
+                - generic [ref=f16e726]: 1/3
+              - text: does not terminate in decimal; in those cases, stop at the required precision and state that the result is an approximation.
+            - heading "Use grouping to convert binary quickly" [level=2] [ref=f16e727]
+            - paragraph [ref=f16e728]:
+              - text: Because
+              - generic [ref=f16e729]:
+                - math [ref=f16e731]:
+                  - generic [ref=f16e733]:
+                    - generic [ref=f16e734]: "8"
+                    - generic [ref=f16e735]: =
+                    - generic [ref=f16e736]:
+                      - generic [ref=f16e737]: "2"
+                      - generic [ref=f16e738]: "3"
+                - generic [aria-hidden] [ref=f16e739]:
+                  - generic [ref=f16e740]: 8 =
+                  - generic [ref=f16e742]:
+                    - text: "2"
+                    - generic [ref=f16e743]: "3"
+              - text: ", group binary digits in threes from the binary point to convert to octal. Because"
+              - generic [ref=f16e748]:
+                - math [ref=f16e750]:
+                  - generic [ref=f16e752]:
+                    - generic [ref=f16e753]: "16"
+                    - generic [ref=f16e754]: =
+                    - generic [ref=f16e755]:
+                      - generic [ref=f16e756]: "2"
+                      - generic [ref=f16e757]: "4"
+                - generic [aria-hidden] [ref=f16e758]:
+                  - generic [ref=f16e759]: 16 =
+                  - generic [ref=f16e761]:
+                    - text: "2"
+                    - generic [ref=f16e762]: "4"
+              - text: ", group in fours to convert to hexadecimal. Add leading or trailing zeros to complete a group; they do not change the value."
+            - paragraph [ref=f16e767]:
+              - text: For
+              - generic [ref=f16e768]:
+                - math [ref=f16e770]:
+                  - generic [ref=f16e773]:
+                    - generic [ref=f16e774]: "1010100101"
+                    - generic [ref=f16e775]: "2"
+                - generic [ref=f16e777]:
+                  - text: "101010010"
+                  - generic [ref=f16e778]:
+                    - text: "1"
+                    - generic [ref=f16e779]: "2"
+              - text: ", grouping by threes gives"
+              - generic [ref=f16e787]:
+                - math [ref=f16e789]:
+                  - generic [ref=f16e791]:
+                    - generic [ref=f16e792]: "001"
+                    - generic [ref=f16e793]: "010"
+                    - generic [ref=f16e794]: "100"
+                    - generic [ref=f16e795]: "101"
+                - generic [ref=f16e797]: "001010100101"
+              - text: ", which converts to"
+              - generic [ref=f16e801]:
+                - math [ref=f16e803]:
+                  - generic [ref=f16e806]:
+                    - generic [ref=f16e807]: "1245"
+                    - generic [ref=f16e808]: "8"
+                - generic [ref=f16e810]:
+                  - text: "124"
+                  - generic [ref=f16e811]:
+                    - text: "5"
+                    - generic [ref=f16e812]: "8"
+              - text: . Grouping by fours gives
+              - generic [ref=f16e820]:
+                - math [ref=f16e822]:
+                  - generic [ref=f16e824]:
+                    - generic [ref=f16e825]: "0010"
+                    - generic [ref=f16e826]: "1010"
+                    - generic [ref=f16e827]: "0101"
+                - generic [ref=f16e829]: "001010100101"
+              - text: ", or"
+              - generic [ref=f16e832]:
+                - math [ref=f16e834]:
+                  - generic [ref=f16e836]:
+                    - generic [ref=f16e837]: "2"
+                    - generic [ref=f16e838]: A
+                    - generic [ref=f16e839]:
+                      - generic [ref=f16e840]: "5"
+                      - generic [ref=f16e841]: "16"
+                - generic [ref=f16e843]:
+                  - text: 2A
+                  - generic [ref=f16e844]:
+                    - text: "5"
+                    - generic [ref=f16e845]: "16"
+              - text: .
+            - paragraph [ref=f16e854]:
+              - strong [ref=f16e855]: "Pause and try:"
+              - text: Convert
+              - generic [ref=f16e856]:
+                - math [ref=f16e858]:
+                  - generic [ref=f16e861]:
+                    - generic [ref=f16e862]: "1101"
+                    - generic [ref=f16e863]: "2"
+                - generic [ref=f16e865]:
+                  - text: "110"
+                  - generic [ref=f16e866]:
+                    - text: "1"
+                    - generic [ref=f16e867]: "2"
+              - text: to decimal and hexadecimal. Its place values give
+              - generic [ref=f16e875]:
+                - math [ref=f16e877]:
+                  - generic [ref=f16e879]:
+                    - generic [ref=f16e880]: "8"
+                    - generic [ref=f16e881]: +
+                    - generic [ref=f16e882]: "4"
+                    - generic [ref=f16e883]: +
+                    - generic [ref=f16e884]: "1"
+                    - generic [ref=f16e885]: =
+                    - generic [ref=f16e886]:
+                      - generic [ref=f16e887]: "13"
+                      - generic [ref=f16e888]: "10"
+                - generic [aria-hidden] [ref=f16e889]:
+                  - generic [ref=f16e890]: 8 +
+                  - generic [ref=f16e891]: 4 +
+                  - generic [ref=f16e892]: 1 =
+                  - generic [ref=f16e893]:
+                    - text: "1"
+                    - generic [ref=f16e894]:
+                      - text: "3"
+                      - generic [ref=f16e895]: "10"
+              - text: . Padding to four bits gives
+              - generic [ref=f16e904]:
+                - math [ref=f16e906]:
+                  - generic [ref=f16e908]:
+                    - generic [ref=f16e909]:
+                      - generic [ref=f16e910]: "1101"
+                      - generic [ref=f16e911]: "2"
+                    - generic [ref=f16e912]: =
+                    - generic [ref=f16e913]:
+                      - generic [ref=f16e914]: D
+                      - generic [ref=f16e915]: "16"
+                - generic [aria-hidden] [ref=f16e916]:
+                  - generic [ref=f16e917]:
+                    - text: "110"
+                    - generic [ref=f16e918]:
+                      - text: "1"
+                      - generic [ref=f16e919]: "2"
+                    - text: =
+                  - generic [ref=f16e928]:
+                    - text: D
+                    - generic [ref=f16e929]: "16"
+              - text: .
+            - heading "Bits alone do not tell you whether a number is negative" [level=2] [ref=f16e938]
+            - paragraph [ref=f16e939]:
+              - text: A bit pattern has meaning only after a representation and a word width are specified. The 5-bit pattern
+              - code [ref=f16e940]: "11010"
+              - text: is 26 if interpreted as unsigned binary. In
+              - strong [ref=f16e941]: two's-complement
+              - text: signed representation, the same pattern means
+              - generic [ref=f16e942]:
+                - math [ref=f16e944]:
+                  - generic [ref=f16e946]:
+                    - generic [ref=f16e947]: −
+                    - generic [ref=f16e948]: "6"
+                - generic [ref=f16e950]: −6
+              - text: .
+            - paragraph [ref=f16e951]:
+              - text: For an
+              - generic [ref=f16e952]:
+                - math [ref=f16e954]:
+                  - generic [ref=f16e955]: "n"
+                - generic [ref=f16e959]: "n"
+              - text: "-bit two's-complement number, the leftmost bit has weight"
+              - generic [ref=f16e960]:
+                - math [ref=f16e962]:
+                  - generic [ref=f16e964]:
+                    - generic [ref=f16e965]: −
+                    - generic [ref=f16e966]:
+                      - generic [ref=f16e967]: "2"
+                      - generic [ref=f16e968]:
+                        - generic [ref=f16e969]: "n"
+                        - generic [ref=f16e970]: −
+                        - generic [ref=f16e971]: "1"
+                - generic [ref=f16e973]:
+                  - text: −
+                  - generic [ref=f16e974]:
+                    - text: "2"
+                    - generic [ref=f16e975]: n−1
+              - text: and the remaining bits have positive powers of 2. A 5-bit signed value therefore ranges from
+              - generic [ref=f16e981]:
+                - math [ref=f16e983]:
+                  - generic [ref=f16e985]:
+                    - generic [ref=f16e986]: −
+                    - generic [ref=f16e987]: "16"
+                - generic [ref=f16e989]: −16
+              - text: to
+              - generic [ref=f16e990]:
+                - math [ref=f16e992]:
+                  - generic [ref=f16e993]: "15"
+                - generic [ref=f16e997]: "15"
+              - text: . To negate a value, invert every bit and add 1, keeping the same width.
+            - paragraph [ref=f16e998]:
+              - text: For example,
+              - generic [ref=f16e999]:
+                - math [ref=f16e1001]:
+                  - generic [ref=f16e1003]:
+                    - generic [ref=f16e1004]: +
+                    - generic [ref=f16e1005]: "6"
+                - generic [ref=f16e1007]: "+6"
+              - text: in 5 bits is
+              - code [ref=f16e1008]: "00110"
+              - text: . Invert to
+              - code [ref=f16e1009]: "11001"
+              - text: ", then add 1 to get"
+              - code [ref=f16e1010]: "11010"
+              - text: ", which represents"
+              - generic [ref=f16e1011]:
+                - math [ref=f16e1013]:
+                  - generic [ref=f16e1015]:
+                    - generic [ref=f16e1016]: −
+                    - generic [ref=f16e1017]: "6"
+                - generic [ref=f16e1019]: −6
+              - text: . Negating
+              - code [ref=f16e1020]: "11010"
+              - text: repeats the process and returns
+              - code [ref=f16e1021]: "00110"
+              - text: .
+            - paragraph [ref=f16e1022]:
+              - text: The width matters. Five-bit signed representation cannot hold
+              - generic [ref=f16e1023]:
+                - math [ref=f16e1025]:
+                  - generic [ref=f16e1027]:
+                    - generic [ref=f16e1028]: +
+                    - generic [ref=f16e1029]: "26"
+                - generic [ref=f16e1031]: "+26"
+              - text: . In six bits,
+              - generic [ref=f16e1032]:
+                - math [ref=f16e1034]:
+                  - generic [ref=f16e1036]:
+                    - generic [ref=f16e1037]: +
+                    - generic [ref=f16e1038]: "26"
+                - generic [ref=f16e1040]: "+26"
+              - text: is
+              - code [ref=f16e1041]: "011010"
+              - text: ", and"
+              - generic [ref=f16e1042]:
+                - math [ref=f16e1044]:
+                  - generic [ref=f16e1046]:
+                    - generic [ref=f16e1047]: −
+                    - generic [ref=f16e1048]: "26"
+                - generic [ref=f16e1050]: −26
+              - text: is
+              - code [ref=f16e1051]: "100110"
+              - text: . Always pad to the chosen width before taking a two's complement.
+            - heading "Binary-coded decimal stores decimal digits separately" [level=2] [ref=f16e1052]
+            - paragraph [ref=f16e1053]:
+              - text: Binary-coded decimal (
+              - strong [ref=f16e1054]: BCD
+              - text: ) represents each decimal digit using its own four-bit group. Thus decimal 59 is
+              - code [ref=f16e1055]: 0101 1001
+              - text: "in BCD:"
+              - code [ref=f16e1056]: "0101"
+              - text: represents digit 5 and
+              - code [ref=f16e1057]: "1001"
+              - text: represents digit 9. This is different from the ordinary binary representation of 59, which is
+              - code [ref=f16e1058]: "111011"
+              - text: .
+            - paragraph [ref=f16e1059]:
+              - text: BCD is useful when a system must display or process decimal digits directly. Its trade-off is that some four-bit patterns, such as
+              - code [ref=f16e1060]: "1010"
+              - text: ", are not valid BCD digits. When adding BCD numbers, a digit group above 9 must be corrected by adding 6 (binary"
+              - code [ref=f16e1061]: "0110"
+              - text: ) so the result returns to a valid decimal digit and passes any carry to the next group.
+            - heading "A safe conversion routine" [level=2] [ref=f16e1062]
+            - list [ref=f16e1063]:
+              - listitem [ref=f16e1064]: Write down the source base and target base.
+              - listitem [ref=f16e1065]: For positional evaluation, multiply each digit by its place value and add.
+              - listitem [ref=f16e1066]: For whole-number conversion by repeated division, read remainders from last to first.
+              - listitem [ref=f16e1067]: For fractional conversion by repeated multiplication, read whole parts from first to last.
+              - listitem [ref=f16e1068]: For binary/octal/hex conversion, group bits from the point in threes or fours.
+              - listitem [ref=f16e1069]: For signed values or BCD, state the representation and bit width before interpreting the pattern.
+            - paragraph [ref=f16e1070]: "These checks prevent the most common errors: reading remainders in the wrong direction, grouping from the wrong side, and treating a bit pattern as though its meaning were self-evident."
+          - generic [ref=f16e1071]:
+            - link "Back to course topics" [ref=f16e1072] [cursor=pointer]:
+              - /url: /courses/CSC215
+            - link "Continue Learn session" [ref=f16e1076] [cursor=pointer]:
+              - /url: /courses/CSC215/topics/csc215-t1/learn

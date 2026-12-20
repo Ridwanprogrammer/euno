@@ -1,0 +1,157 @@
+- generic [ref=f4e7]:
+  - banner [ref=f4e8]:
+    - link "Euno dashboard" [ref=f4e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f4e10]: Euno
+    - navigation "Learning navigation" [ref=f4e11]:
+      - link "Back to course" [ref=f4e12] [cursor=pointer]:
+        - /url: /courses/CSC215
+      - link "Dashboard" [ref=f4e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f4e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f4e15]:
+    - generic [ref=f4e17]:
+      - generic [ref=f4e18]:
+        - link "CSC215" [ref=f4e19] [cursor=pointer]:
+          - /url: /courses/CSC215
+        - heading "Boolean Algebra & Logic Gates" [level=1] [ref=f4e23]
+        - paragraph [ref=f4e24]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f4e25] [cursor=pointer]:
+          - /url: /courses/CSC215/topics/csc215-t2/notes
+      - region "Guided learning session" [ref=f4e73]:
+        - navigation "Lesson progress" [ref=f4e74]:
+          - generic [ref=f4e75]: Lesson path
+          - list [ref=f4e76]:
+            - listitem [ref=f4e77]:
+              - 'generic "Current step: AND and OR disagree on the mixed rows" [ref=f4e78]':
+                - generic [aria-hidden] [ref=f4e79]: "1"
+                - generic [ref=f4e80]: AND and OR disagree on the mixed rows
+            - listitem [ref=f4e81]:
+              - 'generic "Up next: A bubble turns AND into NAND and OR into NOR" [ref=f4e82]':
+                - generic [aria-hidden] [ref=f4e83]: "2"
+                - generic [ref=f4e84]: A bubble turns AND into NAND and OR into NOR
+            - listitem [ref=f4e85]:
+              - 'generic "Up next: XOR asks whether the inputs differ" [ref=f4e86]':
+                - generic [aria-hidden] [ref=f4e87]: "3"
+                - generic [ref=f4e88]: XOR asks whether the inputs differ
+            - listitem [ref=f4e89]:
+              - 'generic "Up next: One gate type can build all the others" [ref=f4e90]':
+                - generic [aria-hidden] [ref=f4e91]: "4"
+                - generic [ref=f4e92]: One gate type can build all the others
+        - generic [ref=f4e93]:
+          - article [ref=f4e94]:
+            - heading "AND and OR disagree on the mixed rows" [level=2] [ref=f4e95]
+            - paragraph [ref=f4e97]:
+              - text: Try
+              - generic [ref=f4e98]:
+                - math [ref=f4e100]:
+                  - generic [ref=f4e102]:
+                    - generic [ref=f4e103]: A
+                    - generic [ref=f4e104]: =
+                    - generic [ref=f4e105]: "0"
+                - generic [aria-hidden] [ref=f4e106]:
+                  - generic [ref=f4e107]: A =
+                  - generic [ref=f4e108]: "0"
+              - text: ","
+              - generic [ref=f4e109]:
+                - math [ref=f4e111]:
+                  - generic [ref=f4e113]:
+                    - generic [ref=f4e114]: B
+                    - generic [ref=f4e115]: =
+                    - generic [ref=f4e116]: "1"
+                - generic [aria-hidden] [ref=f4e117]:
+                  - generic [ref=f4e118]: B =
+                  - generic [ref=f4e119]: "1"
+              - text: . AND asks “are
+              - strong [ref=f4e120]: both
+              - text: inputs 1?” and answers 0. OR asks “is
+              - strong [ref=f4e121]: at least one
+              - text: input 1?” and answers 1. One mixed row tells the two gates apart.
+            - generic [ref=f4e122]:
+              - generic [ref=f4e123]:
+                - heading "Two rules in one table" [level=3] [ref=f4e124]
+                - paragraph [ref=f4e126]:
+                  - text: "|"
+                  - generic [ref=f4e127]:
+                    - math [ref=f4e129]:
+                      - generic [ref=f4e130]: A
+                    - generic [ref=f4e134]: A
+                  - text: "|"
+                  - generic [ref=f4e135]:
+                    - math [ref=f4e137]:
+                      - generic [ref=f4e138]: B
+                    - generic [ref=f4e142]: B
+                  - text: "|"
+                  - generic [ref=f4e143]:
+                    - math [ref=f4e145]:
+                      - generic [ref=f4e147]:
+                        - generic [ref=f4e148]: A
+                        - generic [ref=f4e149]: ⋅
+                        - generic [ref=f4e150]: B
+                    - generic [aria-hidden] [ref=f4e151]:
+                      - generic [ref=f4e152]: A ⋅
+                      - generic [ref=f4e153]: B
+                  - text: (AND) |
+                  - generic [ref=f4e154]:
+                    - math [ref=f4e156]:
+                      - generic [ref=f4e158]:
+                        - generic [ref=f4e159]: A
+                        - generic [ref=f4e160]: +
+                        - generic [ref=f4e161]: B
+                    - generic [aria-hidden] [ref=f4e162]:
+                      - generic [ref=f4e163]: A +
+                      - generic [ref=f4e164]: B
+                  - text: (OR) |\n|---:|---:|---:|---:|\n| 0 | 0 | 0 | 0 |\n| 0 | 1 | 0 | 1 |\n| 1 | 0 | 0 | 1 |\n| 1 | 1 | 1 | 1 |
+              - generic [ref=f4e165]:
+                - heading "Recognise the shapes" [level=3] [ref=f4e166]
+                - paragraph [ref=f4e168]:
+                  - figure "The bubble on a NAND or NOR output means inversion." [ref=f4e169]:
+                    - img "Six logic gate symbols labelled AND, OR, NOT, NAND, NOR and XOR." [ref=f4e170]
+            - generic [ref=f4e172]:
+              - generic [ref=f4e173]: Letâ€™s work through an example
+              - paragraph [ref=f4e175]:
+                - text: An alarm with a sensor
+                - generic [ref=f4e176]:
+                  - math [ref=f4e178]:
+                    - generic [ref=f4e179]: S
+                  - generic [ref=f4e183]: S
+                - text: and an armed switch
+                - generic [ref=f4e184]:
+                  - math [ref=f4e186]:
+                    - generic [ref=f4e187]: E
+                  - generic [ref=f4e191]: E
+                - text: "uses AND:"
+                - generic [ref=f4e192]:
+                  - math [ref=f4e194]:
+                    - generic [ref=f4e196]:
+                      - generic [ref=f4e197]: Alarm
+                      - generic [ref=f4e198]: =
+                      - generic [ref=f4e199]: S
+                      - generic [ref=f4e200]: ⋅
+                      - generic [ref=f4e201]: E
+                  - generic [aria-hidden] [ref=f4e202]:
+                    - generic [ref=f4e203]:
+                      - generic [ref=f4e204]: Alarm
+                      - text: =
+                    - generic [ref=f4e205]: S ⋅
+                    - generic [ref=f4e206]: E
+                - text: . With OR, either condition alone would trigger it.
+          - article [ref=f4e207]:
+            - generic [ref=f4e208]: Your turn
+            - heading [level=3] [ref=f4e209]:
+              - paragraph [ref=f4e211]: On which input pair do AND and OR give different outputs?
+            - generic [ref=f4e212]:
+              - group "Choose the reasoning that best answers the question" [ref=f4e213]:
+                - generic [ref=f4e215] [cursor=pointer]:
+                  - radio "A = 0, B = 1 (or A = 1, B = 0)" [ref=f4e216]
+                  - paragraph [ref=f4e219]: A = 0, B = 1 (or A = 1, B = 0)
+                - generic [ref=f4e220] [cursor=pointer]:
+                  - radio "A = 1, B = 1" [ref=f4e221]
+                  - paragraph [ref=f4e224]: A = 1, B = 1
+                - generic [ref=f4e225] [cursor=pointer]:
+                  - radio "A = 0, B = 0" [ref=f4e226]
+                  - paragraph [ref=f4e229]: A = 0, B = 0
+              - button "Check my reasoning" [disabled] [ref=f4e230]
+          - navigation "Lesson navigation" [ref=f4e231]:
+            - button "Previous" [disabled] [ref=f4e232]

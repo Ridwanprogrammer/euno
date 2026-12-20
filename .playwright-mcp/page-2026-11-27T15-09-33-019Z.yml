@@ -1,0 +1,1305 @@
+- generic [ref=f8e3]:
+  - link "Skip to main content" [ref=f8e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f8e5]:
+    - link "StudyFlow home" [ref=f8e7] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f8e8]:
+        - strong [ref=f8e9]: Study
+        - emphasis [ref=f8e10]: Flow
+    - navigation "Primary" [ref=f8e11]:
+      - generic [ref=f8e12]:
+        - paragraph [ref=f8e13]: Study
+        - link "Dashboard" [ref=f8e14] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f8e19] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f8e23] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f8e28] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f8e33]:
+        - paragraph [ref=f8e34]: Tools
+        - link "AI Tutor AI" [ref=f8e35] [cursor=pointer]:
+          - /url: /chat
+          - generic [ref=f8e39]: AI Tutor
+          - generic [ref=f8e40]: AI
+        - link "Calendar" [ref=f8e41] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f8e45] [cursor=pointer]:
+          - /url: /progress
+      - generic [ref=f8e49]:
+        - paragraph [ref=f8e50]: Account
+        - link "Settings" [ref=f8e51] [cursor=pointer]:
+          - /url: /settings
+        - link "Help & Support" [ref=f8e56] [cursor=pointer]:
+          - /url: /help
+    - generic [ref=f8e62]:
+      - generic [aria-hidden] [ref=f8e63]: A
+      - generic [ref=f8e64]:
+        - strong [ref=f8e65]: admin2
+        - generic [ref=f8e66]: Student workspace
+  - generic [ref=f8e67]:
+    - banner [ref=f8e68]:
+      - generic [ref=f8e70]:
+        - paragraph [ref=f8e71]: Good afternoon, admin2
+        - paragraph [ref=f8e72]: Your library
+      - generic [ref=f8e73]:
+        - button "Search" [ref=f8e74] [cursor=pointer]:
+          - generic [ref=f8e78]: Search anything...
+          - generic [ref=f8e79]: Ctrl K
+        - button "Switch to dark theme" [ref=f8e80] [cursor=pointer]
+        - button "Notifications (4)" [ref=f8e84] [cursor=pointer]:
+          - generic [ref=f8e88]: "4"
+        - link "Ask AI Tutor" [ref=f8e89] [cursor=pointer]:
+          - /url: /chat
+        - button "Account menu" [ref=f8e94] [cursor=pointer]: A
+    - main [ref=f8e95]:
+      - generic [ref=f8e96]:
+        - generic [ref=f8e104]:
+          - heading "Notes" [level=1] [ref=f8e105]
+          - paragraph [ref=f8e106]: Everything you have read, organised by course.
+        - generic [ref=f8e107]:
+          - complementary [ref=f8e108]:
+            - generic [ref=f8e109]:
+              - heading "Your notes" [level=2] [ref=f8e110]
+              - generic [ref=f8e111]: "42"
+            - textbox "Search notes" [ref=f8e116]:
+              - /placeholder: Search your notes...
+            - button "All notes 42" [ref=f8e117] [cursor=pointer]:
+              - generic [ref=f8e121]: All notes
+              - generic [ref=f8e122]: "42"
+            - generic [ref=f8e123]:
+              - button "COS201 14" [ref=f8e124] [cursor=pointer]:
+                - generic [ref=f8e127]: COS201
+                - generic [ref=f8e128]: "14"
+              - button "CSC203 10" [ref=f8e129] [cursor=pointer]:
+                - generic [ref=f8e132]: CSC203
+                - generic [ref=f8e133]: "10"
+              - button "CSC215 9" [ref=f8e134] [cursor=pointer]:
+                - generic [ref=f8e137]: CSC215
+                - generic [ref=f8e138]: "9"
+              - button "MTH201 9" [ref=f8e139] [cursor=pointer]:
+                - generic [ref=f8e142]: MTH201
+                - generic [ref=f8e143]: "9"
+            - generic [ref=f8e144]:
+              - paragraph [ref=f8e145]: Quick actions
+              - link "Browse courses" [ref=f8e146] [cursor=pointer]:
+                - /url: /courses
+              - link "Open glossary" [ref=f8e149] [cursor=pointer]:
+                - /url: /glossary
+          - generic [ref=f8e152]:
+            - generic [ref=f8e153]:
+              - generic [ref=f8e154]:
+                - paragraph [ref=f8e155]: Notes / CSC203
+                - heading "Sets & Cartesian Products" [level=2] [ref=f8e156]
+                - generic [ref=f8e157]:
+                  - generic [ref=f8e158]: 18 min read
+                  - generic [ref=f8e162]: CSC203
+              - link "Open full note" [ref=f8e163] [cursor=pointer]:
+                - /url: /courses/CSC203/topics/csc203-t1/notes
+            - generic [ref=f8e167]:
+              - heading "The Central Idea" [level=2] [ref=f8e168]
+              - paragraph [ref=f8e169]:
+                - text: "Before jumping into formal definitions, let us ask a simple question:"
+                - strong [ref=f8e170]: What is a collection?
+              - paragraph [ref=f8e171]:
+                - text: "Imagine you have a bag containing three distinct items: a red ball, a blue ball, and a green ball. In mathematics, we call this bag a"
+                - strong [ref=f8e172]: set
+                - text: . The items inside are called
+                - strong [ref=f8e173]: elements
+                - text: ". The bag doesn't care about order — {red, blue, green} is the same bag as {green, red, blue}. It also doesn't care about duplicates — {red, red, blue} is just {red, blue}."
+              - paragraph [ref=f8e174]:
+                - text: "Now, what if you need to pair items from two different bags? Say Bag A has {2, 3, 5} and Bag B has {0, 1}. How many ways can you pick one from A"
+                - emphasis [ref=f8e175]: and
+                - text: one from B? That's a
+                - strong [ref=f8e176]: Cartesian product
+                - text: — the set of all ordered pairs where the first entry comes from A and the second from B.
+              - paragraph [ref=f8e177]: "This topic builds the foundation for everything in discrete mathematics: counting, relations, functions, and logic."
+              - separator [ref=f8e178]
+              - heading "Why It Matters" [level=2] [ref=f8e179]
+              - paragraph [ref=f8e180]: "Past exams ask you to:"
+              - list [ref=f8e181]:
+                - listitem [ref=f8e182]: Count ordered pairs from two sets (CSC 203 CA Test Q1)
+                - listitem [ref=f8e183]: Count arrangements with restrictions (CSC 203 CA Test Q2 — flag with 3 blocks from 6 colours)
+                - listitem [ref=f8e184]: List relations as sets of ordered pairs (CSC 203 CA Test Q3)
+                - listitem [ref=f8e185]: Prove combinatorial identities (CSC 203 CA Test Q4)
+              - paragraph [ref=f8e186]: All of these reduce to understanding sets, their sizes, and how to combine them.
+              - separator [ref=f8e187]
+              - heading "How the Idea Develops" [level=2] [ref=f8e188]
+              - paragraph [ref=f8e189]: "The main ideas develop in this order:"
+              - paragraph [ref=f8e190]:
+                - strong [ref=f8e191]: Section 1 — Conceptual Introduction
+                - text: → What is a Set? →
+                - strong [ref=f8e192]: Section 2 — Required Terminology
+                - text: →
+                - strong [ref=f8e193]: Section 3 — Intuitive Explanation
+                - text: →
+                - strong [ref=f8e194]: Section 4 — Formal Definitions
+                - text: →
+                - strong [ref=f8e195]: Section 5 — Operations on Sets
+                - text: →
+                - strong [ref=f8e196]: Section 6 — Cartesian Products & Ordered Pairs
+                - text: →
+                - strong [ref=f8e197]: Section 7 — Counting Principles
+                - text: →
+                - strong [ref=f8e198]: Section 8 — Worked Exam Problems
+              - paragraph [ref=f8e199]: Each later idea adds a capability, condition, or consequence to the earlier one.
+              - separator [ref=f8e200]
+              - heading "Section 1 — Conceptual Introduction" [level=2] [ref=f8e201]
+              - heading "What is a Set?" [level=3] [ref=f8e202]
+              - paragraph [ref=f8e203]:
+                - text: A
+                - strong [ref=f8e204]: set
+                - text: is an unordered collection of distinct objects, considered as an object in its own right. The objects are called
+                - strong [ref=f8e205]: elements
+                - text: or
+                - strong [ref=f8e206]: members
+                - text: of the set.
+              - paragraph [ref=f8e207]:
+                - text: Think of a set as a
+                - strong [ref=f8e208]: bag
+                - text: (not a list, not a sequence) — it has no order, no duplicates, just membership.
+              - generic [ref=f8e209]:
+                - generic [ref=f8e210]:
+                  - generic [ref=f8e211]: text
+                  - button "Copy code to clipboard" [ref=f8e212] [cursor=pointer]:
+                    - generic [ref=f8e216]: Copy
+                - code [ref=f8e218]: "A = {2, 3, 5} ← Bag containing three numbers B = {0, 1} ← Bag containing two numbers C = {red, blue, green} ← Bag containing three colours"
+              - paragraph [ref=f8e219]:
+                - strong [ref=f8e220]: "Key insight:"
+                - text: "{2, 3, 5} = {5, 2, 3} = {2, 2, 3, 5}. Order and repetition don't matter."
+              - heading "What is an Element?" [level=3] [ref=f8e221]
+              - paragraph [ref=f8e222]:
+                - text: If object
+                - code [ref=f8e223]: x
+                - text: belongs to set
+                - code [ref=f8e224]: A
+                - text: ", we write"
+                - code [ref=f8e225]: x ∈ A
+                - text: "(read: \"x is an element of A\" or \"x belongs to A\"). If not,"
+                - code [ref=f8e226]: x ∉ A
+                - text: .
+              - generic [ref=f8e227]:
+                - generic [ref=f8e228]:
+                  - generic [ref=f8e229]: text
+                  - button "Copy code to clipboard" [ref=f8e230] [cursor=pointer]:
+                    - generic [ref=f8e234]: Copy
+                - code [ref=f8e236]: "2 ∈ {2, 3, 5} ✓ True 4 ∉ {2, 3, 5} ✓ True"
+              - heading "The Empty Set" [level=3] [ref=f8e237]
+              - paragraph [ref=f8e238]:
+                - text: The set with no elements is called the
+                - strong [ref=f8e239]: empty set
+                - text: or
+                - strong [ref=f8e240]: null set
+                - text: ", denoted"
+                - code [ref=f8e241]: ∅
+                - text: or
+                - code [ref=f8e242]: "{}"
+                - text: . It's the bag with nothing in it.
+              - generic [ref=f8e243]:
+                - generic [ref=f8e244]:
+                  - generic [ref=f8e245]: text
+                  - button "Copy code to clipboard" [ref=f8e246] [cursor=pointer]:
+                    - generic [ref=f8e250]: Copy
+                - code [ref=f8e252]: "∅ = {} |∅| = 0"
+              - separator [ref=f8e253]
+              - heading "Section 2 — Required Terminology" [level=2] [ref=f8e254]
+              - paragraph [ref=f8e255]: "To successfully master this topic, you must become familiar with its foundational vocabulary. Hover or tap on any term below to view its definition:"
+              - table [ref=f8e256]:
+                - rowgroup [ref=f8e257]:
+                  - row [ref=f8e258]:
+                    - columnheader "Term" [ref=f8e259]
+                    - columnheader "Role in This Topic" [ref=f8e260]
+                - rowgroup [ref=f8e261]:
+                  - row [ref=f8e262]:
+                    - cell "set" [ref=f8e263]
+                    - cell "The central object — an unordered collection of distinct elements" [ref=f8e264]
+                  - row [ref=f8e265]:
+                    - cell "element" [ref=f8e266]
+                    - cell "An individual member of a set" [ref=f8e267]
+                  - row [ref=f8e268]:
+                    - cell "subset" [ref=f8e269]
+                    - cell "A set whose every element is also in another set" [ref=f8e270]
+                  - row [ref=f8e271]:
+                    - cell "cardinality" [ref=f8e272]
+                    - cell "The number of elements in a set (denoted |A|)" [ref=f8e273]
+                  - row [ref=f8e274]:
+                    - cell "empty set" [ref=f8e275]
+                    - cell "The unique set with no elements" [ref=f8e276]
+                  - row [ref=f8e277]:
+                    - cell "union" [ref=f8e278]
+                    - cell "Combining elements from two sets" [ref=f8e279]
+                  - row [ref=f8e280]:
+                    - cell "intersection" [ref=f8e281]
+                    - cell "Elements common to two sets" [ref=f8e282]
+                  - row [ref=f8e283]:
+                    - cell "complement" [ref=f8e284]
+                    - cell "Elements not in a given set (relative to a universe)" [ref=f8e285]
+                  - row [ref=f8e286]:
+                    - cell "disjoint" [ref=f8e287]
+                    - cell "Sets with no common elements" [ref=f8e288]
+                  - row [ref=f8e289]:
+                    - cell "partition" [ref=f8e290]
+                    - cell "Dividing a set into non-overlapping subsets" [ref=f8e291]
+                  - row [ref=f8e292]:
+                    - cell "cartesian product" [ref=f8e293]
+                    - cell "The set of all ordered pairs from two sets" [ref=f8e294]
+                  - row [ref=f8e295]:
+                    - cell "ordered pair" [ref=f8e296]
+                    - 'cell "A pair (a, b) where order matters: (a, b) ≠ (b, a) unless a = b" [ref=f8e297]'
+                  - row [ref=f8e298]:
+                    - cell "product rule" [ref=f8e299]
+                    - cell "If task 1 has m ways and task 2 has n ways, doing both has m×n ways" [ref=f8e300]
+                  - row [ref=f8e301]:
+                    - cell "sum rule" [ref=f8e302]
+                    - cell "If task 1 has m ways and task 2 has n ways, doing one OR the other has m+n ways" [ref=f8e303]
+                  - row [ref=f8e304]:
+                    - cell "factorial" [ref=f8e305]
+                    - cell "n! = n × (n-1) × ... × 1, the number of ways to order n distinct items" [ref=f8e306]
+                  - row [ref=f8e307]:
+                    - cell "permutation" [ref=f8e308]
+                    - cell "An ordered arrangement of k items from n distinct items" [ref=f8e309]
+                  - row [ref=f8e310]:
+                    - cell "combination" [ref=f8e311]
+                    - cell "An unordered selection of k items from n distinct items" [ref=f8e312]
+              - separator [ref=f8e313]
+              - heading "Section 3 — Intuitive Explanation" [level=2] [ref=f8e314]
+              - heading "The Bag Metaphor" [level=3] [ref=f8e315]
+              - paragraph [ref=f8e316]:
+                - text: Think of every set as a
+                - strong [ref=f8e317]: transparent bag
+                - text: holding distinct items.
+              - list [ref=f8e318]:
+                - listitem [ref=f8e319]:
+                  - strong [ref=f8e320]: Subset
+                  - text: "(A ⊆ B): Every item in bag A is also in bag B. Bag A fits entirely inside bag B."
+                - listitem [ref=f8e321]:
+                  - strong [ref=f8e322]: Proper Subset
+                  - text: "(A ⊂ B): A ⊆ B but A ≠ B — bag A fits inside B but B has extra items."
+                - listitem [ref=f8e323]:
+                  - strong [ref=f8e324]: Union
+                  - text: "(A ∪ B): Dump both bags into a bigger bag. Remove duplicates."
+                - listitem [ref=f8e325]:
+                  - strong [ref=f8e326]: Intersection
+                  - text: "(A ∩ B): Keep only items that appear in"
+                  - emphasis [ref=f8e327]: both
+                  - text: bags.
+                - listitem [ref=f8e328]:
+                  - strong [ref=f8e329]: Complement
+                  - text: "(Aᶜ or U \\ A): Start with a \"universe\" bag U. Remove everything in A. What's left is the complement."
+                - listitem [ref=f8e330]:
+                  - strong [ref=f8e331]: Disjoint
+                  - text: ": Two bags with zero overlap. A ∩ B = ∅."
+                - listitem [ref=f8e332]:
+                  - strong [ref=f8e333]: Partition
+                  - text: ": Split one bag into several smaller bags with no overlap, such that every original item ends up in exactly one smaller bag."
+              - heading "Ordered Pairs — When Order Matters" [level=3] [ref=f8e334]
+              - paragraph [ref=f8e335]:
+                - text: An
+                - strong [ref=f8e336]: ordered pair
+                - text: (a, b) is like a
+                - strong [ref=f8e337]: two-slot container
+                - text: where slot 1 holds
+                - code [ref=f8e338]: a
+                - text: and slot 2 holds
+                - code [ref=f8e339]: b
+                - text: ". Swapping them gives a different container: (a, b) ≠ (b, a) unless a = b."
+              - paragraph [ref=f8e340]: "This is fundamentally different from a set {a, b} where {a, b} = {b, a}."
+              - heading "Cartesian Product — All Possible Pairings" [level=3] [ref=f8e341]
+              - paragraph [ref=f8e342]:
+                - text: The
+                - strong [ref=f8e343]: Cartesian product
+                - text: A × B is the set of
+                - emphasis [ref=f8e344]: all possible ordered pairs
+                - text: where the first entry comes from A and the second from B.
+              - generic [ref=f8e345]:
+                - generic [ref=f8e346]:
+                  - generic [ref=f8e347]: text
+                  - button "Copy code to clipboard" [ref=f8e348] [cursor=pointer]:
+                    - generic [ref=f8e352]: Copy
+                - code [ref=f8e354]: "A = {2, 3, 5} B = {0, 1} A × B = { (2, 0), (2, 1), (3, 0), (3, 1), (5, 0), (5, 1) } |A × B| = |A| × |B| = 3 × 2 = 6"
+              - paragraph [ref=f8e355]:
+                - text: This is the
+                - strong [ref=f8e356]: Product Rule
+                - text: "in action: for each of the 3 choices from A, you have 2 choices from B → 3 × 2 = 6 total pairs."
+              - separator [ref=f8e357]
+              - heading "Section 4 — Formal Definitions" [level=2] [ref=f8e358]
+              - heading "Set" [level=3] [ref=f8e359]
+              - paragraph [ref=f8e360]:
+                - text: A
+                - strong [ref=f8e361]: set
+                - text: A is a well-defined collection of distinct objects. We write
+                - code [ref=f8e362]: x ∈ A
+                - text: if x is an element of A.
+              - generic [ref=f8e364]:
+                - math [ref=f8e366]:
+                  - generic [ref=f8e368]:
+                    - generic [ref=f8e369]: A
+                    - generic [ref=f8e370]: =
+                    - generic [ref=f8e371]: "{"
+                    - generic [ref=f8e372]: x
+                    - generic [ref=f8e373]: ∣
+                    - generic [ref=f8e374]: P
+                    - generic [ref=f8e375]: (
+                    - generic [ref=f8e376]: x
+                    - generic [ref=f8e377]: )
+                    - generic [ref=f8e378]: "}"
+                    - generic [ref=f8e379]: "(set-builder notation: the set of all x such that P(x) holds)"
+                - generic [aria-hidden] [ref=f8e380]:
+                  - generic [ref=f8e381]: A =
+                  - generic [ref=f8e382]: "{x ∣"
+                  - generic [ref=f8e383]:
+                    - text: "P(x)}"
+                    - generic [ref=f8e384]: "(set-builder notation: the set of all x such that P(x) holds)"
+              - heading "Subset" [level=3] [ref=f8e385]
+              - paragraph [ref=f8e386]:
+                - text: A is a
+                - strong [ref=f8e387]: subset
+                - text: of B (A ⊆ B) iff every element of A is also an element of B.
+              - generic [ref=f8e389]:
+                - math [ref=f8e391]:
+                  - generic [ref=f8e393]:
+                    - generic [ref=f8e394]: A
+                    - generic [ref=f8e395]: ⊆
+                    - generic [ref=f8e396]: B
+                    - generic [ref=f8e397]: ⟺
+                    - generic [ref=f8e398]: ∀
+                    - generic [ref=f8e399]: x
+                    - generic [ref=f8e400]: (
+                    - generic [ref=f8e401]: x
+                    - generic [ref=f8e402]: ∈
+                    - generic [ref=f8e403]: A
+                    - generic [ref=f8e404]: ⟹
+                    - generic [ref=f8e405]: x
+                    - generic [ref=f8e406]: ∈
+                    - generic [ref=f8e407]: B
+                    - generic [ref=f8e408]: )
+                - generic [aria-hidden] [ref=f8e409]:
+                  - generic [ref=f8e410]: A ⊆
+                  - generic [ref=f8e411]: B ⟺
+                  - generic [ref=f8e412]: ∀x(x ∈
+                  - generic [ref=f8e413]: A ⟹
+                  - generic [ref=f8e414]: x ∈
+                  - generic [ref=f8e415]: B)
+              - heading "Cardinality" [level=3] [ref=f8e416]
+              - paragraph [ref=f8e417]:
+                - text: The
+                - strong [ref=f8e418]: cardinality
+                - text: of a finite set A, denoted |A|, is the number of distinct elements in A.
+              - generic [ref=f8e420]:
+                - math [ref=f8e422]:
+                  - generic [ref=f8e424]:
+                    - generic [ref=f8e425]: ∣
+                    - generic [ref=f8e426]: A
+                    - generic [ref=f8e427]: ∣
+                    - generic [ref=f8e428]: =
+                    - generic [ref=f8e429]: "n"
+                    - generic [ref=f8e430]: ⟺
+                    - generic [ref=f8e431]: there exists a bijection between A and
+                    - generic [ref=f8e432]: "{"
+                    - generic [ref=f8e433]: "1"
+                    - generic [ref=f8e434]: ","
+                    - generic [ref=f8e435]: "2"
+                    - generic [ref=f8e436]: ","
+                    - generic [ref=f8e437]: …
+                    - generic [ref=f8e438]: ","
+                    - generic [ref=f8e439]: "n"
+                    - generic [ref=f8e440]: "}"
+                - generic [aria-hidden] [ref=f8e441]:
+                  - generic [ref=f8e442]: ∣A∣ =
+                  - generic [ref=f8e443]: n ⟺
+                  - generic [ref=f8e444]:
+                    - generic [ref=f8e445]: there exists a bijection between A and
+                    - text: "{1, 2, … , n}"
+              - heading "Cartesian Product" [level=3] [ref=f8e446]
+              - paragraph [ref=f8e447]:
+                - text: The
+                - strong [ref=f8e448]: Cartesian product
+                - text: "of sets A and B is:"
+              - generic [ref=f8e450]:
+                - math [ref=f8e452]:
+                  - generic [ref=f8e454]:
+                    - generic [ref=f8e455]: A
+                    - generic [ref=f8e456]: ×
+                    - generic [ref=f8e457]: B
+                    - generic [ref=f8e458]: =
+                    - generic [ref=f8e459]: "{"
+                    - generic [ref=f8e460]: (
+                    - generic [ref=f8e461]: a
+                    - generic [ref=f8e462]: ","
+                    - generic [ref=f8e463]: b
+                    - generic [ref=f8e464]: )
+                    - generic [ref=f8e465]: ∣
+                    - generic [ref=f8e466]: a
+                    - generic [ref=f8e467]: ∈
+                    - generic [ref=f8e468]: A
+                    - generic [ref=f8e469]: ∧
+                    - generic [ref=f8e470]: b
+                    - generic [ref=f8e471]: ∈
+                    - generic [ref=f8e472]: B
+                    - generic [ref=f8e473]: "}"
+                - generic [aria-hidden] [ref=f8e474]:
+                  - generic [ref=f8e475]: A ×
+                  - generic [ref=f8e476]: B =
+                  - generic [ref=f8e477]: "{(a, b) ∣"
+                  - generic [ref=f8e478]: a ∈
+                  - generic [ref=f8e479]: A ∧
+                  - generic [ref=f8e480]: b ∈
+                  - generic [ref=f8e481]: "B}"
+              - paragraph [ref=f8e482]: "For finite sets: |A × B| = |A| · |B|."
+              - heading "Ordered Pair (Kuratowski Definition)" [level=3] [ref=f8e483]
+              - paragraph [ref=f8e484]: "An ordered pair (a, b) can be formally defined as the set {{a}, {a, b}}. This captures the property that (a, b) = (c, d) iff a = c and b = d."
+              - separator [ref=f8e485]
+              - heading "Section 5 — Operations on Sets" [level=2] [ref=f8e486]
+              - paragraph [ref=f8e487]: Let A, B be subsets of a universal set U.
+              - table [ref=f8e488]:
+                - rowgroup [ref=f8e489]:
+                  - row [ref=f8e490]:
+                    - columnheader "Operation" [ref=f8e491]
+                    - columnheader "Notation" [ref=f8e492]
+                    - columnheader "Definition" [ref=f8e493]
+                    - columnheader "Example" [ref=f8e494]
+                - rowgroup [ref=f8e495]:
+                  - row [ref=f8e496]:
+                    - cell [ref=f8e497]:
+                      - strong [ref=f8e498]: Union
+                    - cell "A ∪ B" [ref=f8e499]
+                    - 'cell "{x | x ∈ A ∨ x ∈ B}" [ref=f8e500]'
+                    - 'cell "{1,2} ∪ {2,3} = {1,2,3}" [ref=f8e501]'
+                  - row [ref=f8e502]:
+                    - cell [ref=f8e503]:
+                      - strong [ref=f8e504]: Intersection
+                    - cell "A ∩ B" [ref=f8e505]
+                    - 'cell "{x | x ∈ A ∧ x ∈ B}" [ref=f8e506]'
+                    - 'cell "{1,2} ∩ {2,3} = {2}" [ref=f8e507]'
+                  - row [ref=f8e508]:
+                    - cell [ref=f8e509]:
+                      - strong [ref=f8e510]: Difference
+                    - cell "A \\ B" [ref=f8e511]
+                    - 'cell "{x | x ∈ A ∧ x ∉ B}" [ref=f8e512]'
+                    - 'cell "{1,2,3} \\ {2} = {1,3}" [ref=f8e513]'
+                  - row [ref=f8e514]:
+                    - cell [ref=f8e515]:
+                      - strong [ref=f8e516]: Complement
+                    - cell "Aᶜ or U\\A" [ref=f8e517]
+                    - 'cell "{x ∈ U | x ∉ A}" [ref=f8e518]'
+                    - 'cell "U={1,2,3,4}, A={1,2} → Aᶜ={3,4}" [ref=f8e519]'
+                  - row [ref=f8e520]:
+                    - cell [ref=f8e521]:
+                      - strong [ref=f8e522]: Symmetric Difference
+                    - cell "A Δ B" [ref=f8e523]
+                    - cell "(A\\B) ∪ (B\\A)" [ref=f8e524]
+                    - 'cell "{1,2} Δ {2,3} = {1,3}" [ref=f8e525]'
+                  - row [ref=f8e526]:
+                    - cell [ref=f8e527]:
+                      - strong [ref=f8e528]: Power Set
+                    - cell "𝒫(A)" [ref=f8e529]
+                    - 'cell "{X | X ⊆ A}" [ref=f8e530]'
+                    - 'cell "𝒫({1,2}) = {∅, {1}, {2}, {1,2}}" [ref=f8e531]'
+              - paragraph [ref=f8e532]:
+                - strong [ref=f8e533]: "Power Set Cardinality:"
+                - text: "|𝒫(A)| = 2^|A|"
+              - separator [ref=f8e534]
+              - heading "Section 6 — Cartesian Products & Counting" [level=2] [ref=f8e535]
+              - heading "Product Rule (Fundamental Counting Principle)" [level=3] [ref=f8e536]
+              - paragraph [ref=f8e537]:
+                - text: If a process can be broken into two steps, where step 1 can be done in m ways and step 2 can be done in n ways (independently), then the whole process can be done in
+                - strong [ref=f8e538]: m × n
+                - text: ways.
+              - paragraph [ref=f8e539]: "This generalizes: k steps with n₁, n₂, ..., nₖ ways → n₁ × n₂ × ... × nₖ total ways."
+              - 'heading "Example: Flag Design (Past Exam Q2)" [level=3] [ref=f8e540]'
+              - blockquote [ref=f8e541]:
+                - paragraph [ref=f8e542]:
+                  - emphasis [ref=f8e543]: The flag of a newly formed forum will be in the form of three blocks, each coloured differently. If there are six different colours to choose from, how many such designs are possible?
+              - paragraph [ref=f8e544]:
+                - strong [ref=f8e545]: "Analysis:"
+              - list [ref=f8e546]:
+                - listitem [ref=f8e547]: 3 positions (blocks), each gets a different colour
+                - listitem [ref=f8e548]: "Position 1: 6 choices"
+                - listitem [ref=f8e549]: "Position 2: 5 remaining choices"
+                - listitem [ref=f8e550]: "Position 3: 4 remaining choices"
+                - listitem [ref=f8e551]:
+                  - text: "Total: 6 × 5 × 4 ="
+                  - strong [ref=f8e552]: 120 designs
+              - paragraph [ref=f8e553]:
+                - text: This is a
+                - strong [ref=f8e554]: permutation
+                - text: ": P(6, 3) = 6! / (6-3)! = 6 × 5 × 4 = 120."
+              - heading "Permutations" [level=3] [ref=f8e555]
+              - paragraph [ref=f8e556]:
+                - text: A
+                - strong [ref=f8e557]: permutation
+                - text: of k items from n distinct items is an ordered arrangement.
+              - generic [ref=f8e559]:
+                - math [ref=f8e561]:
+                  - generic [ref=f8e563]:
+                    - generic [ref=f8e564]: P
+                    - generic [ref=f8e565]: (
+                    - generic [ref=f8e566]: "n"
+                    - generic [ref=f8e567]: ","
+                    - generic [ref=f8e568]: k
+                    - generic [ref=f8e569]: )
+                    - generic [ref=f8e570]: =
+                    - generic [ref=f8e571]:
+                      - generic [ref=f8e572]:
+                        - generic [ref=f8e573]: "n"
+                        - generic [ref=f8e574]: "!"
+                      - generic [ref=f8e575]:
+                        - generic [ref=f8e576]: (
+                        - generic [ref=f8e577]: "n"
+                        - generic [ref=f8e578]: −
+                        - generic [ref=f8e579]: k
+                        - generic [ref=f8e580]: )
+                        - generic [ref=f8e581]: "!"
+                    - generic [ref=f8e582]: =
+                    - generic [ref=f8e583]: "n"
+                    - generic [ref=f8e584]: (
+                    - generic [ref=f8e585]: "n"
+                    - generic [ref=f8e586]: −
+                    - generic [ref=f8e587]: "1"
+                    - generic [ref=f8e588]: )
+                    - generic [ref=f8e589]: ⋯
+                    - generic [ref=f8e590]: (
+                    - generic [ref=f8e591]: "n"
+                    - generic [ref=f8e592]: −
+                    - generic [ref=f8e593]: k
+                    - generic [ref=f8e594]: +
+                    - generic [ref=f8e595]: "1"
+                    - generic [ref=f8e596]: )
+                - generic [aria-hidden] [ref=f8e597]:
+                  - generic [ref=f8e598]: P(n, k) =
+                  - generic [ref=f8e599]:
+                    - generic [ref=f8e604]:
+                      - generic [ref=f8e605]: (n − k)!
+                      - generic [ref=f8e607]: n!
+                    - text: =
+                  - generic [ref=f8e611]: n(n −
+                  - generic [ref=f8e612]: 1) ⋯ (n −
+                  - generic [ref=f8e613]: k +
+                  - generic [ref=f8e614]: 1)
+              - heading "Combinations" [level=3] [ref=f8e615]
+              - paragraph [ref=f8e616]:
+                - text: A
+                - strong [ref=f8e617]: combination
+                - text: of k items from n distinct items is an unordered selection.
+              - generic [ref=f8e619]:
+                - math [ref=f8e621]:
+                  - generic [ref=f8e623]:
+                    - generic [ref=f8e624]: C
+                    - generic [ref=f8e625]: (
+                    - generic [ref=f8e626]: "n"
+                    - generic [ref=f8e627]: ","
+                    - generic [ref=f8e628]: k
+                    - generic [ref=f8e629]: )
+                    - generic [ref=f8e630]: =
+                    - generic [ref=f8e631]:
+                      - generic [ref=f8e632]: (
+                      - generic [ref=f8e633]:
+                        - generic [ref=f8e634]: "n"
+                        - generic [ref=f8e635]: k
+                      - generic [ref=f8e636]: )
+                    - generic [ref=f8e637]: =
+                    - generic [ref=f8e638]:
+                      - generic [ref=f8e639]:
+                        - generic [ref=f8e640]: "n"
+                        - generic [ref=f8e641]: "!"
+                      - generic [ref=f8e642]:
+                        - generic [ref=f8e643]: k
+                        - generic [ref=f8e644]: "!"
+                        - generic [ref=f8e645]: (
+                        - generic [ref=f8e646]: "n"
+                        - generic [ref=f8e647]: −
+                        - generic [ref=f8e648]: k
+                        - generic [ref=f8e649]: )
+                        - generic [ref=f8e650]: "!"
+                - generic [aria-hidden] [ref=f8e651]:
+                  - generic [ref=f8e652]: C(n, k) =
+                  - generic [ref=f8e653]:
+                    - generic [ref=f8e654]:
+                      - generic [ref=f8e655]: (
+                      - generic [ref=f8e659]:
+                        - generic [ref=f8e660]: k
+                        - generic [ref=f8e661]: "n"
+                      - generic [ref=f8e665]: )
+                    - text: =
+                  - generic [ref=f8e671]:
+                    - generic [ref=f8e672]: k!(n − k)!
+                    - generic [ref=f8e674]: n!
+              - paragraph [ref=f8e678]:
+                - strong [ref=f8e679]: "Key distinction:"
+                - text: Permutation = order matters; Combination = order doesn't matter.
+              - separator [ref=f8e680]
+              - heading "Section 7 — Worked Exam Problems" [level=2] [ref=f8e681]
+              - 'heading "Problem 1: Ordered Pairs Count (CSC 203 CA Test Q1)" [level=3] [ref=f8e682]'
+              - blockquote [ref=f8e683]:
+                - paragraph [ref=f8e684]:
+                  - emphasis [ref=f8e685]: "Given that A = {2, 3, 5} and B = {0, 1}, find the number of different ordered pairs in which the first entry is an element of A and the second is an element of B."
+              - paragraph [ref=f8e686]:
+                - strong [ref=f8e687]: "Solution:"
+              - paragraph [ref=f8e688]:
+                - strong [ref=f8e689]: "Method 1 — List them all:"
+                - text: "A × B = {(2,0), (2,1), (3,0), (3,1), (5,0), (5,1)} Count = 6"
+              - paragraph [ref=f8e690]:
+                - strong [ref=f8e691]: "Method 2 — Product Rule:"
+                - text: "|A| = 3, |B| = 2 |A × B| = |A| × |B| = 3 × 2 ="
+                - strong [ref=f8e692]: "6"
+              - paragraph [ref=f8e693]:
+                - strong [ref=f8e694]: "Answer: 6 ordered pairs"
+              - separator [ref=f8e695]
+              - 'heading "Problem 2: Flag Design (CSC 203 CA Test Q2)" [level=3] [ref=f8e696]'
+              - blockquote [ref=f8e697]:
+                - paragraph [ref=f8e698]:
+                  - emphasis [ref=f8e699]: It has been decided that the flag of a newly formed forum will be in the form of three blocks, each coloured differently. If there are six different colours on the whole to choose from, how many such designs are possible?
+              - paragraph [ref=f8e700]:
+                - strong [ref=f8e701]: "Solution:"
+              - paragraph [ref=f8e702]: We need to choose 3 different colours from 6 and arrange them in 3 positions (order matters — top/middle/bottom blocks are distinct).
+              - paragraph [ref=f8e703]:
+                - text: This is P(6, 3) = 6 × 5 × 4 =
+                - strong [ref=f8e704]: 120 designs
+              - paragraph [ref=f8e705]: "Alternatively: Choose 3 colours from 6 (C(6,3) = 20), then arrange them (3! = 6). Total = 20 × 6 = 120."
+              - paragraph [ref=f8e706]:
+                - strong [ref=f8e707]: "Answer: 120 designs"
+              - separator [ref=f8e708]
+              - 'heading "Problem 3: Relation as Ordered Pairs (CSC 203 CA Test Q3)" [level=3] [ref=f8e709]'
+              - blockquote [ref=f8e710]:
+                - paragraph [ref=f8e711]:
+                  - emphasis [ref=f8e712]: "Let A = {2, 3, 4, 5, 6} and R = {(x, y) | x, y are relatively prime} be a relation in A. Write down R as the set of ordered pairs in roster form."
+              - paragraph [ref=f8e713]:
+                - strong [ref=f8e714]: "Solution:"
+              - paragraph [ref=f8e715]:
+                - text: Two numbers are
+                - strong [ref=f8e716]: relatively prime
+                - text: (coprime) if their greatest common divisor is 1.
+              - paragraph [ref=f8e717]: We need all ordered pairs (x, y) with x, y ∈ A such that gcd(x, y) = 1.
+              - paragraph [ref=f8e718]: "A = {2, 3, 4, 5, 6}"
+              - paragraph [ref=f8e719]: "Check each pair:"
+              - table [ref=f8e720]:
+                - rowgroup [ref=f8e721]:
+                  - row [ref=f8e722]:
+                    - columnheader "x" [ref=f8e723]
+                    - columnheader "y" [ref=f8e724]
+                    - columnheader "gcd(x,y)" [ref=f8e725]
+                    - columnheader "Relatively Prime?" [ref=f8e726]
+                - rowgroup [ref=f8e727]:
+                  - row [ref=f8e728]:
+                    - cell "2" [ref=f8e729]
+                    - cell "2" [ref=f8e730]
+                    - cell "2" [ref=f8e731]
+                    - cell "No" [ref=f8e732]
+                  - row [ref=f8e733]:
+                    - cell "2" [ref=f8e734]
+                    - cell "3" [ref=f8e735]
+                    - cell "1" [ref=f8e736]
+                    - cell [ref=f8e737]:
+                      - strong [ref=f8e738]: "Yes"
+                      - text: → (2,3)
+                  - row [ref=f8e739]:
+                    - cell "2" [ref=f8e740]
+                    - cell "4" [ref=f8e741]
+                    - cell "2" [ref=f8e742]
+                    - cell "No" [ref=f8e743]
+                  - row [ref=f8e744]:
+                    - cell "2" [ref=f8e745]
+                    - cell "5" [ref=f8e746]
+                    - cell "1" [ref=f8e747]
+                    - cell [ref=f8e748]:
+                      - strong [ref=f8e749]: "Yes"
+                      - text: → (2,5)
+                  - row [ref=f8e750]:
+                    - cell "2" [ref=f8e751]
+                    - cell "6" [ref=f8e752]
+                    - cell "2" [ref=f8e753]
+                    - cell "No" [ref=f8e754]
+                  - row [ref=f8e755]:
+                    - cell "3" [ref=f8e756]
+                    - cell "2" [ref=f8e757]
+                    - cell "1" [ref=f8e758]
+                    - cell [ref=f8e759]:
+                      - strong [ref=f8e760]: "Yes"
+                      - text: → (3,2)
+                  - row [ref=f8e761]:
+                    - cell "3" [ref=f8e762]
+                    - cell "3" [ref=f8e763]
+                    - cell "3" [ref=f8e764]
+                    - cell "No" [ref=f8e765]
+                  - row [ref=f8e766]:
+                    - cell "3" [ref=f8e767]
+                    - cell "4" [ref=f8e768]
+                    - cell "1" [ref=f8e769]
+                    - cell [ref=f8e770]:
+                      - strong [ref=f8e771]: "Yes"
+                      - text: → (3,4)
+                  - row [ref=f8e772]:
+                    - cell "3" [ref=f8e773]
+                    - cell "5" [ref=f8e774]
+                    - cell "1" [ref=f8e775]
+                    - cell [ref=f8e776]:
+                      - strong [ref=f8e777]: "Yes"
+                      - text: → (3,5)
+                  - row [ref=f8e778]:
+                    - cell "3" [ref=f8e779]
+                    - cell "6" [ref=f8e780]
+                    - cell "3" [ref=f8e781]
+                    - cell "No" [ref=f8e782]
+                  - row [ref=f8e783]:
+                    - cell "4" [ref=f8e784]
+                    - cell "2" [ref=f8e785]
+                    - cell "2" [ref=f8e786]
+                    - cell "No" [ref=f8e787]
+                  - row [ref=f8e788]:
+                    - cell "4" [ref=f8e789]
+                    - cell "3" [ref=f8e790]
+                    - cell "1" [ref=f8e791]
+                    - cell [ref=f8e792]:
+                      - strong [ref=f8e793]: "Yes"
+                      - text: → (4,3)
+                  - row [ref=f8e794]:
+                    - cell "4" [ref=f8e795]
+                    - cell "4" [ref=f8e796]
+                    - cell "4" [ref=f8e797]
+                    - cell "No" [ref=f8e798]
+                  - row [ref=f8e799]:
+                    - cell "4" [ref=f8e800]
+                    - cell "5" [ref=f8e801]
+                    - cell "1" [ref=f8e802]
+                    - cell [ref=f8e803]:
+                      - strong [ref=f8e804]: "Yes"
+                      - text: → (4,5)
+                  - row [ref=f8e805]:
+                    - cell "4" [ref=f8e806]
+                    - cell "6" [ref=f8e807]
+                    - cell "2" [ref=f8e808]
+                    - cell "No" [ref=f8e809]
+                  - row [ref=f8e810]:
+                    - cell "5" [ref=f8e811]
+                    - cell "2" [ref=f8e812]
+                    - cell "1" [ref=f8e813]
+                    - cell [ref=f8e814]:
+                      - strong [ref=f8e815]: "Yes"
+                      - text: → (5,2)
+                  - row [ref=f8e816]:
+                    - cell "5" [ref=f8e817]
+                    - cell "3" [ref=f8e818]
+                    - cell "1" [ref=f8e819]
+                    - cell [ref=f8e820]:
+                      - strong [ref=f8e821]: "Yes"
+                      - text: → (5,3)
+                  - row [ref=f8e822]:
+                    - cell "5" [ref=f8e823]
+                    - cell "4" [ref=f8e824]
+                    - cell "1" [ref=f8e825]
+                    - cell [ref=f8e826]:
+                      - strong [ref=f8e827]: "Yes"
+                      - text: → (5,4)
+                  - row [ref=f8e828]:
+                    - cell "5" [ref=f8e829]
+                    - cell "5" [ref=f8e830]
+                    - cell "5" [ref=f8e831]
+                    - cell "No" [ref=f8e832]
+                  - row [ref=f8e833]:
+                    - cell "5" [ref=f8e834]
+                    - cell "6" [ref=f8e835]
+                    - cell "1" [ref=f8e836]
+                    - cell [ref=f8e837]:
+                      - strong [ref=f8e838]: "Yes"
+                      - text: → (5,6)
+                  - row [ref=f8e839]:
+                    - cell "6" [ref=f8e840]
+                    - cell "2" [ref=f8e841]
+                    - cell "2" [ref=f8e842]
+                    - cell "No" [ref=f8e843]
+                  - row [ref=f8e844]:
+                    - cell "6" [ref=f8e845]
+                    - cell "3" [ref=f8e846]
+                    - cell "3" [ref=f8e847]
+                    - cell "No" [ref=f8e848]
+                  - row [ref=f8e849]:
+                    - cell "6" [ref=f8e850]
+                    - cell "4" [ref=f8e851]
+                    - cell "2" [ref=f8e852]
+                    - cell "No" [ref=f8e853]
+                  - row [ref=f8e854]:
+                    - cell "6" [ref=f8e855]
+                    - cell "5" [ref=f8e856]
+                    - cell "1" [ref=f8e857]
+                    - cell [ref=f8e858]:
+                      - strong [ref=f8e859]: "Yes"
+                      - text: → (6,5)
+                  - row [ref=f8e860]:
+                    - cell "6" [ref=f8e861]
+                    - cell "6" [ref=f8e862]
+                    - cell "6" [ref=f8e863]
+                    - cell "No" [ref=f8e864]
+              - paragraph [ref=f8e865]:
+                - strong [ref=f8e866]: "R = {(2,3), (2,5), (3,2), (3,4), (3,5), (4,3), (4,5), (5,2), (5,3), (5,4), (5,6), (6,5)}"
+              - paragraph [ref=f8e867]:
+                - strong [ref=f8e868]: "Answer: 12 ordered pairs"
+              - separator [ref=f8e869]
+              - 'heading "Problem 4: Combinatorial Identity Proof (CSC 203 CA Test Q4)" [level=3] [ref=f8e870]'
+              - blockquote [ref=f8e871]:
+                - paragraph [ref=f8e872]:
+                  - emphasis [ref=f8e873]: Prove that (n - r) · C(n, r) = (r + 1) · C(n, r + 1).
+              - paragraph [ref=f8e874]:
+                - strong [ref=f8e875]: "Proof:"
+              - paragraph [ref=f8e876]: "Start with the right-hand side:"
+              - generic [ref=f8e878]:
+                - math [ref=f8e880]:
+                  - generic [ref=f8e882]:
+                    - generic [ref=f8e883]: (
+                    - generic [ref=f8e884]: r
+                    - generic [ref=f8e885]: +
+                    - generic [ref=f8e886]: "1"
+                    - generic [ref=f8e887]: )
+                    - generic [ref=f8e888]: ⋅
+                    - generic [ref=f8e889]: C
+                    - generic [ref=f8e890]: (
+                    - generic [ref=f8e891]: "n"
+                    - generic [ref=f8e892]: ","
+                    - generic [ref=f8e893]: r
+                    - generic [ref=f8e894]: +
+                    - generic [ref=f8e895]: "1"
+                    - generic [ref=f8e896]: )
+                    - generic [ref=f8e897]: =
+                    - generic [ref=f8e898]: (
+                    - generic [ref=f8e899]: r
+                    - generic [ref=f8e900]: +
+                    - generic [ref=f8e901]: "1"
+                    - generic [ref=f8e902]: )
+                    - generic [ref=f8e903]: ⋅
+                    - generic [ref=f8e904]:
+                      - generic [ref=f8e905]:
+                        - generic [ref=f8e906]: "n"
+                        - generic [ref=f8e907]: "!"
+                      - generic [ref=f8e908]:
+                        - generic [ref=f8e909]: (
+                        - generic [ref=f8e910]: r
+                        - generic [ref=f8e911]: +
+                        - generic [ref=f8e912]: "1"
+                        - generic [ref=f8e913]: )
+                        - generic [ref=f8e914]: "!"
+                        - generic [ref=f8e915]: (
+                        - generic [ref=f8e916]: "n"
+                        - generic [ref=f8e917]: −
+                        - generic [ref=f8e918]: r
+                        - generic [ref=f8e919]: −
+                        - generic [ref=f8e920]: "1"
+                        - generic [ref=f8e921]: )
+                        - generic [ref=f8e922]: "!"
+                - generic [aria-hidden] [ref=f8e923]:
+                  - generic [ref=f8e924]: (r +
+                  - generic [ref=f8e925]: 1) ⋅
+                  - generic [ref=f8e926]: C(n, r +
+                  - generic [ref=f8e927]: 1) =
+                  - generic [ref=f8e928]: (r +
+                  - generic [ref=f8e929]: 1) ⋅
+                  - generic [ref=f8e935]:
+                    - generic [ref=f8e936]: (r + 1)!(n − r − 1)!
+                    - generic [ref=f8e938]: n!
+              - paragraph [ref=f8e942]: "Since (r+1)! = (r+1) · r!:"
+              - generic [ref=f8e944]:
+                - math [ref=f8e946]:
+                  - generic [ref=f8e948]:
+                    - generic [ref=f8e949]: =
+                    - generic [ref=f8e950]: (
+                    - generic [ref=f8e951]: r
+                    - generic [ref=f8e952]: +
+                    - generic [ref=f8e953]: "1"
+                    - generic [ref=f8e954]: )
+                    - generic [ref=f8e955]: ⋅
+                    - generic [ref=f8e956]:
+                      - generic [ref=f8e957]:
+                        - generic [ref=f8e958]: "n"
+                        - generic [ref=f8e959]: "!"
+                      - generic [ref=f8e960]:
+                        - generic [ref=f8e961]: (
+                        - generic [ref=f8e962]: r
+                        - generic [ref=f8e963]: +
+                        - generic [ref=f8e964]: "1"
+                        - generic [ref=f8e965]: )
+                        - generic [ref=f8e966]: ⋅
+                        - generic [ref=f8e967]: r
+                        - generic [ref=f8e968]: "!"
+                        - generic [ref=f8e969]: ⋅
+                        - generic [ref=f8e970]: (
+                        - generic [ref=f8e971]: "n"
+                        - generic [ref=f8e972]: −
+                        - generic [ref=f8e973]: r
+                        - generic [ref=f8e974]: −
+                        - generic [ref=f8e975]: "1"
+                        - generic [ref=f8e976]: )
+                        - generic [ref=f8e977]: "!"
+                - generic [aria-hidden] [ref=f8e978]:
+                  - generic [ref=f8e979]: =
+                  - generic [ref=f8e980]: (r +
+                  - generic [ref=f8e981]: 1) ⋅
+                  - generic [ref=f8e987]:
+                    - generic [ref=f8e988]: (r + 1) ⋅ r! ⋅ (n − r − 1)!
+                    - generic [ref=f8e990]: n!
+              - generic [ref=f8e995]:
+                - math [ref=f8e997]:
+                  - generic [ref=f8e999]:
+                    - generic [ref=f8e1000]: =
+                    - generic [ref=f8e1001]:
+                      - generic [ref=f8e1002]:
+                        - generic [ref=f8e1003]: "n"
+                        - generic [ref=f8e1004]: "!"
+                      - generic [ref=f8e1005]:
+                        - generic [ref=f8e1006]: r
+                        - generic [ref=f8e1007]: "!"
+                        - generic [ref=f8e1008]: ⋅
+                        - generic [ref=f8e1009]: (
+                        - generic [ref=f8e1010]: "n"
+                        - generic [ref=f8e1011]: −
+                        - generic [ref=f8e1012]: r
+                        - generic [ref=f8e1013]: −
+                        - generic [ref=f8e1014]: "1"
+                        - generic [ref=f8e1015]: )
+                        - generic [ref=f8e1016]: "!"
+                - generic [aria-hidden] [ref=f8e1017]:
+                  - generic [ref=f8e1018]: =
+                  - generic [ref=f8e1024]:
+                    - generic [ref=f8e1025]: r! ⋅ (n − r − 1)!
+                    - generic [ref=f8e1027]: n!
+              - paragraph [ref=f8e1031]: "Now multiply numerator and denominator by (n-r):"
+              - generic [ref=f8e1033]:
+                - math [ref=f8e1035]:
+                  - generic [ref=f8e1037]:
+                    - generic [ref=f8e1038]: =
+                    - generic [ref=f8e1039]:
+                      - generic [ref=f8e1040]:
+                        - generic [ref=f8e1041]: "n"
+                        - generic [ref=f8e1042]: "!"
+                        - generic [ref=f8e1043]: ⋅
+                        - generic [ref=f8e1044]: (
+                        - generic [ref=f8e1045]: "n"
+                        - generic [ref=f8e1046]: −
+                        - generic [ref=f8e1047]: r
+                        - generic [ref=f8e1048]: )
+                      - generic [ref=f8e1049]:
+                        - generic [ref=f8e1050]: r
+                        - generic [ref=f8e1051]: "!"
+                        - generic [ref=f8e1052]: ⋅
+                        - generic [ref=f8e1053]: (
+                        - generic [ref=f8e1054]: "n"
+                        - generic [ref=f8e1055]: −
+                        - generic [ref=f8e1056]: r
+                        - generic [ref=f8e1057]: −
+                        - generic [ref=f8e1058]: "1"
+                        - generic [ref=f8e1059]: )
+                        - generic [ref=f8e1060]: "!"
+                        - generic [ref=f8e1061]: ⋅
+                        - generic [ref=f8e1062]: (
+                        - generic [ref=f8e1063]: "n"
+                        - generic [ref=f8e1064]: −
+                        - generic [ref=f8e1065]: r
+                        - generic [ref=f8e1066]: )
+                - generic [aria-hidden] [ref=f8e1067]:
+                  - generic [ref=f8e1068]: =
+                  - generic [ref=f8e1074]:
+                    - generic [ref=f8e1075]: r! ⋅ (n − r − 1)! ⋅ (n − r)
+                    - generic [ref=f8e1077]: n! ⋅ (n − r)
+              - paragraph [ref=f8e1081]: "Since (n-r)! = (n-r) · (n-r-1)!:"
+              - generic [ref=f8e1083]:
+                - math [ref=f8e1085]:
+                  - generic [ref=f8e1087]:
+                    - generic [ref=f8e1088]: =
+                    - generic [ref=f8e1089]: (
+                    - generic [ref=f8e1090]: "n"
+                    - generic [ref=f8e1091]: −
+                    - generic [ref=f8e1092]: r
+                    - generic [ref=f8e1093]: )
+                    - generic [ref=f8e1094]: ⋅
+                    - generic [ref=f8e1095]:
+                      - generic [ref=f8e1096]:
+                        - generic [ref=f8e1097]: "n"
+                        - generic [ref=f8e1098]: "!"
+                      - generic [ref=f8e1099]:
+                        - generic [ref=f8e1100]: r
+                        - generic [ref=f8e1101]: "!"
+                        - generic [ref=f8e1102]: ⋅
+                        - generic [ref=f8e1103]: (
+                        - generic [ref=f8e1104]: "n"
+                        - generic [ref=f8e1105]: −
+                        - generic [ref=f8e1106]: r
+                        - generic [ref=f8e1107]: )
+                        - generic [ref=f8e1108]: "!"
+                - generic [aria-hidden] [ref=f8e1109]:
+                  - generic [ref=f8e1110]: =
+                  - generic [ref=f8e1111]: (n −
+                  - generic [ref=f8e1112]: r) ⋅
+                  - generic [ref=f8e1118]:
+                    - generic [ref=f8e1119]: r! ⋅ (n − r)!
+                    - generic [ref=f8e1121]: n!
+              - generic [ref=f8e1126]:
+                - math [ref=f8e1128]:
+                  - generic [ref=f8e1130]:
+                    - generic [ref=f8e1131]: =
+                    - generic [ref=f8e1132]: (
+                    - generic [ref=f8e1133]: "n"
+                    - generic [ref=f8e1134]: −
+                    - generic [ref=f8e1135]: r
+                    - generic [ref=f8e1136]: )
+                    - generic [ref=f8e1137]: ⋅
+                    - generic [ref=f8e1138]: C
+                    - generic [ref=f8e1139]: (
+                    - generic [ref=f8e1140]: "n"
+                    - generic [ref=f8e1141]: ","
+                    - generic [ref=f8e1142]: r
+                    - generic [ref=f8e1143]: )
+                - generic [aria-hidden] [ref=f8e1144]:
+                  - generic [ref=f8e1145]: =
+                  - generic [ref=f8e1146]: (n −
+                  - generic [ref=f8e1147]: r) ⋅
+                  - generic [ref=f8e1148]: C(n, r)
+              - paragraph [ref=f8e1149]:
+                - strong [ref=f8e1150]: QED.
+              - paragraph [ref=f8e1151]:
+                - strong [ref=f8e1152]: "Alternative combinatorial proof:"
+              - list [ref=f8e1153]:
+                - listitem [ref=f8e1154]: "LHS: Choose r people from n for a committee, then choose a chair from the remaining n-r people"
+                - listitem [ref=f8e1155]: "RHS: Choose r+1 people from n, then choose a chair from those r+1 (the rest r form the committee)"
+                - listitem [ref=f8e1156]: "Both count the same thing: a committee of r with a chair from the non-members"
+              - separator [ref=f8e1157]
+              - 'heading "Problem 5: Logic Equivalence (CSC 203 CA Test Q5)" [level=3] [ref=f8e1158]'
+              - blockquote [ref=f8e1159]:
+                - paragraph [ref=f8e1160]:
+                  - emphasis [ref=f8e1161]: Show that (p → q) → r and p → (q → r) are not equivalent.
+              - paragraph [ref=f8e1162]:
+                - strong [ref=f8e1163]: "Solution:"
+              - paragraph [ref=f8e1164]: "Build truth tables:"
+              - table [ref=f8e1165]:
+                - rowgroup [ref=f8e1166]:
+                  - row [ref=f8e1167]:
+                    - columnheader "p" [ref=f8e1168]
+                    - columnheader "q" [ref=f8e1169]
+                    - columnheader "r" [ref=f8e1170]
+                    - columnheader "p→q" [ref=f8e1171]
+                    - columnheader "(p→q)→r" [ref=f8e1172]
+                    - columnheader "q→r" [ref=f8e1173]
+                    - columnheader "p→(q→r)" [ref=f8e1174]
+                - rowgroup [ref=f8e1175]:
+                  - row [ref=f8e1176]:
+                    - cell "T" [ref=f8e1177]
+                    - cell "T" [ref=f8e1178]
+                    - cell "T" [ref=f8e1179]
+                    - cell "T" [ref=f8e1180]
+                    - cell "T" [ref=f8e1181]
+                    - cell "T" [ref=f8e1182]
+                    - cell "T" [ref=f8e1183]
+                  - row [ref=f8e1184]:
+                    - cell "T" [ref=f8e1185]
+                    - cell "T" [ref=f8e1186]
+                    - cell "F" [ref=f8e1187]
+                    - cell "T" [ref=f8e1188]
+                    - cell [ref=f8e1189]:
+                      - strong [ref=f8e1190]: F
+                    - cell "F" [ref=f8e1191]
+                    - cell [ref=f8e1192]:
+                      - strong [ref=f8e1193]: F
+                  - row [ref=f8e1194]:
+                    - cell "T" [ref=f8e1195]
+                    - cell "F" [ref=f8e1196]
+                    - cell "T" [ref=f8e1197]
+                    - cell "F" [ref=f8e1198]
+                    - cell "T" [ref=f8e1199]
+                    - cell "T" [ref=f8e1200]
+                    - cell "T" [ref=f8e1201]
+                  - row [ref=f8e1202]:
+                    - cell "T" [ref=f8e1203]
+                    - cell "F" [ref=f8e1204]
+                    - cell "F" [ref=f8e1205]
+                    - cell "F" [ref=f8e1206]
+                    - cell "T" [ref=f8e1207]
+                    - cell "T" [ref=f8e1208]
+                    - cell "T" [ref=f8e1209]
+                  - row [ref=f8e1210]:
+                    - cell "F" [ref=f8e1211]
+                    - cell "T" [ref=f8e1212]
+                    - cell "T" [ref=f8e1213]
+                    - cell "T" [ref=f8e1214]
+                    - cell "T" [ref=f8e1215]
+                    - cell "T" [ref=f8e1216]
+                    - cell "T" [ref=f8e1217]
+                  - row [ref=f8e1218]:
+                    - cell "F" [ref=f8e1219]
+                    - cell "T" [ref=f8e1220]
+                    - cell "F" [ref=f8e1221]
+                    - cell "T" [ref=f8e1222]
+                    - cell [ref=f8e1223]:
+                      - strong [ref=f8e1224]: F
+                    - cell "F" [ref=f8e1225]
+                    - cell [ref=f8e1226]:
+                      - strong [ref=f8e1227]: T
+                      - text: ← DIFFERENCE
+                  - row [ref=f8e1228]:
+                    - cell "F" [ref=f8e1229]
+                    - cell "F" [ref=f8e1230]
+                    - cell "T" [ref=f8e1231]
+                    - cell "T" [ref=f8e1232]
+                    - cell "T" [ref=f8e1233]
+                    - cell "T" [ref=f8e1234]
+                    - cell "T" [ref=f8e1235]
+                  - row [ref=f8e1236]:
+                    - cell "F" [ref=f8e1237]
+                    - cell "F" [ref=f8e1238]
+                    - cell "F" [ref=f8e1239]
+                    - cell "T" [ref=f8e1240]
+                    - cell [ref=f8e1241]:
+                      - strong [ref=f8e1242]: F
+                    - cell "T" [ref=f8e1243]
+                    - cell [ref=f8e1244]:
+                      - strong [ref=f8e1245]: T
+                      - text: ← DIFFERENCE
+              - paragraph [ref=f8e1246]: "When p=F, q=T, r=F: (p→q)→r = F but p→(q→r) = T When p=F, q=F, r=F: (p→q)→r = F but p→(q→r) = T"
+              - paragraph [ref=f8e1247]:
+                - text: Since the truth tables differ, the statements are
+                - strong [ref=f8e1248]: not logically equivalent
+                - text: .
+              - separator [ref=f8e1249]
+              - heading "Section 8 — Common Pitfalls & Counterexamples" [level=2] [ref=f8e1250]
+              - table [ref=f8e1251]:
+                - rowgroup [ref=f8e1252]:
+                  - row [ref=f8e1253]:
+                    - columnheader "Misconception" [ref=f8e1254]
+                    - columnheader "Correction" [ref=f8e1255]
+                - rowgroup [ref=f8e1256]:
+                  - row [ref=f8e1257]:
+                    - 'cell "{a, b} = (a, b)" [ref=f8e1258]'
+                    - 'cell "Sets are unordered; ordered pairs are ordered. {a,b} = {b,a} but (a,b) ≠ (b,a)" [ref=f8e1259]'
+                  - row [ref=f8e1260]:
+                    - cell "A × B = B × A" [ref=f8e1261]
+                    - cell "Cartesian product is not commutative. (a,b) ∈ A×B but (a,b) ∉ B×A unless A=B" [ref=f8e1262]
+                  - row [ref=f8e1263]:
+                    - cell [ref=f8e1264]
+                    - cell "A ∪ B" [ref=f8e1265]
+                  - row [ref=f8e1266]:
+                    - cell "C(n, r) = P(n, r)" [ref=f8e1267]
+                    - cell "Combinations ignore order; permutations count order. P(n,r) = C(n,r) × r!" [ref=f8e1268]
+                  - row [ref=f8e1269]:
+                    - cell "\"Relatively prime\" means both are prime" [ref=f8e1270]
+                    - 'cell "No: 8 and 15 are relatively prime (gcd=1) but neither is prime" [ref=f8e1271]'
+                  - row [ref=f8e1272]:
+                    - cell "(p→q)→r = p→(q→r)" [ref=f8e1273]
+                    - cell "Implication is not associative. Truth tables differ." [ref=f8e1274]
+              - separator [ref=f8e1275]
+              - heading "Section 9 — Conceptual Model" [level=2] [ref=f8e1276]
+              - paragraph [ref=f8e1277]:
+                - text: Think of sets as
+                - strong [ref=f8e1278]: bags
+                - text: ", ordered pairs as"
+                - strong [ref=f8e1279]: two-slot trays
+                - text: ", and Cartesian products as"
+                - strong [ref=f8e1280]: all possible tray configurations
+                - text: .
+              - list [ref=f8e1281]:
+                - listitem [ref=f8e1282]:
+                  - strong [ref=f8e1283]: Bag A
+                  - text: has 3 balls.
+                  - strong [ref=f8e1284]: Bag B
+                  - text: has 2 balls.
+                - listitem [ref=f8e1285]:
+                  - strong [ref=f8e1286]: Tray
+                  - text: has slot 1 (for A's ball) and slot 2 (for B's ball).
+                - listitem [ref=f8e1287]:
+                  - strong [ref=f8e1288]: Cartesian product
+                  - text: = all 3 × 2 = 6 possible filled trays.
+                - listitem [ref=f8e1289]:
+                  - strong [ref=f8e1290]: Relation
+                  - text: = a subset of those trays — you pick some trays and say "these satisfy my condition."
+              - paragraph [ref=f8e1291]: "Counting principles:"
+              - list [ref=f8e1292]:
+                - listitem [ref=f8e1293]:
+                  - strong [ref=f8e1294]: Product rule
+                  - text: = choose for slot 1, then slot 2, multiply.
+                - listitem [ref=f8e1295]:
+                  - strong [ref=f8e1296]: Sum rule
+                  - text: = choose scenario A OR scenario B, add.
+                - listitem [ref=f8e1297]:
+                  - strong [ref=f8e1298]: Permutation
+                  - text: = ordered line-up.
+                - listitem [ref=f8e1299]:
+                  - strong [ref=f8e1300]: Combination
+                  - text: = handful (order doesn't matter).
+              - separator [ref=f8e1301]
+              - heading "Section 10 — Related Terminology Summary" [level=2] [ref=f8e1302]
+              - table [ref=f8e1303]:
+                - rowgroup [ref=f8e1304]:
+                  - row [ref=f8e1305]:
+                    - columnheader "Term" [ref=f8e1306]
+                    - columnheader "Symbol" [ref=f8e1307]
+                    - columnheader "Meaning" [ref=f8e1308]
+                - rowgroup [ref=f8e1309]:
+                  - row [ref=f8e1310]:
+                    - cell "Set membership" [ref=f8e1311]
+                    - cell "x ∈ A" [ref=f8e1312]
+                    - cell "x is an element of A" [ref=f8e1313]
+                  - row [ref=f8e1314]:
+                    - cell "Not an element" [ref=f8e1315]
+                    - cell "x ∉ A" [ref=f8e1316]
+                    - cell "x is not an element of A" [ref=f8e1317]
+                  - row [ref=f8e1318]:
+                    - cell "Subset" [ref=f8e1319]
+                    - cell "A ⊆ B" [ref=f8e1320]
+                    - cell "Every element of A is in B" [ref=f8e1321]
+                  - row [ref=f8e1322]:
+                    - cell "Proper subset" [ref=f8e1323]
+                    - cell "A ⊂ B" [ref=f8e1324]
+                    - cell "A ⊆ B and A ≠ B" [ref=f8e1325]
+                  - row [ref=f8e1326]:
+                    - cell "Empty set" [ref=f8e1327]
+                    - cell "∅" [ref=f8e1328]
+                    - cell "Set with no elements" [ref=f8e1329]
+                  - row [ref=f8e1330]:
+                    - cell "Union" [ref=f8e1331]
+                    - cell "A ∪ B" [ref=f8e1332]
+                    - cell "Elements in A or B (or both)" [ref=f8e1333]
+                  - row [ref=f8e1334]:
+                    - cell "Intersection" [ref=f8e1335]
+                    - cell "A ∩ B" [ref=f8e1336]
+                    - cell "Elements in both A and B" [ref=f8e1337]
+                  - row [ref=f8e1338]:
+                    - cell "Difference" [ref=f8e1339]
+                    - cell "A \\ B" [ref=f8e1340]
+                    - cell "Elements in A but not B" [ref=f8e1341]
+                  - row [ref=f8e1342]:
+                    - cell "Complement" [ref=f8e1343]
+                    - cell "Aᶜ" [ref=f8e1344]
+                    - cell "Elements not in A (relative to U)" [ref=f8e1345]
+                  - row [ref=f8e1346]:
+                    - cell "Cartesian product" [ref=f8e1347]
+                    - cell "A × B" [ref=f8e1348]
+                    - cell "Set of all ordered pairs (a,b)" [ref=f8e1349]
+                  - row [ref=f8e1350]:
+                    - cell "Cardinality" [ref=f8e1351]
+                    - cell "|A|" [ref=f8e1352]
+                    - cell "Number of elements in A" [ref=f8e1353]
+                  - row [ref=f8e1354]:
+                    - cell "Power set" [ref=f8e1355]
+                    - cell "𝒫(A)" [ref=f8e1356]
+                    - cell "Set of all subsets of A" [ref=f8e1357]
+                  - row [ref=f8e1358]:
+                    - cell "Permutation" [ref=f8e1359]
+                    - cell "P(n,k)" [ref=f8e1360]
+                    - cell "Ordered arrangements of k from n" [ref=f8e1361]
+                  - row [ref=f8e1362]:
+                    - cell "Combination" [ref=f8e1363]
+                    - cell "C(n,k)" [ref=f8e1364]
+                    - cell "Unordered selections of k from n" [ref=f8e1365]
+                  - row [ref=f8e1366]:
+                    - cell "Relatively prime" [ref=f8e1367]
+                    - cell "gcd(a,b)=1" [ref=f8e1368]
+                    - cell "a and b share no prime factors" [ref=f8e1369]
+              - separator [ref=f8e1370]
+              - heading "Section 11 — Self-Check Questions" [level=2] [ref=f8e1371]
+              - list [ref=f8e1372]:
+                - listitem [ref=f8e1373]: "If A = {1, 2, 3} and B = {2, 3, 4}, what is A × B? What is |A × B|?"
+                - listitem [ref=f8e1374]: "How many ordered pairs (x, y) with x ∈ {a, b, c} and y ∈ {1, 2}?"
+                - listitem [ref=f8e1375]: A flag has 4 horizontal stripes. Each stripe gets a different colour from 7 available. How many flags?
+                - listitem [ref=f8e1376]: "Let A = {1, 2, 3, 4, 5}. Write the relation \"x < y\" as a set of ordered pairs."
+                - listitem [ref=f8e1377]: "True or false: C(n, r) = C(n, n-r). Explain why."
+                - listitem [ref=f8e1378]: "What is the difference between {∅} and ∅?"
+              - separator [ref=f8e1379]
+            - generic [ref=f8e1380]:
+              - button "Previous" [disabled] [ref=f8e1381]
+              - button "Next" [ref=f8e1384] [cursor=pointer]

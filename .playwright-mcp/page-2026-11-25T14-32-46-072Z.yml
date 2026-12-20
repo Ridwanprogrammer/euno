@@ -1,0 +1,147 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "StudyFlow home" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]:
+          - text: Study
+          - emphasis [ref=e8]: Flow
+      - link "Get Started" [ref=e14] [cursor=pointer]:
+        - /url: /register
+  - main [ref=e17]:
+    - region "Make room for progress." [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - paragraph [ref=e21]: Your study space, all in one place
+          - heading "Make room for progress." [level=1] [ref=e23]: Make roomfor progress.
+          - paragraph [ref=e24]: Bring your courses, structured notes, guided lessons, and study tools together in one calm place to learn.
+          - generic [ref=e25]:
+            - link "Create your account" [ref=e26] [cursor=pointer]:
+              - /url: /register
+            - link "Try a lesson preview" [ref=e29] [cursor=pointer]:
+              - /url: "#learning"
+        - navigation "StudyFlow learning tools" [ref=e33]:
+          - link [ref=e34] [cursor=pointer]:
+            - /url: /courses
+            - generic [ref=e37]: Coursematerials
+          - link [ref=e38] [cursor=pointer]:
+            - /url: /courses
+            - generic [ref=e42]: Structurednotes
+          - link [ref=e43] [cursor=pointer]:
+            - /url: /courses
+            - generic [ref=e48]: Guidedlessons
+          - link [ref=e49] [cursor=pointer]:
+            - /url: /glossary
+            - generic [ref=e53]: Courseglossary
+          - link [ref=e54] [cursor=pointer]:
+            - /url: /chat
+            - generic [ref=e63]: AItutor
+    - region "Understand the idea. Then practise it." [ref=e64]:
+      - generic [ref=e65]:
+        - generic "Preview of an interactive StudyFlow lesson" [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]:
+              - link "StudyFlow home" [ref=e69] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e70]:
+                  - text: Study
+                  - emphasis [ref=e71]: Flow
+              - link "Back to courses" [ref=e72] [cursor=pointer]:
+                - /url: "#features"
+            - generic [ref=e75]:
+              - generic [ref=e76]:
+                - generic [ref=e77]: CSC 215
+                - heading "Propositional logic" [level=3] [ref=e78]
+                - paragraph [ref=e79]: A short example of how a guided lesson can work.
+              - generic [ref=e80]: Lesson preview
+            - generic [ref=e81]:
+              - generic [ref=e86]:
+                - strong [ref=e87]: Let's explore an idea
+                - paragraph [ref=e88]: A logical proposition is a statement that can be either true or false. "The sky is blue" is a proposition.
+              - generic [ref=e95]:
+                - strong [ref=e96]: Quick check
+                - paragraph [ref=e97]: Is the following a proposition?
+                - blockquote [ref=e98]: "\"Read this sentence.\""
+                - generic "Choose your answer" [ref=e99]:
+                  - button "Yes, it is" [ref=e100] [cursor=pointer]
+                  - button "No, it's not" [ref=e101] [cursor=pointer]
+        - generic [ref=e102]:
+          - paragraph [ref=e103]: Learn by working through ideas
+          - heading "Understand the idea. Then practise it." [level=2] [ref=e104]
+          - paragraph [ref=e105]: For supported topics, guided lessons introduce a concept, give you a chance to reason through it, and explain what to revisit.
+          - list [ref=e106]:
+            - listitem [ref=e107]: Interactive lessons, not just quizzes
+            - listitem [ref=e111]: Clear explanations after each answer
+            - listitem [ref=e115]: Return to your saved lesson session
+          - link "Explore your courses" [ref=e119] [cursor=pointer]:
+            - /url: /courses
+    - region "The tools you use, in one study space." [ref=e122]:
+      - generic [ref=e123]:
+        - generic [ref=e124]:
+          - paragraph [ref=e125]: Made for the way you study
+          - heading "The tools you use, in one study space." [level=2] [ref=e126]
+          - paragraph [ref=e127]: Start from your course, then move between notes, guided practice, reference terms, and help when you need it.
+          - link "Browse courses" [ref=e128] [cursor=pointer]:
+            - /url: /courses
+        - generic [ref=e131]:
+          - link "Your courses Open course topics and study materials. Explore" [ref=e132] [cursor=pointer]:
+            - /url: /courses
+            - heading "Your courses" [level=3] [ref=e135]
+            - paragraph [ref=e136]: Open course topics and study materials.
+            - generic [ref=e137]: Explore
+          - link "Structured notes Read clear notes and revisit key ideas. Explore" [ref=e138] [cursor=pointer]:
+            - /url: /courses
+            - heading "Structured notes" [level=3] [ref=e142]
+            - paragraph [ref=e143]: Read clear notes and revisit key ideas.
+            - generic [ref=e144]: Explore
+          - link "Guided lessons Work through supported topics step by step. Explore" [ref=e145] [cursor=pointer]:
+            - /url: /courses
+            - heading "Guided lessons" [level=3] [ref=e149]
+            - paragraph [ref=e150]: Work through supported topics step by step.
+            - generic [ref=e151]: Explore
+          - link "AI tutor Ask questions about what you are studying. Explore" [ref=e152] [cursor=pointer]:
+            - /url: /chat
+            - heading "AI tutor" [level=3] [ref=e161]
+            - paragraph [ref=e162]: Ask questions about what you are studying.
+            - generic [ref=e163]: Explore
+          - link "Course glossary Look up key terms across your subjects. Explore" [ref=e164] [cursor=pointer]:
+            - /url: /glossary
+            - heading "Course glossary" [level=3] [ref=e168]
+            - paragraph [ref=e169]: Look up key terms across your subjects.
+            - generic [ref=e170]: Explore
+          - link "Semester calendar Keep important academic dates in view. Explore" [ref=e171] [cursor=pointer]:
+            - /url: /calendar
+            - heading "Semester calendar" [level=3] [ref=e174]
+            - paragraph [ref=e175]: Keep important academic dates in view.
+            - generic [ref=e176]: Explore
+    - region "Start with the course you are studying." [ref=e177]:
+      - generic [ref=e179]:
+        - generic [ref=e181]:
+          - heading "Start with the course you are studying." [level=2] [ref=e182]
+          - paragraph [ref=e183]: Create an account to open your courses, notes, and study tools.
+        - link "Get started" [ref=e184] [cursor=pointer]:
+          - /url: /register
+  - contentinfo [ref=e187]:
+    - generic [ref=e188]:
+      - link "StudyFlow home" [ref=e190] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e191]:
+          - text: Study
+          - emphasis [ref=e192]: Flow
+          - generic [ref=e193]: Learn. Grow. Achieve.
+      - navigation "Footer navigation" [ref=e194]:
+        - link "Home" [ref=e195] [cursor=pointer]:
+          - /url: "#top"
+        - link "Features" [ref=e196] [cursor=pointer]:
+          - /url: "#features"
+        - link "Courses" [ref=e197] [cursor=pointer]:
+          - /url: /courses
+        - link "How it works" [ref=e198] [cursor=pointer]:
+          - /url: "#learning"
+        - link "Sign in" [ref=e199] [cursor=pointer]:
+          - /url: /login
+      - link "Create account" [ref=e200] [cursor=pointer]:
+        - /url: /register
+    - generic [ref=e201]:
+      - generic [ref=e202]: © 2026 StudyFlow. All rights reserved.
+      - generic [ref=e203]: StudyFlow · Your learning workspace

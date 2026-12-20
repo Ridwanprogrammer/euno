@@ -1,0 +1,124 @@
+- generic [ref=f13e6]:
+  - banner [ref=f13e7]:
+    - generic [ref=f13e8]:
+      - link "Euno home" [ref=f13e9] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f13e10]: Euno
+      - navigation "Page navigation" [ref=f13e11]:
+        - link "Home" [ref=f13e12] [cursor=pointer]:
+          - /url: "#top"
+        - link "Courses" [ref=f13e13] [cursor=pointer]:
+          - /url: /courses
+        - link "Features" [ref=f13e14] [cursor=pointer]:
+          - /url: "#features"
+        - link "How it works" [ref=f13e15] [cursor=pointer]:
+          - /url: "#learning"
+      - link "Get started" [ref=f13e16] [cursor=pointer]:
+        - /url: /register
+  - main [ref=f13e20]:
+    - region "Learn Smarter. Not Harder." [ref=f13e21]:
+      - generic [ref=f13e22]:
+        - generic [ref=f13e23]:
+          - heading "Learn Smarter. Not Harder." [level=1] [ref=f13e24]: Learn Smarter.Not Harder.
+          - paragraph [ref=f13e25]: Euno teaches you, tests your understanding, and helps you study effectively.
+          - generic [ref=f13e26]:
+            - link "Start learning" [ref=f13e27] [cursor=pointer]:
+              - /url: /register
+            - link "Watch demo" [ref=f13e31] [cursor=pointer]:
+              - /url: "#learning"
+        - navigation "Euno learning tools" [ref=f13e35]:
+          - link "Course materials" [ref=f13e36] [cursor=pointer]:
+            - /url: /courses
+          - link "Structured notes" [ref=f13e40] [cursor=pointer]:
+            - /url: /notes
+          - link "Guided lessons" [ref=f13e45] [cursor=pointer]:
+            - /url: /courses
+          - link "Course glossary" [ref=f13e51] [cursor=pointer]:
+            - /url: /glossary
+          - link "AI tutor" [ref=f13e56] [cursor=pointer]:
+            - /url: /chat
+    - region "A learning experience that adapts to you." [ref=f13e66]:
+      - generic [ref=f13e67]:
+        - generic "Preview of an interactive Euno lesson" [ref=f13e68]:
+          - generic [ref=f13e69]:
+            - generic [ref=f13e70]:
+              - generic [ref=f13e71]: Euno
+              - generic [ref=f13e72]: Lesson preview
+            - generic [ref=f13e73]:
+              - generic [ref=f13e74]: CSC 215
+              - heading "Propositional logic" [level=3] [ref=f13e75]
+              - paragraph [ref=f13e76]: A short example of how a guided lesson works.
+            - generic [ref=f13e77]:
+              - generic [ref=f13e82]:
+                - strong [ref=f13e83]: Let's explore an idea
+                - paragraph [ref=f13e84]: A logical proposition is a statement that can be either true or false. "The sky is blue" is a proposition.
+              - generic [ref=f13e91]:
+                - strong [ref=f13e92]: Quick check
+                - paragraph [ref=f13e93]: Is the following a proposition?
+                - blockquote [ref=f13e94]: "\"Read this sentence.\""
+                - generic [ref=f13e95]:
+                  - button "Yes, it is" [ref=f13e96] [cursor=pointer]
+                  - button "No, it's not" [ref=f13e97] [cursor=pointer]
+        - generic [ref=f13e98]:
+          - heading "A learning experience that adapts to you." [level=2] [ref=f13e99]
+          - paragraph [ref=f13e100]: Get more than questions. Euno introduces a concept, asks follow-up questions based on your answers, and fills the gaps step by step.
+          - list [ref=f13e101]:
+            - listitem [ref=f13e102]: Interactive lessons, not just quizzes
+            - listitem [ref=f13e105]: Explanations after every answer
+            - listitem [ref=f13e108]: Pick up where you left off
+          - link "Explore your courses" [ref=f13e111] [cursor=pointer]:
+            - /url: /courses
+    - region "Everything you need for academic success." [ref=f13e112]:
+      - generic [ref=f13e113]:
+        - generic [ref=f13e114]:
+          - heading "Everything you need for academic success." [level=2] [ref=f13e115]
+          - paragraph [ref=f13e116]: From organised notes to AI-powered tutoring, the tools work together.
+        - generic [ref=f13e117]:
+          - link [ref=f13e118] [cursor=pointer]:
+            - /url: /courses
+            - heading "My courses" [level=3] [ref=f13e121]
+            - paragraph [ref=f13e122]: Your enrolled courses and their full topic libraries.
+          - link [ref=f13e123] [cursor=pointer]:
+            - /url: /notes
+            - heading "Structured notes" [level=3] [ref=f13e127]
+            - paragraph [ref=f13e128]: Clear, written explanations you can revisit anytime.
+          - link [ref=f13e129] [cursor=pointer]:
+            - /url: /chat
+            - heading "AI tutor" [level=3] [ref=f13e138]
+            - paragraph [ref=f13e139]: Ask questions and work through problems step by step.
+          - link [ref=f13e140] [cursor=pointer]:
+            - /url: /glossary
+            - heading "Course glossary" [level=3] [ref=f13e144]
+            - paragraph [ref=f13e145]: Definitions for the terms you meet in your reading.
+          - link [ref=f13e146] [cursor=pointer]:
+            - /url: /calendar
+            - heading "Calendar" [level=3] [ref=f13e149]
+            - paragraph [ref=f13e150]: Keep important academic dates in view.
+          - link [ref=f13e151] [cursor=pointer]:
+            - /url: /progress
+            - heading "Progress" [level=3] [ref=f13e154]
+            - paragraph [ref=f13e155]: See what you have finished and what is left.
+    - region "Ready to transform your study journey?" [ref=f13e156]:
+      - generic [ref=f13e157]:
+        - generic [ref=f13e158]:
+          - heading "Ready to transform your study journey?" [level=2] [ref=f13e159]
+          - paragraph [ref=f13e160]: Create an account to open your courses, notes, and study tools.
+        - link "Get started free" [ref=f13e161] [cursor=pointer]:
+          - /url: /register
+  - contentinfo [ref=f13e165]:
+    - generic [ref=f13e166]:
+      - link "Euno home" [ref=f13e167] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f13e168]: Euno
+      - navigation "Footer navigation" [ref=f13e169]:
+        - link "Home" [ref=f13e170] [cursor=pointer]:
+          - /url: "#top"
+        - link "Features" [ref=f13e171] [cursor=pointer]:
+          - /url: "#features"
+        - link "Courses" [ref=f13e172] [cursor=pointer]:
+          - /url: /courses
+        - link "How it works" [ref=f13e173] [cursor=pointer]:
+          - /url: "#learning"
+        - link "Sign in" [ref=f13e174] [cursor=pointer]:
+          - /url: /login
+    - generic [ref=f13e175]: © 2026 Euno

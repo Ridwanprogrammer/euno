@@ -1,0 +1,351 @@
+/* Hallmark · v2.0.0 — light workspace theme */
+/* Light mode keeps the navy app rail while giving each workspace readable surfaces and accents. */
+
+/* The app rail stays dark; the main workspace uses a clear light surface scale. */
+:root[data-theme='light'] .sf-app-shell {
+  background: var(--sf-paper);
+}
+
+:root[data-theme='light'] .sf-app-shell-main {
+  --sf-text: var(--sf-light-text);
+  --sf-text-2: var(--sf-light-text-2);
+  --sf-text-3: var(--sf-light-text-3);
+  --sf-surface: var(--sf-light-surface);
+  --sf-surface-2: var(--sf-light-surface-2);
+  --sf-surface-3: var(--sf-light-surface-3);
+  --sf-line: var(--sf-light-line);
+  --sf-line-strong: var(--sf-light-line-strong);
+  --sf-cyan: var(--sf-light-accent);
+  --sf-citron: var(--sf-light-citron);
+  --sf-danger: var(--sf-light-danger);
+  --sf-danger-strong: #8f1d17;
+  --sf-danger-border: #b42318;
+  color: var(--sf-text);
+
+  /* Legacy tokens used by markdown and older page components */
+  --text: var(--sf-light-text);
+  --text-soft: var(--sf-light-text-soft);
+  --text-secondary: var(--sf-light-text-2);
+  --text-muted: var(--sf-light-text-3);
+  --mist: var(--sf-light-text);
+  --cyan: var(--sf-blue);
+  --brand-cyan: var(--sf-light-accent);
+  --bg-800: var(--sf-paper);
+  --border: var(--sf-light-line);
+  --border-strong: var(--sf-light-line-strong);
+}
+
+/* The topbar shares the light canvas but keeps the dot/avatar accents. */
+:root[data-theme='light'] .sf-topbar {
+  border-bottom-color: var(--sf-line-strong);
+}
+
+/* Dark hero inside the light canvas keeps light type. */
+:root[data-theme='light'] .sf-dash-hero {
+  --sf-text: var(--sf-on-dark);
+  --sf-text-2: var(--sf-on-dark-2);
+  --sf-cyan: #2ba9ff;
+  --sf-citron: #2ba9ff;
+  color: var(--sf-text);
+}
+
+:root[data-theme='light'] .sf-page-heading,
+:root[data-theme='light'] .sf-course-detail-hero,
+:root[data-theme='light'] .sf-calendar-overview {
+  --sf-cyan: #2ba9ff;
+  --sf-citron: #2ba9ff;
+}
+
+:root[data-theme='light'] .sf-stat-tile {
+  background: var(--sf-surface-2);
+  color: var(--sf-text-dark);
+}
+
+:root[data-theme='light'] .sf-dash-hero .sf-btn-outline {
+  border-color: color-mix(in srgb, var(--sf-white) 40%, transparent);
+}
+
+:root[data-theme='light'] .sf-progress-ring > div {
+  background: var(--sf-surface-2);
+}
+
+:root[data-theme='light'] .sf-quick-list a > span,
+:root[data-theme='light'] .sf-continue-icon {
+  background: var(--sf-cyan-12);
+}
+
+:root[data-theme='light'] .sf-course-detail-page,
+:root[data-theme='light'] .sf-study-workspace {
+  color: var(--sf-text);
+}
+
+:root[data-theme='light'] .sf-learning-shell {
+  --sf-text: var(--sf-light-text);
+  --sf-text-2: var(--sf-light-text-2);
+  --sf-text-3: var(--sf-light-text-3);
+  --sf-surface: var(--sf-light-surface);
+  --sf-surface-2: var(--sf-light-surface-2);
+  --sf-surface-3: var(--sf-light-surface-3);
+  --sf-line: var(--sf-light-line);
+  --sf-line-strong: var(--sf-light-line-strong);
+  --sf-cyan: var(--sf-light-accent);
+  --sf-citron: var(--sf-light-citron);
+  --sf-danger: var(--sf-light-danger);
+  --text: var(--sf-light-text);
+  --text-soft: var(--sf-light-text-soft);
+  --text-secondary: var(--sf-light-text-2);
+  --text-muted: var(--sf-light-text-3);
+  --mist: var(--sf-light-text);
+  --cyan: var(--sf-light-accent);
+  --brand-cyan: var(--sf-light-accent);
+  --border: var(--sf-light-line);
+  --border-strong: var(--sf-light-line-strong);
+  background: var(--sf-paper);
+  color: var(--sf-text);
+}
+
+:root[data-theme='light'] .sf-learning-header {
+  background: var(--sf-light-surface);
+  color: var(--sf-text);
+}
+
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-p,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-ul,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-ol,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-blockquote {
+  color: var(--sf-light-text-2);
+}
+
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-strong,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-p strong,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-h1,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-h3 {
+  color: var(--sf-light-text);
+}
+
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-h2,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-md-link,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-glossary-term-trigger {
+  color: var(--sf-light-accent);
+}
+
+:root[data-theme='light'] .sf-learning-shell .sf-learn-markdown .sf-inline-code {
+  border-color: var(--sf-light-line-strong);
+  background: var(--sf-light-surface-3);
+  color: var(--sf-light-accent);
+}
+
+:root[data-theme='light'] .sf-learning-shell .sf-learn-choice,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-choice .sf-learn-markdown,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-choice .sf-md-p,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-choice-breakdown .sf-learn-markdown,
+:root[data-theme='light'] .sf-learning-shell .sf-learn-choice-breakdown .sf-md-p {
+  color: var(--sf-light-text);
+}
+
+:root[data-theme='light'] .sf-search-trigger kbd {
+  color: var(--sf-text-2);
+}
+
+/* Catalog surfaces still include legacy dark utility classes. */
+:root[data-theme='light'] .sf-app-content .sf-courses-toolbar {
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface);
+  box-shadow: var(--sf-shadow-1);
+  backdrop-filter: none;
+}
+
+:root[data-theme='light'] .sf-app-content .sf-courses-search {
+  border-color: var(--sf-light-line-strong);
+  background: var(--sf-light-surface-2);
+  color: var(--sf-light-text);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-courses-search::placeholder {
+  color: var(--sf-light-text-3);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-card {
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface);
+  box-shadow: var(--sf-shadow-1);
+  backdrop-filter: none;
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-card:hover {
+  border-color: color-mix(in srgb, var(--sf-light-accent) 42%, white);
+  background: var(--sf-light-surface);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-card h3,
+:root[data-theme='light'] .sf-app-content .sf-course-card h4 {
+  color: var(--sf-light-text);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-card p,
+:root[data-theme='light'] .sf-app-content .sf-course-card .text-slate-400 {
+  color: var(--sf-light-text-2);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-card .text-cyan-400,
+:root[data-theme='light'] .sf-app-content .sf-course-card__discipline,
+:root[data-theme='light'] .sf-app-content .sf-course-card__ask-ai {
+  color: var(--sf-light-accent);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-card__discipline,
+:root[data-theme='light'] .sf-app-content .sf-course-card__ask-ai {
+  border-color: var(--sf-light-line-strong);
+  background: var(--sf-light-surface-3);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-card__footer {
+  border-color: var(--sf-light-line);
+  color: var(--sf-light-text-2);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-topic-card,
+:root[data-theme='light'] .sf-app-content .sf-course-metadata {
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface);
+  box-shadow: var(--sf-shadow-1);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-topic-card:hover {
+  background: var(--sf-light-surface-2);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-topic-title,
+:root[data-theme='light'] .sf-app-content .sf-course-metadata h3 {
+  color: var(--sf-light-text);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-topic-card .text-slate-400,
+:root[data-theme='light'] .sf-app-content .sf-course-metadata-item .text-slate-400 {
+  color: var(--sf-light-text-2);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-metadata-item {
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface-2);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-course-metadata-item .text-white {
+  color: var(--sf-light-text);
+}
+
+/* Markdown bodies inherit legacy hard-coded dark-theme text colours */
+:root[data-theme='light'] .sf-app-content .sf-markdown-body p,
+:root[data-theme='light'] .sf-app-content .sf-markdown-body li,
+:root[data-theme='light'] .sf-app-content .sf-markdown-body td,
+:root[data-theme='light'] .sf-app-content .sf-md-p,
+:root[data-theme='light'] .sf-app-content .sf-md-blockquote {
+  color: var(--sf-text-2);
+}
+
+:root[data-theme='light'] .sf-app-content .sf-markdown-body strong,
+:root[data-theme='light'] .sf-app-content .sf-md-strong {
+  color: var(--sf-text);
+}
+
+/* Keep the glossary header consistent with the other photo-led page heroes. */
+:root[data-theme='light'] .glossary-page .sf-glossary-page-header {
+  --sf-cyan: #2ba9ff;
+  border-color: color-mix(in srgb, var(--sf-cyan) 22%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 96%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 94%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 92%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--sf-blue) 18%, transparent), transparent 60%),
+    url('/images/hero.png') right center / auto 158% no-repeat;
+  box-shadow: var(--sf-shadow-2);
+  color: var(--sf-on-dark);
+}
+
+:root[data-theme='light'] .glossary-page .sf-glossary-page-header h1 {
+  color: var(--sf-on-dark);
+}
+
+:root[data-theme='light'] .glossary-page .sf-glossary-page-header .sf-glossary-hero-band p {
+  color: var(--sf-on-dark-2);
+}
+
+:root[data-theme='light'] .glossary-page .sf-glossary-page-header__icon {
+  border-color: color-mix(in srgb, var(--sf-white) 22%, transparent);
+  background: color-mix(in srgb, var(--sf-cyan) 12%, transparent);
+  color: var(--sf-cyan);
+}
+
+/* Chat is a workspace page too; keep its private history rail and composer
+   coherent with the selected light theme. */
+:root[data-theme='light'] .chat-page-body {
+  --sf-ink: var(--sf-paper);
+  --sf-text: var(--sf-light-text);
+  --sf-text-2: var(--sf-light-text-2);
+  --sf-text-3: var(--sf-light-text-3);
+  --sf-surface: var(--sf-light-surface);
+  --sf-surface-2: var(--sf-light-surface-2);
+  --sf-surface-3: var(--sf-light-surface-3);
+  --sf-line: var(--sf-light-line);
+  --sf-line-strong: var(--sf-light-line-strong);
+  --sf-cyan: var(--sf-light-accent);
+  --sf-citron: var(--sf-light-citron);
+  --sf-danger: var(--sf-light-danger);
+  --bg: var(--sf-paper);
+  --bg-800: var(--sf-light-surface-2);
+  --bg-700: var(--sf-light-surface-3);
+  --brand-cyan: var(--sf-light-accent);
+  --cyan: var(--sf-light-accent);
+  --bg-gradient: none;
+  --chat-bg: var(--sf-paper);
+  --chat-panel-strong: var(--sf-light-surface);
+  --chat-panel-raised: var(--sf-light-surface-2);
+  background: var(--sf-paper);
+  color: var(--sf-light-text);
+}
+
+:root[data-theme='light'] .chat-page-body .sf-sidebar {
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface);
+}
+
+:root[data-theme='light'] .chat-page-body .chat-brand span span {
+  color: var(--sf-light-accent);
+}
+
+:root[data-theme='light'] .chat-page-body .gpt-main-stage {
+  background: var(--sf-paper);
+}
+
+:root[data-theme='light'] .chat-page-body .gpt-top-bar {
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface);
+}
+
+:root[data-theme='light'] .chat-page-body .gpt-input-dock {
+  border-color: var(--sf-light-line);
+  background: var(--sf-paper);
+}
+
+:root[data-theme='light'] .chat-page-body .gpt-input-capsule {
+  border-color: var(--sf-light-line-strong);
+  background: var(--sf-light-surface);
+}
+
+:root[data-theme='light'] .chat-page-body .sf-hero-chip {
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface);
+  color: var(--sf-light-text-2);
+}
+
+:root[data-theme='light'] .chat-page-body .sf-hero-chip.active,
+:root[data-theme='light'] .chat-page-body .sf-quick-chip:hover {
+  border-color: var(--sf-light-accent);
+  background: color-mix(in srgb, var(--sf-light-accent) 9%, white);
+  color: var(--sf-light-text);
+}
+
+:root[data-theme='light'] .chat-page-body .gpt-send-btn {
+  border-color: var(--sf-light-accent);
+  background: var(--sf-light-accent);
+  color: white;
+}

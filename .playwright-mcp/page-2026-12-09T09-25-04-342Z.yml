@@ -1,0 +1,75 @@
+- generic [ref=f9e7]:
+  - banner [ref=f9e8]:
+    - link "Euno dashboard" [ref=f9e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f9e10]: Euno
+    - navigation "Learning navigation" [ref=f9e11]:
+      - link "Back to course" [ref=f9e12] [cursor=pointer]:
+        - /url: /courses/COS201
+      - link "Dashboard" [ref=f9e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f9e14] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f9e15]:
+    - generic [ref=f9e17]:
+      - generic [ref=f9e18]:
+        - link "COS201" [ref=f9e19] [cursor=pointer]:
+          - /url: /courses/COS201
+        - heading "Recursion" [level=1] [ref=f9e23]
+        - paragraph [ref=f9e24]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f9e25] [cursor=pointer]:
+          - /url: /courses/COS201/topics/cos201-java-t13/notes
+      - navigation "Lesson path" [ref=f9e26]:
+        - list [ref=f9e28]:
+          - listitem [ref=f9e29]:
+            - generic [ref=f9e30]:
+              - generic [aria-hidden] [ref=f9e31]: "1"
+              - generic [ref=f9e32]:
+                - text: A method that can call itself
+                - generic [ref=f9e33]: (current section)
+          - listitem [ref=f9e34]:
+            - generic [ref=f9e35]:
+              - generic [aria-hidden] [ref=f9e36]: "2"
+              - generic [ref=f9e37]:
+                - text: "Before writing the code: what has to stop?"
+                - generic [ref=f9e38]: (upcoming section)
+          - listitem [ref=f9e39]:
+            - generic [ref=f9e40]:
+              - generic [aria-hidden] [ref=f9e41]: "3"
+              - generic [ref=f9e42]:
+                - text: factorial does its work on the way back
+                - generic [ref=f9e43]: (upcoming section)
+          - listitem [ref=f9e44]:
+            - generic [ref=f9e45]:
+              - generic [aria-hidden] [ref=f9e46]: "4"
+              - generic [ref=f9e47]:
+                - text: Recurse first, print later
+                - generic [ref=f9e48]: (upcoming section)
+          - listitem [ref=f9e49]:
+            - generic [ref=f9e50]:
+              - generic [aria-hidden] [ref=f9e51]: "5"
+              - generic [ref=f9e52]:
+                - text: Naive Fibonacci solves the same problem again and again
+                - generic [ref=f9e53]: (upcoming section)
+          - listitem [ref=f9e54]:
+            - generic [ref=f9e55]:
+              - generic [aria-hidden] [ref=f9e56]: "6"
+              - generic [ref=f9e57]:
+                - text: When the call chain never reaches an end
+                - generic [ref=f9e58]: (upcoming section)
+      - region "Foundational introduction" [ref=f9e59]:
+        - generic [ref=f9e60]:
+          - article [ref=f9e61]:
+            - generic [ref=f9e62]: Foundation
+            - heading "A method that can call itself" [level=2] [ref=f9e63]
+            - paragraph [ref=f9e65]: Recursion solves a problem by reducing it to a smaller copy of itself. Each call gets its own activation record, so its parameters and local variables do not overwrite another call's.
+            - generic [ref=f9e67]:
+              - heading "The two promises" [level=3] [ref=f9e68]
+              - paragraph [ref=f9e70]:
+                - text: A recursive method needs a
+                - strong [ref=f9e71]: base case
+                - text: that stops the chain and a
+                - strong [ref=f9e72]: recursive step
+                - text: whose argument is measurably closer to that base.
+          - paragraph [ref=f9e73]: Take your time â€” nothing to answer here. Continue when youâ€™re ready.
+          - button "Continue" [ref=f9e74] [cursor=pointer]

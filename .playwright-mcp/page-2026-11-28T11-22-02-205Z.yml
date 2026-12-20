@@ -1,0 +1,245 @@
+- generic [ref=f12e7]:
+  - banner [ref=f12e8]:
+    - link "StudyFlow dashboard" [ref=f12e9] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f12e10]:
+        - strong [ref=f12e11]: Study
+        - emphasis [ref=f12e12]: Flow
+    - navigation "Learning navigation" [ref=f12e13]:
+      - link "Back to course" [ref=f12e14] [cursor=pointer]:
+        - /url: /courses/MTH201
+      - link "Dashboard" [ref=f12e15] [cursor=pointer]:
+        - /url: /dashboard
+      - link "AI chat" [ref=f12e16] [cursor=pointer]:
+        - /url: /chat
+  - main [ref=f12e17]:
+    - generic [ref=f12e18]:
+      - generic [ref=f12e19]:
+        - link "MTH201" [ref=f12e20] [cursor=pointer]:
+          - /url: /courses/MTH201
+        - heading "Real-valued Functions of a Real Variable" [level=1] [ref=f12e24]
+        - paragraph [ref=f12e25]: A guided session that responds to your answers.
+        - link "Open notes" [ref=f12e26] [cursor=pointer]:
+          - /url: /courses/MTH201/topics/mth201-t1/notes
+      - region "Guided learning session" [ref=f12e27]:
+        - generic [ref=f12e28]:
+          - article [ref=f12e29]:
+            - generic [ref=f12e30]: StudyFlow lesson
+            - heading "Domain is what can go in; range is what comes out" [level=2] [ref=f12e31]
+            - paragraph [ref=f12e33]: The domain is the set of permitted inputs. The range is the set of outputs the rule actually produces. A formula may look usable for every real number but still reject some inputs.
+            - generic [ref=f12e34]:
+              - generic [ref=f12e35]:
+                - heading "Separate the three sets" [level=3] [ref=f12e36]
+                - paragraph [ref=f12e38]:
+                  - text: The
+                  - strong [ref=f12e39]: domain
+                  - generic [ref=f12e40]:
+                    - math [ref=f12e42]:
+                      - generic [ref=f12e43]: D
+                    - generic [ref=f12e47]: D
+                  - text: contains allowed inputs. The
+                  - strong [ref=f12e48]: codomain
+                  - text: is the declared set that outputs must belong to. The
+                  - strong [ref=f12e49]: range
+                  - generic [ref=f12e50]:
+                    - math [ref=f12e52]:
+                      - generic [ref=f12e54]:
+                        - generic [ref=f12e55]: f
+                        - generic [ref=f12e56]: (
+                        - generic [ref=f12e57]: D
+                        - generic [ref=f12e58]: )
+                        - generic [ref=f12e59]: =
+                        - generic [ref=f12e60]: "{"
+                        - generic [ref=f12e61]: f
+                        - generic [ref=f12e62]: (
+                        - generic [ref=f12e63]: x
+                        - generic [ref=f12e64]: )
+                        - generic [ref=f12e65]: ":"
+                        - generic [ref=f12e66]: x
+                        - generic [ref=f12e67]: ∈
+                        - generic [ref=f12e68]: D
+                        - generic [ref=f12e69]: "}"
+                    - generic [aria-hidden] [ref=f12e70]:
+                      - generic [ref=f12e71]: f(D) =
+                      - generic [ref=f12e72]: "{f(x) :"
+                      - generic [ref=f12e73]: x ∈
+                      - generic [ref=f12e74]: "D}"
+                  - text: contains the outputs the rule actually reaches. The range is always contained in the codomain, but it may be smaller.
+              - generic [ref=f12e75]:
+                - heading "Check the rule, not just the letter" [level=3] [ref=f12e76]
+                - paragraph [ref=f12e78]:
+                  - text: For
+                  - generic [ref=f12e79]:
+                    - math [ref=f12e81]:
+                      - generic [ref=f12e83]:
+                        - generic [ref=f12e84]: f
+                        - generic [ref=f12e85]: (
+                        - generic [ref=f12e86]: x
+                        - generic [ref=f12e87]: )
+                        - generic [ref=f12e88]: =
+                        - generic [ref=f12e89]:
+                          - generic [ref=f12e90]: x
+                          - generic [ref=f12e91]: "2"
+                    - generic [aria-hidden] [ref=f12e92]:
+                      - generic [ref=f12e93]: f(x) =
+                      - generic [ref=f12e95]:
+                        - text: x
+                        - generic [ref=f12e96]: "2"
+                  - text: "on"
+                  - generic [ref=f12e101]:
+                    - math [ref=f12e103]:
+                      - generic [ref=f12e104]: R
+                    - generic [ref=f12e108]: R
+                  - text: ", negative inputs are allowed, but a square is never negative. Thus the range is"
+                  - generic [ref=f12e109]:
+                    - math [ref=f12e111]:
+                      - generic [ref=f12e113]:
+                        - generic [ref=f12e114]: "["
+                        - generic [ref=f12e115]: "0"
+                        - generic [ref=f12e116]: ","
+                        - generic [ref=f12e117]: ∞
+                        - generic [ref=f12e118]: )
+                    - generic [ref=f12e120]: "[0, ∞)"
+                  - text: even when the codomain is
+                  - generic [ref=f12e121]:
+                    - math [ref=f12e123]:
+                      - generic [ref=f12e124]: R
+                    - generic [ref=f12e128]: R
+                  - text: .
+            - figure "One rule, three different roles" [ref=f12e129]:
+              - generic [ref=f12e131]:
+                - generic [ref=f12e132]:
+                  - generic [ref=f12e133]: Domain
+                  - paragraph [ref=f12e135]: Allowed inputs
+                - generic [ref=f12e136]:
+                  - generic [ref=f12e137]: Codomain
+                  - paragraph [ref=f12e139]: Declared possible outputs
+                - generic [ref=f12e140]:
+                  - generic [ref=f12e141]: Range
+                  - paragraph [ref=f12e143]: Outputs actually reached
+            - generic [ref=f12e144]:
+              - generic [ref=f12e145]: Let’s work through an example
+              - paragraph [ref=f12e147]:
+                - text: For
+                - generic [ref=f12e148]:
+                  - math [ref=f12e150]:
+                    - generic [ref=f12e152]:
+                      - generic [ref=f12e153]: f
+                      - generic [ref=f12e154]: (
+                      - generic [ref=f12e155]: x
+                      - generic [ref=f12e156]: )
+                      - generic [ref=f12e157]: =
+                      - generic [ref=f12e158]:
+                        - generic [ref=f12e159]: x
+                        - generic [ref=f12e160]: "2"
+                  - generic [aria-hidden] [ref=f12e161]:
+                    - generic [ref=f12e162]: f(x) =
+                    - generic [ref=f12e164]:
+                      - text: x
+                      - generic [ref=f12e165]: "2"
+                - text: with domain
+                - generic [ref=f12e170]:
+                  - math [ref=f12e172]:
+                    - generic [ref=f12e173]: R
+                  - generic [ref=f12e177]: R
+                - text: ", negative inputs are allowed, but squaring never gives a negative result. Its range is"
+                - generic [ref=f12e178]:
+                  - math [ref=f12e180]:
+                    - generic [ref=f12e182]:
+                      - generic [ref=f12e183]: "["
+                      - generic [ref=f12e184]: "0"
+                      - generic [ref=f12e185]: ","
+                      - generic [ref=f12e186]: ∞
+                      - generic [ref=f12e187]: )
+                  - generic [ref=f12e189]: "[0, ∞)"
+                - text: .
+          - article [ref=f12e190]:
+            - generic [ref=f12e191]: Your turn
+            - heading [level=3] [ref=f12e192]:
+              - paragraph [ref=f12e194]:
+                - text: For
+                - generic [ref=f12e195]:
+                  - math [ref=f12e197]:
+                    - generic [ref=f12e199]:
+                      - generic [ref=f12e200]: g
+                      - generic [ref=f12e201]: (
+                      - generic [ref=f12e202]: x
+                      - generic [ref=f12e203]: )
+                      - generic [ref=f12e204]: =
+                      - generic [ref=f12e206]:
+                        - generic [ref=f12e207]: "4"
+                        - generic [ref=f12e208]: −
+                        - generic [ref=f12e209]:
+                          - generic [ref=f12e210]: x
+                          - generic [ref=f12e211]: "2"
+                  - generic [aria-hidden] [ref=f12e212]:
+                    - generic [ref=f12e213]: g(x) =
+                    - generic [ref=f12e219]:
+                      - text: 4 −
+                      - generic [ref=f12e220]:
+                        - text: x
+                        - generic [ref=f12e221]: "2"
+                - text: ", why is the real domain"
+                - generic [ref=f12e232]:
+                  - math [ref=f12e234]:
+                    - generic [ref=f12e236]:
+                      - generic [ref=f12e237]: "["
+                      - generic [ref=f12e238]: −
+                      - generic [ref=f12e239]: "2"
+                      - generic [ref=f12e240]: ","
+                      - generic [ref=f12e241]: "2"
+                      - generic [ref=f12e242]: "]"
+                  - generic [ref=f12e244]: "[−2, 2]"
+                - text: "?"
+            - generic [ref=f12e245]:
+              - group "Choose the reasoning that best answers the question" [ref=f12e246]:
+                - generic [ref=f12e248] [cursor=pointer]:
+                  - radio "Because a real square root needs 4 − x 2 ≥ 0 , which gives − 2 ≤ x ≤ 2 ." [ref=f12e249]
+                  - paragraph [ref=f12e252]:
+                    - text: Because a real square root needs
+                    - generic [ref=f12e253]:
+                      - math [ref=f12e255]:
+                        - generic [ref=f12e257]:
+                          - generic [ref=f12e258]: "4"
+                          - generic [ref=f12e259]: −
+                          - generic [ref=f12e260]:
+                            - generic [ref=f12e261]: x
+                            - generic [ref=f12e262]: "2"
+                          - generic [ref=f12e263]: ≥
+                          - generic [ref=f12e264]: "0"
+                      - generic [aria-hidden] [ref=f12e265]:
+                        - generic [ref=f12e266]: 4 −
+                        - generic [ref=f12e267]:
+                          - generic [ref=f12e268]:
+                            - text: x
+                            - generic [ref=f12e269]: "2"
+                          - text: ≥
+                        - generic [ref=f12e274]: "0"
+                    - text: ", which gives"
+                    - generic [ref=f12e275]:
+                      - math [ref=f12e277]:
+                        - generic [ref=f12e279]:
+                          - generic [ref=f12e280]: −
+                          - generic [ref=f12e281]: "2"
+                          - generic [ref=f12e282]: ≤
+                          - generic [ref=f12e283]: x
+                          - generic [ref=f12e284]: ≤
+                          - generic [ref=f12e285]: "2"
+                      - generic [aria-hidden] [ref=f12e286]:
+                        - generic [ref=f12e287]: −2 ≤
+                        - generic [ref=f12e288]: x ≤
+                        - generic [ref=f12e289]: "2"
+                    - text: .
+                - generic [ref=f12e290] [cursor=pointer]:
+                  - radio "Because square roots only accept positive inputs, so x must be positive." [ref=f12e291]
+                  - paragraph [ref=f12e294]:
+                    - text: Because square roots only accept positive inputs, so
+                    - generic [ref=f12e295]:
+                      - math [ref=f12e297]:
+                        - generic [ref=f12e298]: x
+                      - generic [ref=f12e302]: x
+                    - text: must be positive.
+                - generic [ref=f12e303] [cursor=pointer]:
+                  - radio "Because every function has the same domain and range." [ref=f12e304]
+                  - paragraph [ref=f12e307]: Because every function has the same domain and range.
+              - button "Check my reasoning" [disabled] [ref=f12e308]

@@ -1,0 +1,32 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e36]:
+    - region "Make room for progress." [ref=f18e37]:
+      - generic [ref=f18e38]:
+        - paragraph [ref=f18e39]: Federal University, Gusau · 200 Level
+        - heading "Make room for progress." [level=2] [ref=f18e40]
+        - paragraph [ref=f18e41]: Choose a course to continue, explore interactive notes, or ask your AI tutor to work through a tricky problem with you.
+        - link "Start an AI study session" [ref=f18e42] [cursor=pointer]:
+          - /url: /chat
+          - text: Start an AI study session
+          - generic [aria-hidden] [ref=f18e43]: →
+      - generic "Study library overview" [ref=f18e44]:
+        - generic [ref=f18e45]:
+          - strong [ref=f18e46]: "0"
+          - generic [ref=f18e47]: Enrolled Courses
+        - generic [ref=f18e48]:
+          - strong [ref=f18e49]: "0"
+          - generic [ref=f18e50]: Interactive Topics
+    - generic [ref=f18e51]:
+      - generic [ref=f18e52]:
+        - generic [ref=f18e53]:
+          - generic [ref=f18e54]: ACADEMIC CURRICULUM
+          - heading "Enrolled Courses (0)" [level=2] [ref=f18e58]
+        - link "View all" [ref=f18e59] [cursor=pointer]:
+          - /url: /courses
+      - generic [ref=f18e64]:
+        - text: No enrolled courses yet.
+        - link "Browse catalog" [ref=f18e65] [cursor=pointer]:
+          - /url: /courses
+  - iframe [ref=f18e66]:
+    - button "Powered by Netlify — build your own site" [ref=f19e3] [cursor=pointer]:
+      - generic [ref=f19e9]: Powered by Netlify

@@ -1,0 +1,9 @@
+- generic [ref=f4e5]:
+  - generic [ref=f4e6]:
+    - img "Euno logo" [ref=f4e8]
+    - heading "Verify your email" [level=1] [ref=f4e9]
+    - paragraph [ref=f4e10]: Unlock all features of your Euno account
+  - generic [ref=f4e11]:
+    - paragraph [ref=f4e12]: Open the verification link from your email to finish sign-up.
+    - link "Back to sign in" [ref=f4e13] [cursor=pointer]:
+      - /url: /login

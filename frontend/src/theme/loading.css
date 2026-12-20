@@ -1,0 +1,143 @@
+/* Loading states: structured placeholders instead of a bare sentence. */
+
+@keyframes sf-load-sweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sf-load-shimmer {
+  border-radius: var(--sf-radius-sm);
+  background: linear-gradient(90deg, var(--sf-white-03), var(--sf-white-05), var(--sf-white-03));
+  background-size: 200% 100%;
+  animation: sf-load-sweep 1.7s ease-in-out infinite;
+}
+
+.sf-load-page,
+.sf-load-lesson {
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  color: var(--sf-text);
+  font-family: var(--sf-font);
+}
+
+.sf-load-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+  gap: 2rem;
+  padding: 2rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-lg);
+  background: var(--sf-surface);
+}
+
+.sf-load-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  color: var(--sf-cyan);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf-load-title { width: min(22rem, 80%); height: 2.4rem; }
+.sf-load-subtitle { width: min(26rem, 90%); height: 0.9rem; margin-top: 0.9rem; }
+.sf-load-actions { display: flex; gap: 0.75rem; margin-top: 1.6rem; }
+.sf-load-button { width: 10rem; height: 2.5rem; border-radius: var(--sf-radius-pill); }
+.sf-load-button--short { width: 8rem; }
+
+.sf-load-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-content: center;
+}
+.sf-load-tile { height: 5rem; }
+
+.sf-load-section { margin-top: 2.5rem; }
+.sf-load-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.sf-load-section-title { width: 10rem; height: 1.2rem; }
+.sf-load-section-note { width: 7rem; height: 0.8rem; }
+
+.sf-load-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.sf-load-card {
+  padding: 1.25rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-md);
+  background: var(--sf-surface-2);
+}
+.sf-load-card-head { display: flex; justify-content: space-between; margin-bottom: 1.25rem; }
+.sf-load-chip { width: 4rem; height: 1.2rem; border-radius: var(--sf-radius-pill); }
+.sf-load-chip--short { width: 2.5rem; }
+.sf-load-card-line { width: 100%; height: 0.85rem; margin-bottom: 0.7rem; }
+.sf-load-card-line--short { width: 65%; }
+.sf-load-card-footer { width: 45%; height: 0.7rem; margin-top: 1.4rem; }
+
+.sf-load-status,
+.sf-load-lesson-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  color: var(--sf-text-2);
+  font-size: 0.8rem;
+}
+
+.sf-page-load-head {
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
+
+.sf-load-lesson-head { max-width: 48rem; margin: 0 auto 1.5rem; }
+.sf-load-back { width: 6rem; height: 0.9rem; margin-bottom: 1.5rem; }
+.sf-load-lesson-title { width: min(30rem, 80%); height: 2.2rem; }
+.sf-load-lesson-subtitle { width: min(24rem, 70%); height: 0.9rem; margin-top: 0.8rem; }
+
+.sf-load-lesson-card {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-lg);
+  background: var(--sf-surface);
+  text-align: center;
+}
+.sf-load-lesson-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-bottom: 1rem;
+  border-radius: var(--sf-radius-pill);
+  background: var(--sf-cyan-10);
+  color: var(--sf-cyan);
+}
+.sf-load-lesson-card h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.sf-load-lesson-card p { margin: 0 auto 1.5rem; max-width: 28rem; color: var(--sf-text-2); font-size: 0.85rem; }
+.sf-load-lesson-lines {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-md);
+}
+.sf-load-lesson-status { margin-top: 1rem; }
+
+@keyframes sf-load-sweep-light {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+:root[data-theme='light'] .sf-load-shimmer {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.10), rgba(15, 23, 42, 0.05));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-load-shimmer { animation: none; }
+}

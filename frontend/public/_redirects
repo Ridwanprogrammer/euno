@@ -1,0 +1,6 @@
+# Euno Frontend - SPA Routing for Railway Static Site
+# This file is copied to dist/ during build
+# https://docs.railway.com/guides/deploying-static-sites#single-page-applications
+
+# SPA fallback - all routes serve index.html
+/*    /index.html   200

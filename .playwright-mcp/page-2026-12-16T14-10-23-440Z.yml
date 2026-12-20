@@ -1,0 +1,47 @@
+- generic [ref=f17e3]:
+  - link "Skip to main content" [ref=f17e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary "Main navigation" [ref=f17e5]:
+    - link "Euno home" [ref=f17e7] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=f17e8]: Euno
+    - navigation "Primary" [ref=f17e9]:
+      - generic [ref=f17e10]:
+        - paragraph [ref=f17e11]: Study
+        - link "Dashboard" [ref=f17e12] [cursor=pointer]:
+          - /url: /dashboard
+        - link "My Courses" [ref=f17e17] [cursor=pointer]:
+          - /url: /courses
+        - link "Notes" [ref=f17e21] [cursor=pointer]:
+          - /url: /notes
+        - link "Glossary" [ref=f17e26] [cursor=pointer]:
+          - /url: /glossary
+      - generic [ref=f17e31]:
+        - paragraph [ref=f17e32]: Tools
+        - link "AI Tutor" [ref=f17e33] [cursor=pointer]:
+          - /url: /chat
+        - link "Calendar" [ref=f17e38] [cursor=pointer]:
+          - /url: /calendar
+        - link "Progress" [ref=f17e42] [cursor=pointer]:
+          - /url: /progress
+    - generic [ref=f17e47]:
+      - generic [ref=f17e48]: E
+      - generic [ref=f17e49]:
+        - strong [ref=f17e50]: Euno
+        - generic [ref=f17e51]: Student workspace
+      - link "Settings" [ref=f17e52] [cursor=pointer]:
+        - /url: /settings
+  - generic [ref=f17e56]:
+    - banner [ref=f17e57]:
+      - generic [ref=f17e59]:
+        - paragraph [ref=f17e60]: Good afternoon, Euno
+        - paragraph [ref=f17e61]: Course workspace
+      - generic [ref=f17e62]:
+        - button "Search" [ref=f17e63] [cursor=pointer]:
+          - generic [ref=f17e67]: Search anything...
+          - generic [ref=f17e68]: Ctrl K
+        - button "Switch to light theme" [ref=f17e69] [cursor=pointer]
+        - button "Notifications (3)" [ref=f17e77] [cursor=pointer]:
+          - generic [ref=f17e81]: "3"
+        - button "Account menu" [ref=f17e83] [cursor=pointer]: E
+    - main [ref=f17e84]
