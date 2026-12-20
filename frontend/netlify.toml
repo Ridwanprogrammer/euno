@@ -4,8 +4,8 @@
 [build]
   command = "npm ci && npm run build"
   publish = "dist"
-  # Repo stores project under React-studyflow/ (monorepo-style)
-  base = "React-studyflow/frontend"
+  # The Vite app lives in frontend/ at the repo root
+  base = "frontend"
 
 [build.environment]
   NODE_VERSION = "20"

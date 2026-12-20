@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+  <title id="title">Partial Derivative as a Slice of a Surface</title>
+  <desc id="desc">Holding y constant at y0 slices a 3D surface z = f(x, y) into a 1D curve whose tangent slope is the partial derivative with respect to x.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#122b4a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="320" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+  <rect x="16" y="16" width="728" height="288" rx="12" fill="url(#grid)" opacity="0.6"/>
+
+  <!-- 3D Surface wireframe suggestion -->
+  <g transform="translate(50, 36)">
+    <path d="M 60 155 Q 190 75, 340 125 L 410 72 Q 260 22, 130 102 Z" fill="#2ba9ff" fill-opacity="0.14" stroke="#2ba9ff" stroke-width="1.8"/>
+    <!-- Vertical slicing plane y = y0 -->
+    <polygon points="80,220 390,190 390,48 80,78" fill="#34d399" fill-opacity="0.08" stroke="#34d399" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <!-- Slice curve on the surface -->
+    <path d="M 95 130 Q 225 65, 375 100" fill="none" stroke="#34d399" stroke-width="3.2"/>
+    <!-- Tangent line at x0 -->
+    <line x1="150" y1="112" x2="295" y2="68" stroke="#fbbf24" stroke-width="2.5"/>
+    <circle cx="222" cy="90" r="6" fill="#fbbf24" stroke="#081629" stroke-width="2"/>
+    <text x="228" y="76" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="700">slope = ∂f/∂x at (x₀, y₀)</text>
+    <text x="396" y="192" fill="#34d399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">slice plane y = y₀ (frozen)</text>
+    <!-- Axes -->
+    <line x1="65" y1="225" x2="415" y2="225" stroke="#6f869e" stroke-width="1.5"/>
+    <line x1="65" y1="225" x2="120" y2="175" stroke="#6f869e" stroke-width="1.5"/>
+    <line x1="65" y1="225" x2="65" y2="38" stroke="#6f869e" stroke-width="1.5"/>
+    <text x="422" y="229" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">x</text>
+    <text x="125" y="173" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">y</text>
+    <text x="65" y="28" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">z</text>
+  </g>
+
+  <g transform="translate(505, 52)">
+    <rect width="222" height="214" rx="12" fill="#0d213d" stroke="#1e4270" stroke-width="1.2"/>
+    <text x="16" y="28" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">FREEZE ONE VARIABLE</text>
+    <text x="16" y="56" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">1. Hold y constant (y = y₀)</text>
+    <text x="16" y="80" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">2. Surface becomes a 1D curve</text>
+    <text x="16" y="104" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">3. Differentiate in x as usual</text>
+    <rect x="16" y="126" width="190" height="70" rx="8" fill="#102a4d" stroke="#34d399" stroke-opacity="0.35"/>
+    <text x="26" y="150" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Gradient combines both:</text>
+    <text x="26" y="172" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">∇f = (∂f/∂x, ∂f/∂y)</text>
+    <text x="26" y="188" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="11">points steepest uphill</text>
+  </g>
+</svg>

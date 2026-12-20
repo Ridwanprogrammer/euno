@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Set Operations Venn Diagrams</title>
+  <desc id="desc">Three Venn diagrams illustrating Union A union B, Intersection A intersect B, and Difference A minus B inside universal set U.</desc>
+  <rect width="760" height="300" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+
+  <!-- Panel 1: Union -->
+  <g transform="translate(26, 26)">
+    <rect width="218" height="248" rx="12" fill="#0b1d36" stroke="#1d3d66"/>
+    <text x="14" y="24" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">UNION: A ∪ B</text>
+    <text x="196" y="24" fill="#6f869e" font-family="system-ui, sans-serif" font-size="11">U</text>
+    <circle cx="84" cy="116" r="50" fill="#2ba9ff" fill-opacity="0.35" stroke="#2ba9ff" stroke-width="2.2"/>
+    <circle cx="134" cy="116" r="50" fill="#2ba9ff" fill-opacity="0.35" stroke="#34d399" stroke-width="2.2"/>
+    <text x="64" y="120" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">A</text>
+    <text x="150" y="120" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">B</text>
+    <text x="109" y="196" text-anchor="middle" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">All elements in A or B</text>
+    <text x="109" y="218" text-anchor="middle" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="11">|A∪B| = |A| + |B| - |A∩B|</text>
+  </g>
+
+  <!-- Panel 2: Intersection -->
+  <g transform="translate(271, 26)">
+    <rect width="218" height="248" rx="12" fill="#0b1d36" stroke="#1d3d66"/>
+    <text x="14" y="24" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">INTERSECTION: A ∩ B</text>
+    <text x="196" y="24" fill="#6f869e" font-family="system-ui, sans-serif" font-size="11">U</text>
+    <defs>
+      <clipPath id="clipA"><circle cx="84" cy="116" r="50"/></clipPath>
+    </defs>
+    <circle cx="84" cy="116" r="50" fill="#0f294a" stroke="#2ba9ff" stroke-width="2"/>
+    <circle cx="134" cy="116" r="50" fill="#0f294a" stroke="#34d399" stroke-width="2"/>
+    <circle cx="134" cy="116" r="50" fill="#34d399" fill-opacity="0.48" clip-path="url(#clipA)"/>
+    <text x="58" y="120" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="14" font-weight="700">A</text>
+    <text x="156" y="120" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="14" font-weight="700">B</text>
+    <text x="109" y="196" text-anchor="middle" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">Elements in BOTH A and B</text>
+    <text x="109" y="218" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="11">Disjoint if A ∩ B = ∅</text>
+  </g>
+
+  <!-- Panel 3: Difference -->
+  <g transform="translate(516, 26)">
+    <rect width="218" height="248" rx="12" fill="#0b1d36" stroke="#1d3d66"/>
+    <text x="14" y="24" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DIFFERENCE: A \ B</text>
+    <text x="196" y="24" fill="#6f869e" font-family="system-ui, sans-serif" font-size="11">U</text>
+    <circle cx="84" cy="116" r="50" fill="#fbbf24" fill-opacity="0.35" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="134" cy="116" r="50" fill="#0b1d36" stroke="#6f869e" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="58" y="120" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">A</text>
+    <text x="156" y="120" fill="#6f869e" font-family="system-ui, sans-serif" font-size="14" font-weight="700">B</text>
+    <text x="109" y="196" text-anchor="middle" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">In A, NOT in B</text>
+    <text x="109" y="218" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11">Note: A \ B ≠ B \ A</text>
+  </g>
+</svg>

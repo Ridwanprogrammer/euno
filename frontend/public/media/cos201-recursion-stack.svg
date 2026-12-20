@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Recursion Call Stack Trace</title>
+  <desc id="desc">Visual trace of factorial(3) pushing frames onto the call stack down to the base case factorial(1) = 1, then returning and multiplying back up to 6.</desc>
+  <rect width="760" height="300" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+
+  <!-- Winding down -->
+  <g transform="translate(32, 30)">
+    <text x="0" y="18" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. WINDING DOWN (PUSH FRAMES)</text>
+    <rect x="0" y="34" width="220" height="44" rx="8" fill="#102a4d" stroke="#2ba9ff" stroke-width="2"/>
+    <text x="16" y="61" fill="#eaf3ff" font-family="monospace" font-size="13">fact(3) = 3 × fact(2)</text>
+
+    <path d="M 110 78 V 96" stroke="#2ba9ff" stroke-width="2"/>
+    <polygon points="105,94 115,94 110,102" fill="#2ba9ff"/>
+
+    <rect x="0" y="102" width="220" height="44" rx="8" fill="#102a4d" stroke="#2ba9ff" stroke-width="2"/>
+    <text x="16" y="129" fill="#eaf3ff" font-family="monospace" font-size="13">fact(2) = 2 × fact(1)</text>
+
+    <path d="M 110 146 V 164" stroke="#2ba9ff" stroke-width="2"/>
+    <polygon points="105,162 115,162 110,170" fill="#2ba9ff"/>
+
+    <rect x="0" y="170" width="220" height="48" rx="8" fill="#0f2f2b" stroke="#34d399" stroke-width="2.2"/>
+    <text x="16" y="192" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">BASE CASE REACHED</text>
+    <text x="16" y="210" fill="#eaf3ff" font-family="monospace" font-size="13">fact(1) returns 1</text>
+  </g>
+
+  <!-- Center arrows -->
+  <g transform="translate(275, 118)">
+    <rect width="170" height="68" rx="10" fill="#0b1d36" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="85" y="28" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="700">NO BASE CASE =</text>
+    <text x="85" y="48" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="12">StackOverflowError</text>
+  </g>
+
+  <!-- Unwinding up -->
+  <g transform="translate(474, 30)">
+    <text x="0" y="18" fill="#34d399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. UNWINDING BACK (POP &amp; RETURN)</text>
+    <rect x="0" y="34" width="250" height="44" rx="8" fill="#0f2f2b" stroke="#34d399" stroke-width="2.2"/>
+    <text x="16" y="61" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">fact(3) = 3 × 2 = 6 ✓</text>
+
+    <path d="M 125 102 V 84" stroke="#34d399" stroke-width="2"/>
+    <polygon points="120,86 130,86 125,78" fill="#34d399"/>
+
+    <rect x="0" y="102" width="250" height="44" rx="8" fill="#102a4d" stroke="#34d399" stroke-width="1.8"/>
+    <text x="16" y="129" fill="#eaf3ff" font-family="monospace" font-size="13">fact(2) = 2 × 1 = 2</text>
+
+    <path d="M 125 170 V 152" stroke="#34d399" stroke-width="2"/>
+    <polygon points="120,154 130,154 125,146" fill="#34d399"/>
+
+    <rect x="0" y="170" width="250" height="48" rx="8" fill="#102a4d" stroke="#34d399" stroke-width="1.8"/>
+    <text x="16" y="199" fill="#eaf3ff" font-family="monospace" font-size="13">fact(1) → returns 1</text>
+  </g>
+</svg>

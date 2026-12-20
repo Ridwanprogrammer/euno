@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+  <title id="title">Taylor Polynomials Approximating sin(x)</title>
+  <desc id="desc">Graph showing the sine curve and how linear P1(x) = x and cubic P3(x) = x - x^3/6 match it closely near x = 0.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#122b4a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="320" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+  <rect x="16" y="16" width="728" height="288" rx="12" fill="url(#grid)" opacity="0.6"/>
+
+  <!-- Axes centered at (260, 165) -->
+  <line x1="45" y1="165" x2="480" y2="165" stroke="#6f869e" stroke-width="1.5"/>
+  <line x1="260" y1="36" x2="260" y2="288" stroke="#6f869e" stroke-width="1.5"/>
+  <text x="486" y="169" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">x</text>
+  <text x="266" y="46" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">y</text>
+
+  <!-- True sin(x) -->
+  <path d="M 60 228 C 110 265, 160 235, 260 165 C 360 95, 410 65, 460 102" fill="none" stroke="#2ba9ff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- P1(x) = x tangent line -->
+  <line x1="120" y1="263" x2="400" y2="67" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- P3(x) = x - x^3/6 hugging sin(x) wider -->
+  <path d="M 95 278 C 155 242, 195 210, 260 165 C 325 120, 365 88, 425 52" fill="none" stroke="#34d399" stroke-width="2.4" stroke-dasharray="3 3"/>
+
+  <!-- Center dot -->
+  <circle cx="260" cy="165" r="5.5" fill="#eaf3ff" stroke="#2ba9ff" stroke-width="2"/>
+  <text x="272" y="182" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">center a = 0</text>
+
+  <!-- Legend -->
+  <g transform="translate(514, 42)">
+    <rect width="214" height="230" rx="12" fill="#0d213d" stroke="#1e4270" stroke-width="1.2"/>
+    <text x="16" y="28" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">HIGHER DEGREE = WIDER FIT</text>
+
+    <line x1="16" y1="58" x2="44" y2="58" stroke="#2ba9ff" stroke-width="3.5"/>
+    <text x="54" y="62" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">f(x) = sin(x)</text>
+
+    <line x1="16" y1="92" x2="44" y2="92" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <text x="54" y="96" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">P₁(x) = x</text>
+    <text x="54" y="112" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="11">Matches value &amp; slope</text>
+
+    <line x1="16" y1="142" x2="44" y2="142" stroke="#34d399" stroke-width="2.5" stroke-dasharray="3 3"/>
+    <text x="54" y="146" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">P₃(x) = x - x³/6</text>
+    <text x="54" y="162" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="11">Also matches curvature</text>
+
+    <rect x="14" y="180" width="186" height="36" rx="8" fill="#102a4d" stroke="#2ba9ff" stroke-opacity="0.3"/>
+    <text x="24" y="202" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="11">aₙ = f⁽ⁿ⁾(a) / n!</text>
+  </g>
+</svg>

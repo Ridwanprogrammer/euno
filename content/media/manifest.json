@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "assets": {
+    "csc215-gate-chip": {
+      "path": "/media/csc215-74ls00-nand.jpg",
+      "alt": "A black 74LS00 integrated circuit in a 14-pin package, labelled 74LS00, containing four two-input NAND gates.",
+      "caption": "A real 74LS00 chip: four two-input NAND gates in one package. The drawn symbols on the next line describe what each gate does.",
+      "source": "Wikimedia Commons, File:74LS00.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:74LS00.jpg",
+      "author": "Mister rf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Resized Commons thumbnail; no other modifications."
+    },
+    "csc215-gate-symbols": {
+      "path": "/media/csc215-gate-symbols.svg",
+      "alt": "Six logic gate symbols labelled AND, OR, NOT, NAND, NOR and XOR, each with its Boolean expression. inversion is shown by a small circle at the output.",
+      "caption": "The six gate symbols. A small bubble on an output means inversion: NAND is AND followed by NOT, NOR is OR followed by NOT.",
+      "source": "Authored for Euno",
+      "author": "Euno",
+      "license": "Own work"
+    }
+  }
+}

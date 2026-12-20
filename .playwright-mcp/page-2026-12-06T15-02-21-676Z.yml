@@ -1,6 +1,0 @@
-- generic [ref=f3e5]:
-  - generic [ref=f3e6]:
-    - img "Euno logo" [ref=f3e8]
-    - heading "Choose a new password" [level=1] [ref=f3e9]
-    - paragraph [ref=f3e10]: Use at least 8 characters
-  - generic [ref=f3e11]: This link is missing its reset token. Open the link from your email, or request a new one.

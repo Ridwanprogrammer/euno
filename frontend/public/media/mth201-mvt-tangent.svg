@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+  <title id="title">Geometric Meaning of the Mean Value Theorem</title>
+  <desc id="desc">A smooth curve between a and b with a dashed secant line connecting the endpoints and a parallel tangent line touching the curve at c.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#122b4a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="320" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+  <rect x="16" y="16" width="728" height="288" rx="12" fill="url(#grid)" opacity="0.6"/>
+
+  <!-- Axes -->
+  <line x1="70" y1="265" x2="500" y2="265" stroke="#6f869e" stroke-width="1.5"/>
+  <line x1="85" y1="36" x2="85" y2="280" stroke="#6f869e" stroke-width="1.5"/>
+  <text x="506" y="269" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="13">x</text>
+  <text x="92" y="45" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="13">f(x)</text>
+
+  <!-- Vertical guides -->
+  <line x1="145" y1="210" x2="145" y2="265" stroke="#475569" stroke-dasharray="4 4"/>
+  <line x1="288" y1="102" x2="288" y2="265" stroke="#34d399" stroke-dasharray="4 4"/>
+  <line x1="445" y1="115" x2="445" y2="265" stroke="#475569" stroke-dasharray="4 4"/>
+  <text x="145" y="284" text-anchor="middle" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">a</text>
+  <text x="288" y="284" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="700">c</text>
+  <text x="445" y="284" text-anchor="middle" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">b</text>
+
+  <!-- Curve -->
+  <path d="M 115 235 C 155 180, 225 75, 315 98 C 385 116, 420 125, 470 100" fill="none" stroke="#2ba9ff" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Secant line from (145, 200) to (445, 113) slope = -87/300 = -0.29 -->
+  <line x1="120" y1="207" x2="475" y2="104" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Parallel tangent line through (288, 95) with same slope -0.29 -->
+  <line x1="175" y1="128" x2="405" y2="61" stroke="#34d399" stroke-width="2.5"/>
+
+  <!-- Points -->
+  <circle cx="145" cy="200" r="5.5" fill="#fbbf24"/>
+  <circle cx="445" cy="113" r="5.5" fill="#fbbf24"/>
+  <circle cx="288" cy="95" r="6" fill="#34d399" stroke="#081629" stroke-width="2"/>
+
+  <!-- Legend / Callout card -->
+  <g transform="translate(520, 42)">
+    <rect width="208" height="224" rx="12" fill="#0d213d" stroke="#1e4270" stroke-width="1.2"/>
+    <text x="16" y="28" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">MEAN VALUE THEOREM</text>
+
+    <line x1="16" y1="54" x2="44" y2="54" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <text x="52" y="58" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Secant slope</text>
+    <text x="16" y="78" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">[f(b) - f(a)] / (b - a)</text>
+
+    <line x1="16" y1="114" x2="44" y2="114" stroke="#34d399" stroke-width="2.5"/>
+    <text x="52" y="118" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Tangent at c</text>
+    <text x="16" y="138" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">f′(c) — parallel!</text>
+
+    <rect x="14" y="158" width="180" height="50" rx="8" fill="#102a4d" stroke="#2ba9ff" stroke-opacity="0.35"/>
+    <text x="24" y="178" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Required hypotheses:</text>
+    <text x="24" y="196" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="11">Continuous [a,b], diff. (a,b)</text>
+  </g>
+</svg>

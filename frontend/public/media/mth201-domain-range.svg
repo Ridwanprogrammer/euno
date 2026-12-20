@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+  <title id="title">Domain and Range of Real-Valued Functions</title>
+  <desc id="desc">Comparison of f(x) = 1/x squared with a gap at x = 0 and range above 0, alongside g(x) = square root of x defined only for x greater than or equal to 0.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#122b4a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="320" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+  <rect x="16" y="16" width="728" height="288" rx="12" fill="url(#grid)" opacity="0.65"/>
+
+  <!-- Left panel: f(x) = 1/x^2 -->
+  <g transform="translate(36, 28)">
+    <text x="0" y="18" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">RESTRICTED AT A POINT: f(x) = 1 / x²</text>
+    <rect x="0" y="30" width="324" height="210" rx="10" fill="#0b1d36" stroke="#1d3d66" stroke-width="1.2"/>
+    <!-- Axes -->
+    <line x1="26" y1="205" x2="300" y2="205" stroke="#6f869e" stroke-width="1.5"/>
+    <line x1="162" y1="45" x2="162" y2="225" stroke="#6f869e" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="304" y="209" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">x</text>
+    <text x="167" y="54" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">y</text>
+    <!-- Curves -->
+    <path d="M 32 198 C 95 196, 134 180, 149 54" fill="none" stroke="#2ba9ff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 292 198 C 229 196, 190 180, 175 54" fill="none" stroke="#2ba9ff" stroke-width="3" stroke-linecap="round"/>
+    <!-- Hole at 0 -->
+    <circle cx="162" cy="205" r="5" fill="#0b1d36" stroke="#fbbf24" stroke-width="2.2"/>
+    <text x="162" y="228" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700">x ≠ 0 (hole)</text>
+    <!-- Labels -->
+    <text x="0" y="258" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Domain: (-∞, 0) ∪ (0, ∞)</text>
+    <text x="0" y="276" fill="#34d399" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Range: (0, ∞) — outputs are always positive</text>
+  </g>
+
+  <!-- Right panel: g(x) = sqrt(x) -->
+  <g transform="translate(400, 28)">
+    <text x="0" y="18" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">BOUNDED BELOW: g(x) = √x</text>
+    <rect x="0" y="30" width="324" height="210" rx="10" fill="#0b1d36" stroke="#1d3d66" stroke-width="1.2"/>
+    <!-- Forbidden region -->
+    <rect x="18" y="45" width="90" height="175" fill="#fb7185" opacity="0.08"/>
+    <text x="63" y="115" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="11">x &lt; 0</text>
+    <text x="63" y="130" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-size="10">not real</text>
+    <!-- Axes -->
+    <line x1="18" y1="200" x2="302" y2="200" stroke="#6f869e" stroke-width="1.5"/>
+    <line x1="108" y1="45" x2="108" y2="220" stroke="#6f869e" stroke-width="1.5"/>
+    <text x="306" y="204" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">x</text>
+    <text x="114" y="56" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="12">y</text>
+    <!-- Curve y = sqrt(x) -->
+    <path d="M 108 200 Q 130 135, 195 100 T 296 72" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="108" cy="200" r="5" fill="#34d399"/>
+    <text x="118" y="190" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">(0, 0) included</text>
+    <!-- Labels -->
+    <text x="0" y="258" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Domain: [0, ∞)</text>
+    <text x="0" y="276" fill="#34d399" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Range: [0, ∞) — principal root is ≥ 0</text>
+  </g>
+</svg>

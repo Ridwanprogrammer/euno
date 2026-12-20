@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="title desc">
+  <title id="title">Basic and derived logic gate symbols</title>
+  <desc id="desc">AND, OR, NOT, NAND, NOR and XOR gates with their Boolean expressions. A small circle at an output means inversion.</desc>
+  <rect x="0" y="0" width="760" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#0f172a" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- AND -->
+    <g transform="translate(30,25)">
+      <path d="M0 25 H15 M0 55 H15 M15 10 H45 A30 30 0 0 1 45 70 H15 Z M75 40 H105" fill="none"/>
+      <text x="1" y="20" stroke="none">A</text><text x="1" y="70" stroke="none">B</text>
+      <text x="52" y="100" text-anchor="middle" font-weight="700" stroke="none">AND</text>
+      <text x="52" y="118" text-anchor="middle" font-size="12" stroke="none">Y = A·B</text>
+    </g>
+    <!-- OR -->
+    <g transform="translate(280,25)">
+      <path d="M0 25 H15 M0 55 H15 M15 10 Q35 40 15 70 Q45 70 75 40 Q45 10 15 10 Z M75 40 H105" fill="none"/>
+      <text x="1" y="20" stroke="none">A</text><text x="1" y="70" stroke="none">B</text>
+      <text x="52" y="100" text-anchor="middle" font-weight="700" stroke="none">OR</text>
+      <text x="52" y="118" text-anchor="middle" font-size="12" stroke="none">Y = A+B</text>
+    </g>
+    <!-- NOT -->
+    <g transform="translate(530,25)">
+      <path d="M0 40 H15 M15 10 L15 70 L60 40 Z M70 40 H105" fill="none"/>
+      <circle cx="65" cy="40" r="5" fill="#f8fafc"/>
+      <text x="1" y="20" stroke="none">A</text>
+      <text x="52" y="100" text-anchor="middle" font-weight="700" stroke="none">NOT</text>
+      <text x="52" y="118" text-anchor="middle" font-size="12" stroke="none">Y = A′</text>
+    </g>
+    <!-- NAND -->
+    <g transform="translate(30,180)">
+      <path d="M0 25 H15 M0 55 H15 M15 10 H45 A30 30 0 0 1 45 70 H15 Z M85 40 H105" fill="none"/>
+      <circle cx="80" cy="40" r="5" fill="#f8fafc"/>
+      <text x="1" y="20" stroke="none">A</text><text x="1" y="70" stroke="none">B</text>
+      <text x="52" y="100" text-anchor="middle" font-weight="700" stroke="none">NAND</text>
+      <text x="52" y="118" text-anchor="middle" font-size="12" stroke="none">Y = (A·B)′</text>
+    </g>
+    <!-- NOR -->
+    <g transform="translate(280,180)">
+      <path d="M0 25 H15 M0 55 H15 M15 10 Q35 40 15 70 Q45 70 75 40 Q45 10 15 10 Z M85 40 H105" fill="none"/>
+      <circle cx="80" cy="40" r="5" fill="#f8fafc"/>
+      <text x="1" y="20" stroke="none">A</text><text x="1" y="70" stroke="none">B</text>
+      <text x="52" y="100" text-anchor="middle" font-weight="700" stroke="none">NOR</text>
+      <text x="52" y="118" text-anchor="middle" font-size="12" stroke="none">Y = (A+B)′</text>
+    </g>
+    <!-- XOR -->
+    <g transform="translate(530,180)">
+      <path d="M0 25 H15 M0 55 H15 M7 10 Q27 40 7 70 M15 10 Q35 40 15 70 Q45 70 75 40 Q45 10 15 10 Z M75 40 H105" fill="none"/>
+      <text x="1" y="20" stroke="none">A</text><text x="1" y="70" stroke="none">B</text>
+      <text x="52" y="100" text-anchor="middle" font-weight="700" stroke="none">XOR</text>
+      <text x="52" y="118" text-anchor="middle" font-size="12" stroke="none">Y = A⊕B</text>
+    </g>
+  </g>
+</svg>

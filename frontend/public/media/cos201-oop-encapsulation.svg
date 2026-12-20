@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Java Encapsulation and Object Memory</title>
+  <desc id="desc">Diagram showing a reference variable on the stack pointing to an object on the heap whose private fields are protected behind public getter and setter methods.</desc>
+  <rect width="760" height="300" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+
+  <!-- Stack -->
+  <g transform="translate(36, 38)">
+    <rect width="190" height="224" rx="12" fill="#0b1d36" stroke="#1d3d66"/>
+    <text x="16" y="28" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">STACK (Reference)</text>
+    <rect x="20" y="64" width="150" height="72" rx="10" fill="#102a4d" stroke="#2ba9ff" stroke-width="2"/>
+    <text x="34" y="90" fill="#a9bdd4" font-family="monospace" font-size="12">Student s1</text>
+    <text x="34" y="116" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">@0x4A2F →</text>
+    <text x="16" y="182" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="11">Holds the memory address,</text>
+    <text x="16" y="200" fill="#a9bdd4" font-family="system-ui, sans-serif" font-size="11">not the object itself.</text>
+  </g>
+
+  <!-- Arrow Stack to Heap -->
+  <line x1="226" y1="138" x2="296" y2="138" stroke="#34d399" stroke-width="3"/>
+  <polygon points="296,131 310,138 296,145" fill="#34d399"/>
+
+  <!-- Heap Object Capsule -->
+  <g transform="translate(314, 28)">
+    <rect width="410" height="244" rx="16" fill="#0b1d36" stroke="#2ba9ff" stroke-width="2"/>
+    <text x="20" y="28" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">HEAP OBJECT (@0x4A2F) — ENCAPSULATED CAPSULE</text>
+
+    <!-- Private core -->
+    <rect x="24" y="48" width="206" height="148" rx="12" fill="#15233a" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="38" y="72" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700">PRIVATE DATA (Hidden)</text>
+    <text x="38" y="102" fill="#eaf3ff" font-family="monospace" font-size="12">- name = "Amina"</text>
+    <text x="38" y="128" fill="#eaf3ff" font-family="monospace" font-size="12">- score = 84</text>
+    <text x="38" y="166" fill="#fda4af" font-family="system-ui, sans-serif" font-size="11">s1.score = -50 ✗ blocked</text>
+
+    <!-- Public boundary -->
+    <rect x="246" y="48" width="144" height="148" rx="12" fill="#102a4d" stroke="#34d399" stroke-width="2"/>
+    <text x="260" y="72" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">PUBLIC API</text>
+    <text x="260" y="102" fill="#eaf3ff" font-family="monospace" font-size="12">+ getScore()</text>
+    <text x="260" y="130" fill="#eaf3ff" font-family="monospace" font-size="12">+ setScore(v)</text>
+    <text x="260" y="158" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="11">validates 0 ≤ v ≤ 100</text>
+
+    <text x="205" y="224" text-anchor="middle" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="12">Encapsulation = private state + validated public methods</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+# Euno Frontend - Railway Static Site Configuration
+# https://docs.railway.com/guides/deploying-static-sites
+
+[build]
+# Build command for React + Vite
+builder = "nixpacks"
+buildCommand = "npm ci && npm run build"
+
+# Output directory (Vite default)
+[deploy]
+staticDir = "dist"
+
+# Health check (optional - static sites don't really need it)
+healthcheckPath = "/"
+healthcheckTimeout = 30
+
+# SPA fallback - serve index.html for all routes (React Router)
+# Railway static sites support this via _redirects or _headers
+# We'll use a public/_redirects file instead (created below)
+
+[environments.production]
+# Euno connects directly to Appwrite — set these in the Railway dashboard.
+# variables = { VITE_APPWRITE_ENDPOINT = "https://fra.cloud.appwrite.io/v1", VITE_APPWRITE_PROJECT_ID = "your-project-id", VITE_APPWRITE_DATABASE_ID = "euno" }

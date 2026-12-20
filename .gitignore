@@ -1,159 +1,93 @@
-# StudyFlow - Git Ignore
+# Euno - Git Ignore
 # ========================
 
 # ------------------------------------------------------------
-# Python / Django
+# Dependencies and build output
+# ------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+frontend/release/
+
+# ------------------------------------------------------------
+# Environment / secrets
+# Keep the public Appwrite example and production config tracked;
+# never commit a real local .env.
+# ------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.production
+
+# ------------------------------------------------------------
+# Python (content tooling / generation scripts)
 # ------------------------------------------------------------
 __pycache__/
 *.py[cod]
-*$py.class
 *.so
 .Python
 venv/
+.venv/
 env/
-.env
-.venv
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
-.hypothesis/
 .pytest_cache/
 .mypy_cache/
-.dmypy.json
-dmypy.json
+.coverage
+.coverage.*
+htmlcov/
 *.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-media/
-staticfiles/
-static/
 
 # ------------------------------------------------------------
-# Django specific
+# Test and browser-automation artifacts
 # ------------------------------------------------------------
-*.pot
-*.pyc
-*.pyo
-*.pyd
+.playwright-mcp/
+test-results/
+playwright-report/
 
 # ------------------------------------------------------------
-# Node.js / Frontend
-# ------------------------------------------------------------
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-dist/
-build/
-*.local
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.tsbuildinfo
-
-# ------------------------------------------------------------
-# IDE / Editors
+# Editors and OS
 # ------------------------------------------------------------
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json.example
 .idea/
 *.swp
 *.swo
 *~
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# ------------------------------------------------------------
-# OS
-# ------------------------------------------------------------
 .DS_Store
-.DS_Store?
 ._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
+ehthumbs.db
 
 # ------------------------------------------------------------
-# Docker
+# Archives and installers
 # ------------------------------------------------------------
-.dockerignore
-docker-compose.override.yml
-docker-compose.prod.yml
+*.zip
+*.tar.gz
+*.exe
+*.msi
+*.dmg
 
 # ------------------------------------------------------------
-# Railway / Deployment
+# Scratch files and screenshots
 # ------------------------------------------------------------
-railway.toml
+Screenshot *.png
+screenshots/
+backups/
+scratch/
+tmp/
+temp/
 
 # ------------------------------------------------------------
-# Project specific
+# Binary assets are not source code by default.
+# Exceptions below are assets the app ships and must be tracked.
 # ------------------------------------------------------------
-# Local database
-backend/db.sqlite3
-
-# Backup / temp scripts
-backend/reset_*.py
-backend/check_*.py
-backend/test_*.py
-backend/_validate_*.mjs
-backend/_extract_*.mjs
-backend/_inspect_*.py
-
-# Content source files (large, not needed in repo)
-backend/_content/*.md
-backend/_content/*.json
-!backend/_content/courses.json
-!backend/_content/glossary.json
-
-# PDFs and images in root
-*.pdf
+*.png
 *.jpg
 *.jpeg
-*.png
 *.gif
 *.webp
-IMG-*.jpg
-
-# Temporary folders
-UI/
-backups/
-notes/
-
-# Logs
-logs/
-*.log
-
-# ------------------------------------------------------------
-# Testing
-# ------------------------------------------------------------
-.coverage
-htmlcov/
-.tox/
-.nyc_output/
-coverage/
-*.lcov
-
-# ------------------------------------------------------------
-# Misc
-# ------------------------------------------------------------
-*.backup
-*.bak
-*.orig
-*.rej
+*.pdf
+!frontend/public/web-icons/*.png
+!frontend/public/media/**

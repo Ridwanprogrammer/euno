@@ -1,275 +1,124 @@
 # Euno - Adaptive Learning Platform
 
-A modern, AI-powered study platform built with **React + TypeScript** (frontend) and **Django + DRF** (backend) with **PostgreSQL** database.
+Euno is a focused study workspace for FUGUS 200-level Computer Science courses: structured notes, guided learning flows, a searchable glossary, progress tracking, and an AI tutor. It runs in the browser or as a Windows desktop app.
 
-## 🏗️ Architecture
+> **Note:** Euno no longer has a Django/PostgreSQL backend. Auth, data, files and AI all run on **Appwrite**. See [frontend/APPWRITE_SETUP.md](frontend/APPWRITE_SETUP.md) for the full backend setup.
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| UI | React 19, Vite 8, React Router 7 (JSX) |
+| Styling | Tailwind CSS v4, custom theme tokens (dark/light), Sass |
+| State / data | Zustand, TanStack Query, Appwrite SDK |
+| Content | react-markdown, KaTeX, Mermaid |
+| Backend | Appwrite - Auth, Database, Storage, Functions |
+| AI tutor | `euno-ai-tutor` Appwrite Function calling the NVIDIA API (key stored as a function secret) |
+| Desktop | Electron 45 + electron-builder (Windows NSIS and portable `.exe`) |
+| Hosting | Netlify - see [frontend/netlify.toml](frontend/netlify.toml) |
+
+## Repository layout
 
 ```
-React-studyflow/
-├── backend/                 # Django REST API
-│   ├── config/             # Django settings & config
-│   ├── core/               # User authentication & profiles
-│   ├── courses/            # Courses, topics, glossary
-│   ├── chat/               # AI chat sessions & messages
-│   ├── glossary/           # Glossary-specific endpoints
-│   ├── manage.py
-│   ├── requirements.txt
-│   └── .env.example
-├── frontend/               # React + TypeScript + Vite
+Euno/
+├── frontend/               # React + Vite app (the product)
 │   ├── src/
-│   │   ├── components/     # Reusable UI components
-│   │   ├── pages/          # Page components
-│   │   ├── stores/         # Zustand state management
-│   │   ├── lib/            # API client & utilities
-│   │   ├── types/          # TypeScript types
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── tailwind.config.js
-├── docker-compose.yml      # PostgreSQL + pgAdmin
-└── init-db/                # Database initialization scripts
+│   │   ├── components/     # Shared UI, layout and marketing shells
+│   │   ├── pages/          # Dashboard, Courses, Topic, Learn, Chat, Glossary, ...
+│   │   ├── lib/            # Appwrite service, data helpers, learning flows
+│   │   ├── stores/         # Zustand auth store
+│   │   ├── theme/          # Design tokens and theme styles
+│   │   └── config/         # Institution branding and feature flags
+│   ├── electron/           # Desktop shell (main + preload)
+│   ├── functions/          # Appwrite Function: euno-ai-tutor
+│   ├── public/             # Icons, fonts, locally hosted media, PWA manifest
+│   └── .env.example        # Appwrite environment variables
+├── content/
+│   ├── flows/              # Guided-learning scripts and payloads
+│   └── media/              # Media manifest
+├── init-db/                # Legacy SQL from the pre-Appwrite stack
+├── generate_courses_json.py # Regenerates the course JSON used for seeding
+├── ATTRIBUTION.md          # Third-party asset credits
+└── TODO.md                 # UI work log
 ```
 
-## ✨ Features
+## Features
 
-### 🎓 Learning Features
-- **Course Management** - Structured courses with topics and learning guides
-- **Topic Reading** - Rich markdown content with KaTeX math rendering
-- **Global Glossary** - Searchable, categorized terms with formal definitions
-- **Progress Tracking** - Per-topic completion, bookmarks, personal notes
-- **AI Tutor Chat** - Scaffolded learning with NVIDIA API (Gemma/Llama)
+- **Courses and topics** - 4 disciplines, 4 courses, 42 seeded topics with Markdown notes, math (KaTeX) and diagrams (Mermaid)
+- **Guided learning flows** - step-by-step lessons with concept state and misconception tracking (currently MTH201 topics)
+- **Glossary** - 26 searchable, categorized terms with formal definitions and worked examples
+- **Progress** - per-topic completion, bookmarks, personal notes and a progress overview
+- **AI tutor** - course-aware chat sessions, streaming-style responses and export, backed by an Appwrite Function
+- **Accounts** - email/password sign-up with verification, password recovery, profile settings and protected routes
+- **Calendar** - semester events on their real dates
+- **Themes and PWA** - dark/light themes, responsive layout, installable manifest and app icons
+- **Desktop** - the same app packaged as a Windows app via Electron
 
-### 🔐 Authentication
-- JWT-based auth with access/refresh tokens
-- User registration & login
-- Profile management with preferences
-- Protected routes
+## Quick start
 
-### 🎨 UI/UX
-- Dark theme with brand colors (cyan/lime/blue)
-- Responsive design (mobile-first)
-- Tailwind CSS + custom design system
-- Smooth animations & transitions
-- Accessible (ARIA, focus management)
+Prerequisites: **Node.js 20.19+** (or 22+) and npm. No local database is needed.
 
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- PostgreSQL 16+ (or Docker)
-
-### 1. Start Database
 ```bash
-docker-compose up -d postgres
-# Optional: pgAdmin at http://localhost:5050
-```
-
-### 2. Backend Setup
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-# Configure environment
-cp .env.example .env
-# Edit .env with your NVIDIA_API_KEY and database settings
-
-# Run migrations
-python manage.py migrate
-python manage.py createsuperuser  # Optional admin user
-
-# Start server
-python manage.py runserver 8000
-```
-
-### 3. Frontend Setup
-```bash
-cd frontend
+git clone https://github.com/Ridwanprogrammer/euno.git
+cd euno/frontend
 npm install
-npm run dev
-# Opens at http://localhost:5173
+cp .env.example .env       # Appwrite values are in .env.example
+npm run dev                # http://localhost:5173
 ```
 
-## 📡 API Endpoints
+The app talks directly to the hosted Appwrite project, so it works without a backend process. You can use the committed example values for the public Appwrite project, but a real `.env` is never committed.
 
-### Authentication
-```
-POST   /api/auth/token/           # Login (get JWT)
-POST   /api/auth/token/refresh/   # Refresh access token
-POST   /api/auth/token/verify/    # Verify token
-POST   /api/users/register/       # Register new user
-GET    /api/users/me/             # Current user profile
-PATCH  /api/users/me/             # Update profile
-POST   /api/users/change_password/
-```
+### Environment variables
 
-### Courses
-```
-GET    /api/courses/                    # List courses (with filters)
-GET    /api/courses/{id}/               # Course detail with topics
-GET    /api/courses/{id}/topics/        # Course topics
-GET    /api/courses/topics/{id}/        # Topic detail
-GET    /api/courses/progress/summary/   # User progress summary
-POST   /api/courses/progress/{id}/bookmark/
-POST   /api/courses/progress/{id}/complete/
-```
+| Variable | Purpose |
+|---|---|
+| `VITE_APPWRITE_ENDPOINT` | Appwrite API endpoint (`https://fra.cloud.appwrite.io/v1`) |
+| `VITE_APPWRITE_PROJECT_ID` | Appwrite project ID |
+| `VITE_APPWRITE_DATABASE_ID` | Database ID (`euno`) |
+| `VITE_APPWRITE_BUCKET_ID` | Storage bucket (`euno-files`) |
+| `VITE_APPWRITE_AI_FUNCTION_ID` | AI tutor function (`euno-ai-tutor`) |
 
-### Glossary
-```
-GET    /api/glossary/               # List terms (search, filter)
-GET    /api/glossary/{id}/          # Term detail
-POST   /api/glossary/{id}/bookmark/
-GET    /api/glossary/categories/
-GET    /api/glossary/disciplines/
-GET    /api/glossary/alphabet/
-GET    /api/glossary/random/
-```
+The NVIDIA API key is **not** a frontend variable - it lives in the function's secret variables in Appwrite.
 
-### Chat
-```
-GET    /api/chat/sessions/              # List sessions
-POST   /api/chat/sessions/              # Create session
-GET    /api/chat/sessions/{id}/         # Session with messages
-POST   /api/chat/sessions/{id}/messages/  # Send message
-POST   /api/chat/sessions/{id}/export/    # Export (md/json/txt)
-GET    /api/chat/sessions/stats/        # Chat statistics
-```
+### Appwrite backend
 
-## 🔧 Configuration
+The `euno` project has 10 collections: `users`, `disciplines`, `courses`, `topics`, `progress`, `learning_sessions`, `glossary`, `chat_sessions`, `messages`, `ai_usage_logs`. Catalog collections are publicly readable; user collections use document-level permissions. Full collection schemas, indexes, permissions and deployment history are in [frontend/APPWRITE_SETUP.md](frontend/APPWRITE_SETUP.md).
 
-### Backend (.env)
-```env
-# Django
-DJANGO_SECRET_KEY=your-secret-key
-DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1
+## Commands
 
-# Database
-POSTGRES_DB=studyflow
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
+Run these from `frontend/`:
 
-# NVIDIA API (Required for AI chat)
-NVIDIA_API_KEY=your-nvidia-api-key
-NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
-NVIDIA_MODEL_NAME=google/gemma-4-31b-it
-NVIDIA_MODEL_FALLBACKS=meta/llama-3.1-8b-instruct
+| Command | Description |
+|---|---|
+| `npm run dev` | Vite dev server on port 5173 |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Oxlint |
+| `npm run electron:dev` | Electron + Vite with hot reload |
+| `npm run electron:build:dir` | Unpacked Windows app in `release/desktop/` |
+| `npm run electron:build` | Windows installer + portable `.exe` |
 
-# CORS
-CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-```
+See [frontend/DESKTOP.md](frontend/DESKTOP.md) for desktop details, including the `euno://app` origin that must be allowed in Appwrite.
 
-### Frontend (.env)
-```env
-VITE_API_URL=http://localhost:8000/api
-```
+## Deployment
 
-## 🧪 Development
+- **Web:** Netlify uses `frontend/netlify.toml` - build `npm ci && npm run build`, publish `dist`, with `base = "frontend"`. Set the `VITE_APPWRITE_*` variables in the Netlify dashboard and add the deployed domain as an Appwrite web platform.
+- **Desktop:** `npm run electron:build` produces the Windows installer and portable executable in `frontend/release/desktop/`.
+- **AI:** the `euno-ai-tutor` function is deployed in Appwrite; its model and secret are configured in the console.
 
-### Backend Commands
-```bash
-# Create migrations
-python manage.py makemigrations
+## Contributing
 
-# Apply migrations
-python manage.py migrate
+1. Fork the repository and create a feature branch.
+2. Make your change and run `npm run lint` and `npm run build` in `frontend/`.
+3. Commit and push the branch, then open a pull request.
 
-# Create superuser
-python manage.py createsuperuser
+## License
 
-# Run tests
-python manage.py test
+MIT, as stated in the original project documentation. No `LICENSE` file is checked in yet.
 
-# Shell with models
-python manage.py shell_plus
+## Acknowledgments
 
-# Check for issues
-python manage.py check
-```
-
-### Frontend Commands
-```bash
-# Development server
-npm run dev
-
-# Type check
-npm run typecheck
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## 📦 Deployment
-
-### Backend (Production)
-```bash
-# Install production dependencies
-pip install gunicorn whitenoise
-
-# Configure production settings
-DJANGO_SETTINGS_MODULE=config.settings.production
-
-# Collect static files
-python manage.py collectstatic
-
-# Run with Gunicorn
-gunicorn config.wsgi:application --bind 0.0.0.0:8000
-```
-
-### Frontend (Production)
-```bash
-npm run build
-# Deploy dist/ folder to your hosting (Vercel, Netlify, etc.)
-```
-
-### Docker (Optional)
-```bash
-# Build images
-docker-compose -f docker-compose.yml -f docker-compose.prod.yml build
-
-# Run
-docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
-```
-
-## 🗂️ Project Structure Details
-
-### Backend Models
-- **User** - Custom user with profile, preferences
-- **Course** - Code, title, discipline, topics
-- **Topic** - Notes, learning guide, progress tracking
-- **GlossaryTerm** - Definitions, formal math, examples, relationships
-- **ChatSession** - Course/topic context, messages
-- **ChatMessage** - Role, content, attachments, AI metadata
-
-### Frontend State
-- **authStore** - User, tokens, auth actions (persisted)
-- **React Query** - Server state caching & synchronization
-- **Local state** - UI interactions (modals, forms, etc.)
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
-
-## 📄 License
-
-MIT License - feel free to use for learning or production!
-
-## 🙏 Acknowledgments
-
-- **NVIDIA API** for AI model access
-- **Django REST Framework** for excellent API tooling
-- **React + Vite** for fast development experience
-- **Tailwind CSS** for utility-first styling
-- **KaTeX** for beautiful math rendering
+- NVIDIA API for model access
+- Appwrite for auth, data, storage and functions
+- Django REST Framework and PostgreSQL powered the earlier version of this project
+- React, Vite, Tailwind CSS, KaTeX and Mermaid

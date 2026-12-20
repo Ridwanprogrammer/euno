@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+  <title id="title">1D and 2D Array Memory Layout</title>
+  <desc id="desc">Contiguous boxes for a 5-element 1D array indexed 0 through 4 alongside a 2D array grid indexed by row and column.</desc>
+  <rect width="760" height="280" rx="16" fill="#081629" stroke="#1e3a5f" stroke-width="1.5"/>
+
+  <!-- 1D Array -->
+  <g transform="translate(36, 30)">
+    <text x="0" y="16" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1D ARRAY: int[] scores = {72, 85, 91, 64, 88}; (length = 5)</text>
+    <g transform="translate(0, 34)">
+      <rect x="0" y="0" width="66" height="52" fill="#102a4d" stroke="#2ba9ff" stroke-width="2"/>
+      <rect x="66" y="0" width="66" height="52" fill="#102a4d" stroke="#2ba9ff" stroke-width="2"/>
+      <rect x="132" y="0" width="66" height="52" fill="#0f2f2b" stroke="#34d399" stroke-width="2.2"/>
+      <rect x="198" y="0" width="66" height="52" fill="#102a4d" stroke="#2ba9ff" stroke-width="2"/>
+      <rect x="264" y="0" width="66" height="52" fill="#102a4d" stroke="#2ba9ff" stroke-width="2"/>
+      <g font-family="monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#eaf3ff">
+        <text x="33" y="32">72</text><text x="99" y="32">85</text><text x="165" y="32" fill="#34d399">91</text><text x="231" y="32">64</text><text x="297" y="32">88</text>
+      </g>
+      <g font-family="monospace" font-size="12" text-anchor="middle" fill="#a9bdd4">
+        <text x="33" y="72">[0]</text><text x="99" y="72">[1]</text><text x="165" y="72" fill="#34d399">[2]</text><text x="231" y="72">[3]</text><text x="297" y="72">[4]</text>
+      </g>
+      <text x="0" y="102" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Valid indices: 0 to length - 1 (scores[5] throws ArrayIndexOutOfBoundsException!)</text>
+    </g>
+  </g>
+
+  <!-- 2D Array -->
+  <g transform="translate(410, 30)">
+    <text x="0" y="16" fill="#8bd4ff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2D ARRAY: grid[row][col] (3 × 3)</text>
+    <g transform="translate(40, 44)">
+      <text x="35" y="-6" text-anchor="middle" fill="#a9bdd4" font-family="monospace" font-size="11">col 0</text>
+      <text x="105" y="-6" text-anchor="middle" fill="#a9bdd4" font-family="monospace" font-size="11">col 1</text>
+      <text x="175" y="-6" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="11">col 2</text>
+      <text x="-8" y="28" text-anchor="end" fill="#a9bdd4" font-family="monospace" font-size="11">row 0</text>
+      <text x="-8" y="72" text-anchor="end" fill="#34d399" font-family="monospace" font-size="11">row 1</text>
+      <text x="-8" y="116" text-anchor="end" fill="#a9bdd4" font-family="monospace" font-size="11">row 2</text>
+
+      <rect x="0" y="4" width="210" height="132" rx="8" fill="#0b1d36" stroke="#2ba9ff" stroke-width="1.5"/>
+      <line x1="70" y1="4" x2="70" y2="136" stroke="#1e3a5f"/>
+      <line x1="140" y1="4" x2="140" y2="136" stroke="#1e3a5f"/>
+      <line x1="0" y1="48" x2="210" y2="48" stroke="#1e3a5f"/>
+      <line x1="0" y1="92" x2="210" y2="92" stroke="#1e3a5f"/>
+
+      <!-- Highlight cell [1][2] -->
+      <rect x="142" y="50" width="66" height="40" rx="6" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
+      <text x="175" y="75" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">[1][2]</text>
+    </g>
+    <text x="0" y="210" fill="#eaf3ff" font-family="system-ui, sans-serif" font-size="11">First bracket = row, second bracket = column</text>
+  </g>
+</svg>
