@@ -15,9 +15,6 @@ import './theme/media.css'
 import './theme/loading.css'
 import './theme/light.css'
 import 'katex/dist/katex.min.css'
-import { initializeThemePreference } from './theme/themePreference'
-
-initializeThemePreference()
 
 const queryClient = new QueryClient({
   defaultOptions: {

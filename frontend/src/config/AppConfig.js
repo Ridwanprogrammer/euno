@@ -28,7 +28,7 @@ export const APP_CONFIG = {
 
   // UI preferences
   ui: {
-    defaultTheme: 'dark',
+    defaultTheme: 'light',
     animationsEnabled: true,
     compactMode: false,
   },

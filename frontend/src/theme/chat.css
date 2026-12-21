@@ -1197,7 +1197,7 @@
 
 /* ─── Light theme ───────────────────────────────────────── */
 
-:root[data-theme='light'] .sf-chat-page {
+:root .sf-chat-page {
   --sf-ink: var(--sf-paper);
   --sf-text: var(--sf-light-text);
   --sf-text-2: var(--sf-light-text-2);
@@ -1219,72 +1219,72 @@
   color: var(--sf-light-text);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-sidebar {
+:root .sf-chat-page .sf-chat-sidebar {
   border-color: var(--sf-light-line);
   background: var(--sf-light-surface);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-brand { color: var(--sf-light-text); }
+:root .sf-chat-page .sf-chat-brand { color: var(--sf-light-text); }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-stage {
+:root .sf-chat-page .sf-chat-stage {
   background: var(--sf-paper);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-header {
+:root .sf-chat-page .sf-chat-header {
   border-color: var(--sf-light-line);
   background: var(--sf-light-surface);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-input-dock {
+:root .sf-chat-page .sf-chat-input-dock {
   border-color: var(--sf-light-line);
   background: var(--sf-paper);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-capsule {
+:root .sf-chat-page .sf-chat-capsule {
   border-color: var(--sf-light-line-strong);
   background: var(--sf-light-surface);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-msg-assistant .sf-msg-bubble {
+:root .sf-chat-page .sf-msg-assistant .sf-msg-bubble {
   border-color: var(--sf-light-line);
   background: var(--sf-light-surface-2);
   color: var(--sf-light-text-2);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-msg-user .sf-msg-bubble {
+:root .sf-chat-page .sf-msg-user .sf-msg-bubble {
   border-color: var(--sf-light-accent);
   background: color-mix(in srgb, var(--sf-light-accent) 12%, var(--sf-light-surface));
   color: var(--sf-light-text);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-suggestion-card {
+:root .sf-chat-page .sf-suggestion-card {
   border-color: var(--sf-light-line);
   background: var(--sf-light-surface);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-suggestion-card:hover:not(:disabled) {
+:root .sf-chat-page .sf-suggestion-card:hover:not(:disabled) {
   border-color: var(--sf-light-accent);
   background: color-mix(in srgb, var(--sf-light-accent) 8%, white);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-quick-tools {
+:root .sf-chat-page .sf-quick-tools {
   border-color: var(--sf-light-line);
   background: var(--sf-light-surface-3);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-quick-tool {
+:root .sf-chat-page .sf-chat-quick-tool {
   border-color: var(--sf-light-line);
   background: transparent;
   color: var(--sf-light-text-2);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-chat-quick-tool:hover {
+:root .sf-chat-page .sf-chat-quick-tool:hover {
   border-color: var(--sf-light-accent);
   background: color-mix(in srgb, var(--sf-light-accent) 8%, white);
   color: var(--sf-light-text);
 }
 
-:root[data-theme='light'] .sf-chat-page .sf-toast {
+:root .sf-chat-page .sf-toast {
   border-color: var(--sf-light-line-strong);
   background: var(--sf-light-surface-3);
   color: var(--sf-light-text);

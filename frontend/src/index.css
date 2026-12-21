@@ -145,8 +145,8 @@
     radial-gradient(circle at bottom left, rgba(16, 75, 171, 0.08), transparent 42%);
 }
 
-/* Light mode - derived from dark */
-.light {
+/* Light canvas - the only theme */
+:root {
   --bg: #e8f0f3;
   --bg-800: #dce7ec;
   --bg-700: #cbd9df;

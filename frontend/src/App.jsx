@@ -67,8 +67,11 @@ function HomeRoute() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 bg-gradient-brand bg-fixed">
-        <Loader2 size={48} className="animate-spin text-cyan-400" aria-hidden="true" />
+      <div
+        className="min-h-screen flex items-center justify-center"
+        style={{ background: 'var(--sf-paper)', color: 'var(--sf-light-text)' }}
+      >
+        <Loader2 size={48} className="animate-spin" style={{ color: 'var(--sf-blue)' }} aria-hidden="true" />
       </div>
     )
   }

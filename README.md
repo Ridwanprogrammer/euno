@@ -9,7 +9,7 @@ Euno is a focused study workspace for FUGUS 200-level Computer Science courses: 
 | Layer | Technology |
 |---|---|
 | UI | React 19, Vite 8, React Router 7 (JSX) |
-| Styling | Tailwind CSS v4, custom theme tokens (dark/light), Sass |
+| Styling | Tailwind CSS v4, custom design tokens (light canvas + navy accents), Sass |
 | State / data | Zustand, TanStack Query, Appwrite SDK |
 | Content | react-markdown, KaTeX, Mermaid |
 | Backend | Appwrite - Auth, Database, Storage, Functions |
@@ -51,7 +51,7 @@ Euno/
 - **AI tutor** - course-aware chat sessions, streaming-style responses and export, backed by an Appwrite Function
 - **Accounts** - email/password sign-up with verification, password recovery, profile settings and protected routes
 - **Calendar** - semester events on their real dates
-- **Themes and PWA** - dark/light themes, responsive layout, installable manifest and app icons
+- **PWA** - light-only interface with navy accents, responsive layout, installable manifest and app icons
 - **Desktop** - the same app packaged as a Windows app via Electron
 
 ## Quick start

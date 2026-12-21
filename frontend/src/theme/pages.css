@@ -132,9 +132,6 @@
 .sf-settings-group { padding: var(--sf-space-5); margin-bottom: var(--sf-space-4); border: 1px solid var(--sf-line); border-radius: var(--sf-radius-lg); background: var(--sf-surface); }
 .sf-settings-group h2 { margin: 0; font-size: 1rem; font-weight: 700; }
 .sf-settings-group > p { margin: 0.35rem 0 1.1rem; color: var(--sf-text-3); font-size: 0.82rem; }
-.sf-theme-options { display: flex; gap: 0.6rem; }
-.sf-theme-options button { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.45rem 1rem; border: 1px solid var(--sf-line-strong); border-radius: var(--sf-radius-md); background: transparent; color: var(--sf-text-2); cursor: pointer; font: inherit; font-size: 0.82rem; }
-.sf-theme-options button.is-active { border-color: var(--sf-cyan); background: var(--sf-cyan-12); color: var(--sf-text); font-weight: 600; }
 .sf-toggle-row { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.85rem; }
 .sf-toggle-row input { position: absolute; opacity: 0; }
 .sf-switch { position: relative; width: 40px; height: 22px; margin-left: auto; border-radius: var(--sf-radius-pill); background: var(--sf-line-strong); transition: background var(--sf-t-fast) var(--sf-ease); }

@@ -134,7 +134,7 @@
   100% { background-position: -200% 0; }
 }
 
-:root[data-theme='light'] .sf-load-shimmer {
+:root .sf-load-shimmer {
   background: linear-gradient(90deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.10), rgba(15, 23, 42, 0.05));
 }
 

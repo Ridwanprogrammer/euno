@@ -28,23 +28,12 @@ function loadMermaid() {
   return mermaidPromise
 }
 
-function currentTheme() {
-  return 'default'
-}
-
 /** Renders a ```mermaid fenced block as an inline SVG. */
 export function MermaidDiagram({ code, caption, label = 'Diagram', title }) {
   const rawId = useId()
   const id = `sf-mermaid-${rawId.replace(/[^a-zA-Z0-9-]/g, '')}`
   const [rendered, setRendered] = useState(null)
-  const [theme, setTheme] = useState(() => currentTheme())
-  const renderIsCurrent = rendered?.id === id && rendered?.code === code && rendered?.theme === theme
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => setTheme(currentTheme()))
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] })
-    return () => observer.disconnect()
-  }, [])
+  const renderIsCurrent = rendered?.id === id && rendered?.code === code
 
   useEffect(() => {
     let cancelled = false
@@ -53,21 +42,21 @@ export function MermaidDiagram({ code, caption, label = 'Diagram', title }) {
       .then((mermaid) => {
         mermaid.initialize({
           startOnLoad: false,
-          theme,
+          theme: 'default',
           securityLevel: 'strict',
           themeVariables: { fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif' },
         })
         return mermaid.render(id, code)
       })
       .then((result) => {
-        if (!cancelled) setRendered({ id, code, theme, svg: result.svg, error: '' })
+        if (!cancelled) setRendered({ id, code, svg: result.svg, error: '' })
       })
       .catch((err) => {
-        if (!cancelled) setRendered({ id, code, theme, svg: '', error: err?.message || 'This diagram could not be drawn.' })
+        if (!cancelled) setRendered({ id, code, svg: '', error: err?.message || 'This diagram could not be drawn.' })
       })
 
     return () => { cancelled = true }
-  }, [code, id, theme])
+  }, [code, id])
 
   if (renderIsCurrent && rendered.error) {
     return (

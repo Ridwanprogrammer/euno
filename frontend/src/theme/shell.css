@@ -229,7 +229,7 @@
   backdrop-filter: blur(18px);
 }
 
-:root[data-theme='light'] .sf-topbar {
+:root .sf-topbar {
   background: var(--sf-paper-90);
 }
 
