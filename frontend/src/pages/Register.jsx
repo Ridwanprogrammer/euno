@@ -187,9 +187,6 @@ export function Register() {
             >
               Create Account
             </Button>
-            <p className="text-xs text-slate-500 text-center">
-              We'll email you a verification link. Password reset is available from the sign-in page.
-            </p>
           </form>
 
           <p className="mt-6 text-center text-slate-400 text-sm">

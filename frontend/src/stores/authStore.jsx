@@ -107,7 +107,28 @@ export function AuthProvider({ children }) {
       return result
     }
 
-    await signIn(email.trim(), password)
+    const cleanEmail = email.trim()
+    try {
+      await signIn(cleanEmail, password)
+    } catch (error) {
+      const isActiveSessionConflict = error?.message
+        ?.toLowerCase()
+        .includes('creation of a session is prohibited when a session is active')
+      if (!isActiveSessionConflict) throw error
+
+      let activeAccount
+      try {
+        activeAccount = await getSessionUser()
+      } catch {
+        throw error
+      }
+
+      if (activeAccount.email?.toLowerCase() !== cleanEmail.toLowerCase()) throw error
+      const activeUser = await fetchUser()
+      if (activeUser) return activeUser
+      throw error
+    }
+
     const result = await fetchUser()
     return result
   }
@@ -149,7 +170,10 @@ export function AuthProvider({ children }) {
       // Non-fatal: the user can request it again from the login page.
     }
 
-    return fetchUser()
+    await signOut()
+    setUser(null)
+    setIsAuthenticated(false)
+    return account
   }
 
   const logout = async () => {

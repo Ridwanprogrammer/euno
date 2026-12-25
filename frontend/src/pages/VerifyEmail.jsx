@@ -73,8 +73,11 @@ export function VerifyEmail() {
                 <CheckCircle size={22} className="mx-auto mb-2" aria-hidden="true" />
                 Your email is verified. You're all set!
               </div>
-              <NavLink to="/dashboard" className="block w-full py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold">
-                Go to dashboard
+              <NavLink
+                to={user ? '/dashboard' : '/login'}
+                className="block w-full py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold"
+              >
+                {user ? 'Go to dashboard' : 'Sign in'}
               </NavLink>
             </div>
           )}

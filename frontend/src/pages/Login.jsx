@@ -82,7 +82,6 @@ export function Login() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
               <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-rose-400 text-sm flex items-center gap-2">
-                <Lock size={16} aria-hidden="true" />
                 {error}
               </div>
             )}
