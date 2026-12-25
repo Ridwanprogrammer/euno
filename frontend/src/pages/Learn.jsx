@@ -157,7 +157,6 @@ export function Learn() {
         <>
           {showFoundation && flow.foundation && session.responses.length === 0 && !session.is_completed ? (
             <>
-              <LessonPath flow={flow} showFoundation />
               <FoundationIntro
                 foundation={flow.foundation}
                 glossaryTerms={glossaryTerms}
@@ -757,28 +756,6 @@ function SupportPanel({ courseId, course, topic, topicId, conceptId, misconcepti
         </NavLink>
       )}
     </aside>
-  )
-}
-
-function LessonPath({ flow }) {
-  const foundation = flow.foundation
-  if (!foundation) return null
-
-  return (
-    <nav className="sf-learn-progress" aria-label="Lesson path">
-      <span className="sf-learn-progress__label">Lesson path</span>
-      <ol>
-        <li key="__foundation" data-progress-state="current">
-          <span className="sf-learn-progress__step" aria-current="step">
-            <span className="sf-learn-progress__index" aria-hidden="true">1</span>
-            <span className="sf-learn-progress__title">
-              {foundation.title || 'Foundation'}
-              <span className="sr-only"> (current section)</span>
-            </span>
-          </span>
-        </li>
-      </ol>
-    </nav>
   )
 }
 
