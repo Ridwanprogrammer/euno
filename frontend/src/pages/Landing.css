@@ -277,7 +277,17 @@
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform var(--sf-t-fast) var(--sf-ease),
+    background var(--sf-t-fast) var(--sf-ease),
+    border-color var(--sf-t-fast) var(--sf-ease);
   white-space: nowrap;
+}
+.sf-landing-desktop-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--sf-cyan);
+  background: color-mix(in srgb, var(--sf-cyan) 12%, var(--sf-navy));
 }
 .sf-landing-desktop-option > svg {
   flex: 0 0 auto;

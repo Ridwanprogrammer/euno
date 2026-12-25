@@ -4,12 +4,23 @@ import { useState, useEffect, useRef } from 'react'
 import { getTopicByTopicId, getCourseByCode, getGlossaryTerms } from '../lib/eunoData'
 import { MarkdownRenderer } from '../components/MarkdownRenderer'
 import { TopicPageLink } from '../components/TopicPageLink'
-import { ChevronLeft, Clock, Search, Bot, Sparkles, Sparkle, BookOpen, X, Download } from 'lucide-react'
+import {
+  ChevronLeft,
+  Clock,
+  Search,
+  Bot,
+  Sparkles,
+  Sparkle,
+  BookOpen,
+  X,
+  Download,
+  MoreHorizontal,
+} from 'lucide-react'
 
 export function Topic() {
   const { courseId, topicId } = useParams()
   const [fontSize, setFontSize] = useState(16)
-  const [showOutline, setShowOutline] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
+  const [showOutline, setShowOutline] = useState(false)
   const [readingProgress, setReadingProgress] = useState(0)
   
   const contentRef = useRef(null)
@@ -116,15 +127,7 @@ export function Topic() {
 
       <div className={`sf-study-workspace ${showOutline && headings.length > 0 ? 'outline-open' : 'outline-closed'}`}>
         <div className="sf-study-toolbar">
-          <NavLink
-            to={`/courses/${courseId}`}
-            className="sf-study-back"
-          >
-            <ChevronLeft size={18} />
-            <span>Back to {course?.code || 'Course'}</span>
-          </NavLink>
-
-          <div className="sf-study-toolbar__actions">
+          <div className="sf-study-toolbar__actions sf-study-toolbar__actions--primary">
             <TopicPageLink
               courseId={courseId}
               topicId={topicId}
@@ -143,60 +146,69 @@ export function Topic() {
                 <span>Outline</span>
               </button>
             )}
-            <span className="sf-study-read-time">
-              <Clock size={14} />
-              <span>{topic.estimated_read_time || 5} min read</span>
-            </span>
+          </div>
 
-            <div className="sf-study-font-controls" aria-label="Note text size">
+          <details className="sf-study-more">
+            <summary className="sf-study-tool">
+              <MoreHorizontal size={16} aria-hidden="true" />
+              <span>Tools</span>
+            </summary>
+            <div className="sf-study-more__menu">
+              <span className="sf-study-read-time">
+                <Clock size={14} />
+                <span>{topic.estimated_read_time || 5} min read</span>
+              </span>
+
+              <div className="sf-study-font-controls" aria-label="Note text size">
+                <button
+                  type="button"
+                  onClick={() => setFontSize((prev) => Math.max(13, prev - 2))}
+                  className="sf-study-tool"
+                  title="Decrease font size"
+                  aria-label="Decrease note text size"
+                >
+                  A-
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFontSize((prev) => Math.min(24, prev + 2))}
+                  className="sf-study-tool"
+                  title="Increase font size"
+                  aria-label="Increase note text size"
+                >
+                  A+
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setFontSize((prev) => Math.max(13, prev - 2))}
+                onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
                 className="sf-study-tool"
-                title="Decrease font size"
-                aria-label="Decrease note text size"
+                title="Quick Search (Ctrl + K)"
               >
-                A-
+                <Search size={14} />
+                <span className="hidden sm:inline">Search</span>
               </button>
+
+              <NavLink
+                to={`/glossary?originTopic=${encodeURIComponent(topic.title)}&originCourse=${encodeURIComponent(courseId)}&originTopicId=${encodeURIComponent(topicId)}`}
+                className="sf-study-tool"
+              >
+                <Sparkles size={14} />
+                <span className="hidden sm:inline">Glossary</span>
+              </NavLink>
+
               <button
                 type="button"
-                onClick={() => setFontSize((prev) => Math.min(24, prev + 2))}
+                onClick={handleExportPdf}
                 className="sf-study-tool"
-                title="Increase font size"
-                aria-label="Increase note text size"
+                title="Print or save as PDF"
               >
-                A+
+                <Download size={14} />
+                <span className="hidden sm:inline">Export</span>
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
-              className="sf-study-tool"
-              title="Quick Search (Ctrl + K)"
-            >
-              <Search size={14} />
-              <span className="hidden sm:inline">Search</span>
-            </button>
-
-            <NavLink
-              to={`/glossary?originTopic=${encodeURIComponent(topic.title)}&originCourse=${encodeURIComponent(courseId)}&originTopicId=${encodeURIComponent(topicId)}`}
-              className="sf-study-tool"
-            >
-              <Sparkles size={14} />
-              <span className="hidden sm:inline">Glossary</span>
-            </NavLink>
-
-            <button
-              type="button"
-              onClick={handleExportPdf}
-              className="sf-study-tool"
-              title="Print or save as PDF"
-            >
-              <Download size={14} />
-              <span className="hidden sm:inline">Export</span>
-            </button>
-          </div>
+          </details>
         </div>
 
         <div className="sf-study-layout">
@@ -243,29 +255,26 @@ export function Topic() {
 
           <article className="sf-topic-reader">
             <header className="sf-topic-reader__header">
-              <div className="sf-topic-reader__meta">
-                <span>{course?.code}</span>
-                <span>{course?.title}</span>
-              </div>
               <h1>{topic.title}</h1>
-              <p>{topic.estimated_read_time || 5} minute read</p>
             </header>
 
             {topic.learning_guide && typeof topic.learning_guide === 'object' && Object.keys(topic.learning_guide).length > 0 && (
-              <section className="sf-study-guide" aria-label="Study guide">
-                <div className="sf-study-guide__title">
+              <details className="sf-study-guide">
+                <summary className="sf-study-guide__title">
                   <Sparkle size={16} />
                   <span>A way into this topic</span>
+                </summary>
+                <div className="sf-study-guide__content">
+                  {topic.learning_guide.why && <p><strong>Why it matters</strong>{topic.learning_guide.why}</p>}
+                  {topic.learning_guide.mentalModel && <p><strong>Think of it this way</strong>{topic.learning_guide.mentalModel}</p>}
+                  {topic.learning_guide.plainExplanation && <p><strong>In plain language</strong>{topic.learning_guide.plainExplanation}</p>}
+                  {topic.learning_guide.check && (
+                    <p className="sf-study-guide__check">
+                      <strong>Quick check</strong>{topic.learning_guide.check}
+                    </p>
+                  )}
                 </div>
-                {topic.learning_guide.why && <p><strong>Why it matters</strong>{topic.learning_guide.why}</p>}
-                {topic.learning_guide.mentalModel && <p><strong>Think of it this way</strong>{topic.learning_guide.mentalModel}</p>}
-                {topic.learning_guide.plainExplanation && <p><strong>In plain language</strong>{topic.learning_guide.plainExplanation}</p>}
-                {topic.learning_guide.check && (
-                  <p className="sf-study-guide__check">
-                    <strong>Quick check</strong>{topic.learning_guide.check}
-                  </p>
-                )}
-              </section>
+              </details>
             )}
 
             <div
@@ -285,10 +294,6 @@ export function Topic() {
             </div>
 
             <footer className="sf-topic-reader__footer">
-              <NavLink to={`/courses/${courseId}`}>
-                <ChevronLeft size={16} />
-                <span>Back to course topics</span>
-              </NavLink>
               <NavLink to={`/courses/${courseId}/topics/${topicId}/learn`}>
                 <BookOpen size={16} />
                 <span>Continue Learn session</span>

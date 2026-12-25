@@ -25,6 +25,9 @@ const answers = [
   { value: 'no', label: "No, it's not" },
 ]
 
+const desktopDownloadUrl =
+  'https://github.com/Ridwanprogrammer/euno/releases/latest/download/Euno%20Setup%200.0.0.exe'
+
 function featureRoute(to) {
   return {
     to: '/register',
@@ -103,16 +106,15 @@ export function Landing() {
                   <Link to="/register" className="sf-landing-cta-btn">
                     Use in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
                   </Link>
-                  <button
-                    type="button"
+                  <a
                     className="sf-landing-desktop-option"
-                    disabled
-                    aria-label="Desktop app, coming soon"
+                    href={desktopDownloadUrl}
+                    aria-label="Download Euno for Windows"
                   >
                     <MonitorDown size={18} aria-hidden="true" />
-                    <span>Desktop app</span>
-                    <span className="sf-desktop-status">Coming soon</span>
-                  </button>
+                    <span>Download for Windows</span>
+                    <span className="sf-desktop-status">Desktop app</span>
+                  </a>
                 </div>
               </div>
               <LessonPreview />

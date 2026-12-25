@@ -10,6 +10,8 @@ dist-ssr/
 build/
 *.tsbuildinfo
 frontend/release/
+.opencode/
+init-db/
 
 # ------------------------------------------------------------
 # Environment / secrets
