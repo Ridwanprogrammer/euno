@@ -10,7 +10,6 @@ import {
 import { useAuth } from '../stores/authStore'
 import { MarkdownRenderer } from '../components/MarkdownRenderer'
 import MermaidDiagram from '../components/MermaidDiagram'
-import { TopicPageLink } from '../components/TopicPageLink'
 import { ChevronLeft, BookOpen, CheckCircle2, Lightbulb, Loader2, RefreshCw, Target } from 'lucide-react'
 import { LessonLoading } from '../components/ui/LoadingState'
 import {
@@ -89,14 +88,21 @@ export function Learn() {
     enabled: Boolean(flow) && Boolean(user?.$id),
   })
 
-  const persistSession = async (nextSession) => {
+  const persistSession = async (nextSession, { optimistic = false } = {}) => {
+    const previousSession = optimistic ? queryClient.getQueryData(sessionKey) : null
     setIsSaving(true)
     setSaveError('')
+    if (optimistic) queryClient.setQueryData(sessionKey, nextSession)
+
     try {
       const saved = await saveLearningSession(user.$id, topicId, sessionPayload(nextSession), session?.id)
       queryClient.setQueryData(sessionKey, saved)
       setSelectedChoice('')
     } catch {
+      if (optimistic && previousSession) {
+        queryClient.setQueryData(sessionKey, previousSession)
+        setSelectedChoice('')
+      }
       setSaveError('Your answer could not be saved. Check your connection and try again.')
     } finally {
       setIsSaving(false)
@@ -127,23 +133,7 @@ export function Learn() {
   return (
     <div className="sf-learn-page">
       <header className="sf-learn-header">
-        <div className="sf-learn-header__top">
-          <NavLink to={`/courses/${courseId}`} className="sf-learn-back">
-            <ChevronLeft size={16} />
-            <span>Back to course</span>
-          </NavLink>
-          <span className="sf-learn-course">{course?.code || 'Course'}</span>
-        </div>
         <h1>{topic.title}</h1>
-        <p>A guided session that responds to your answers.</p>
-        {flow && (
-          <TopicPageLink
-            courseId={courseId}
-            topicId={topicId}
-            page="learn"
-            className="sf-learn-secondary-button"
-          />
-        )}
       </header>
 
       {!flow ? (
@@ -191,7 +181,7 @@ export function Learn() {
               selectedChoice={selectedChoice}
               setSelectedChoice={setSelectedChoice}
               saveError={saveError}
-              onSubmit={(response) => persistSession(submitAnswer(flow, session, response))}
+              onSubmit={(response) => persistSession(submitAnswer(flow, session, response), { optimistic: true })}
               onContinue={() => persistSession(continueAfterFeedback(flow, session))}
               onRestart={() => persistSession({
                 current_node_id: flow.startNodeId,
@@ -270,9 +260,6 @@ function LearningConversation({
   const isReviewing = reviewIndex !== null
   const reviewedResponse = isReviewing ? responseHistory[reviewIndex] : null
   const node = reviewedResponse?.node || getFlowNode(flow, session.current_node_id)
-  const activeChoice = isReviewing
-    ? reviewedResponse.selectedChoice
-    : node.question.choices?.find((choice) => choice.id === session.pending_choice_id)
   const activeResponse = isReviewing
     ? reviewedResponse.response
     : session.pending_choice_id
@@ -286,7 +273,10 @@ function LearningConversation({
 
   const isReexplain = node.kind === 'reexplain'
   const choiceExplanations = node.choiceExplanations || {}
-  const selectedChoiceId = isReviewing ? activeResponse.choiceId : session.pending_choice_id || null
+  const hasChoiceExplanations = node.question.answerType === 'numeric'
+    ? Boolean(choiceExplanations.correct || choiceExplanations.incorrect)
+    : node.question.choices?.some((choice) => choiceExplanations[choice.id])
+  const selectedChoiceId = isReviewing ? reviewedResponse.response.choiceId : session.pending_choice_id || null
   const targetNodeId = outcome && !isReviewing
     ? (outcome.conceptStatus === 'needs_review' && outcome.reexplainNodeId
       ? outcome.reexplainNodeId
@@ -369,10 +359,14 @@ function LearningConversation({
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    if (!selectedChoice || isSaving || isReviewing) return
-    onSubmit(node.question.answerType === 'numeric'
-      ? { answer: selectedChoice }
-      : { choiceId: selectedChoice })
+    if (node.question.answerType !== 'numeric' || !selectedChoice || isSaving || isReviewing) return
+    onSubmit({ answer: selectedChoice })
+  }
+
+  const handleChoiceSelect = (choiceId) => {
+    if (isSaving || isReviewing) return
+    setSelectedChoice(choiceId)
+    onSubmit({ choiceId })
   }
 
   return (
@@ -424,21 +418,18 @@ function LearningConversation({
             <div className="sf-learn-question__prompt" role="heading" aria-level="3">
               <Md content={node.question.prompt} className="sf-learn-markdown" />
             </div>
-            {activeResponse && activeChoice && (
-              <div className="sf-learn-turn sf-learn-turn--learner">
-                <span className="sf-learn-turn__speaker">You</span>
-                <Md content={activeChoice.text} className="sf-learn-markdown" />
-              </div>
-            )}
-            {activeResponse && !activeChoice && (
-              <div className="sf-learn-turn sf-learn-turn--learner">
-                <span className="sf-learn-turn__speaker">You</span>
+            {activeResponse && node.question.answerType === 'numeric' && (
+              <div className="sf-learn-answer-echo" aria-label={`Answer: ${activeResponse.answer}`}>
                 <p>{activeResponse.answer}</p>
               </div>
             )}
 
             {outcome ? (
-              <div className={`sf-learn-feedback ${outcome.conceptStatus === 'understood' ? 'is-correct' : 'needs-review'}`}>
+              <div
+                className={`sf-learn-feedback ${outcome.conceptStatus === 'understood' ? 'is-correct' : 'needs-review'}`}
+                role="status"
+                aria-live="polite"
+              >
                 <Md content={outcome.feedback} className="sf-learn-markdown" />
                 {outcome.remediation && !isReexplain && (
                   <div className="sf-learn-remediation">
@@ -446,13 +437,18 @@ function LearningConversation({
                     <Md content={outcome.remediation} className="sf-learn-markdown" />
                   </div>
                 )}
-                <ChoiceBreakdown
-                  node={node}
-                  selectedChoiceId={selectedChoiceId}
-                  choiceExplanations={choiceExplanations}
-                  glossaryTerms={glossaryTerms}
-                  glossaryContext={glossaryContext}
-                />
+                {hasChoiceExplanations && (
+                  <details className="sf-learn-choice-review">
+                    <summary>See why each option is right or wrong</summary>
+                    <ChoiceBreakdown
+                      node={node}
+                      selectedChoiceId={selectedChoiceId}
+                      choiceExplanations={choiceExplanations}
+                      glossaryTerms={glossaryTerms}
+                      glossaryContext={glossaryContext}
+                    />
+                  </details>
+                )}
                 {outcome.conceptStatus === 'needs_review' && !isReexplain && outcome.reexplainNodeId && (
                   <p className="sf-learn-feedback__hint">Not quite — let’s break it down more clearly, then check again.</p>
                 )}
@@ -485,7 +481,7 @@ function LearningConversation({
                             name={`answer-${node.id}`}
                             value={choice.id}
                             checked={selectedChoice === choice.id}
-                            onChange={() => setSelectedChoice(choice.id)}
+                            onChange={() => handleChoiceSelect(choice.id)}
                           />
                           <span><Md content={choice.text} className="sf-learn-markdown" /></span>
                         </label>
@@ -493,9 +489,11 @@ function LearningConversation({
                     </>
                   )}
                 </fieldset>
-                <button type="submit" className="sf-learn-primary-link" disabled={!selectedChoice || isSaving}>
-                  {isSaving ? 'Saving…' : node.question.answerType === 'numeric' ? 'Check my answer' : 'Check my reasoning'}
-                </button>
+                {node.question.answerType === 'numeric' && (
+                  <button type="submit" className="sf-learn-primary-link" disabled={!selectedChoice || isSaving}>
+                    {isSaving ? 'Saving…' : 'Check my answer'}
+                  </button>
+                )}
               </form>
             )}
           </article>

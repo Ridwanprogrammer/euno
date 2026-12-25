@@ -24,13 +24,15 @@ import { Landing } from './pages/Landing'
 import { FeaturesPage } from './pages/Features'
 import { useAuth } from './stores/authStore'
 import { NovaGuide } from './components/NovaGuide'
+import { TopicPageLink } from './components/TopicPageLink'
 import { Loader2 } from 'lucide-react'
 
 function LearningPageLayout() {
   const location = useLocation()
-  const topicRoute = location.pathname.match(/^\/courses\/([^/]+)\/topics\//)
+  const topicRoute = location.pathname.match(/^\/courses\/([^/]+)\/topics\/([^/]+)(?:\/(learn|notes))?\/?$/)
   const courseId = topicRoute ? decodeURIComponent(topicRoute[1]) : null
   const isTopic = Boolean(topicRoute)
+  const isLearnPage = topicRoute?.[3] === 'learn'
 
   return (
     <div className="sf-learning-shell">
@@ -40,18 +42,20 @@ function LearningPageLayout() {
             <img src="/icons/logo-green-mark.png" alt="" />
             <span>Euno</span>
           </NavLink>
-          <nav className="sf-learning-nav" aria-label="Learning navigation">
+          <nav className="sf-learning-nav" aria-label="Topic navigation">
             {isTopic && (
               <NavLink to={`/courses/${courseId}`} className="sf-learning-nav__link">
                 Back to course
               </NavLink>
             )}
-            <NavLink to="/dashboard" className="sf-learning-nav__link">
-              Dashboard
-            </NavLink>
-            <NavLink to="/chat" className="sf-learning-nav__link">
-              AI chat
-            </NavLink>
+            {isLearnPage && (
+              <TopicPageLink
+                courseId={courseId}
+                topicId={decodeURIComponent(topicRoute[2])}
+                page="learn"
+                className="sf-learning-nav__link"
+              />
+            )}
           </nav>
         </header>
         <main id="main-content" className="sf-learning-shell__main" tabIndex={-1}>

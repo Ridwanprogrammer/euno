@@ -12,6 +12,13 @@
   overflow: hidden;
 }
 
+.sf-chat-page button:focus-visible,
+.sf-chat-page select:focus-visible,
+.sf-chat-page textarea:focus-visible {
+  outline: 2px solid var(--chat-accent);
+  outline-offset: 3px;
+}
+
 .sf-chat-page .sf-dashboard-layout {
   position: relative;
   display: grid;
@@ -129,31 +136,6 @@
   background: transparent;
   color: var(--sf-light-text-2);
   cursor: pointer;
-}
-
-.sf-chat-btn-new {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  width: 100%;
-  min-height: 40px;
-  margin-bottom: 1.1rem;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid rgba(10, 99, 230, 0.24);
-  border-radius: 11px;
-  background: rgba(10, 99, 230, 0.06);
-  color: var(--chat-accent);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 160ms var(--sf-ease), border-color 160ms var(--sf-ease);
-}
-
-.sf-chat-btn-new:hover {
-  border-color: var(--chat-accent);
-  background: rgba(10, 99, 230, 0.11);
 }
 
 .sf-chat-sidebar-scroll {
@@ -576,74 +558,71 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.75rem;
-  padding: 0.5rem 0 1rem;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 0 1rem;
+  text-align: center;
 }
 
 .sf-chat-empty-hero {
-  max-width: 580px;
+  max-width: 600px;
 }
 
 .sf-chat-empty-mascot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin-bottom: 1rem;
-  border-radius: 22px;
-  background: var(--sf-light-surface);
-  border: 1px solid var(--sf-light-line);
-  box-shadow:
-    0 14px 30px rgba(6, 16, 28, 0.08),
-    0 0 0 1px rgba(16, 185, 129, 0.14);
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.65rem;
+  border-radius: 16px;
+  background: rgba(16, 185, 129, 0.08);
 }
 
 .sf-chat-empty-title {
   margin: 0;
   color: var(--sf-light-text);
   font-family: var(--sf-font);
-  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.55rem, 2.8vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
 
 .sf-chat-empty-sub {
-  margin: 0.65rem 0 0;
+  max-width: 44ch;
+  margin: 0.45rem auto 0;
   color: var(--sf-light-text-2);
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.86rem;
+  line-height: 1.5;
 }
 
 .sf-chat-suggestions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  max-width: 680px;
+  gap: 0.6rem;
+  width: min(100%, 660px);
 }
 
 .sf-suggestion-card {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: start;
-  gap: 0.8rem;
-  padding: 0.95rem 1rem;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 0.85rem;
   border: 1px solid var(--sf-light-line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--sf-light-surface);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(6, 16, 28, 0.03);
-  transition: transform 160ms var(--sf-ease), border-color 160ms var(--sf-ease), box-shadow 160ms var(--sf-ease);
+  transition: border-color 160ms var(--sf-ease), background 160ms var(--sf-ease);
 }
 
 .sf-suggestion-card:hover:not(:disabled) {
-  transform: translateY(-2px);
   border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 10px 24px rgba(6, 16, 28, 0.07);
+  background: rgba(16, 185, 129, 0.035);
 }
 
 .sf-suggestion-card:disabled {
@@ -654,49 +633,41 @@
 .sf-suggestion-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
 }
 
-.sf-suggest-icon--exam {
-  background: rgba(217, 119, 6, 0.11);
-  color: #b45309;
-}
-
-.sf-suggest-icon--concept {
-  background: rgba(10, 99, 230, 0.1);
+.sf-suggest-icon--exam,
+.sf-suggest-icon--revision {
+  background: rgba(10, 99, 230, 0.09);
   color: #0a63e6;
 }
 
-.sf-suggest-icon--revision {
-  background: rgba(124, 58, 237, 0.1);
-  color: #6d28d9;
-}
-
+.sf-suggest-icon--concept,
 .sf-suggest-icon--quiz {
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(16, 185, 129, 0.1);
   color: #047857;
 }
 
 .sf-suggestion-text {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.12rem;
   min-width: 0;
 }
 
 .sf-suggestion-title {
   color: var(--sf-light-text);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .sf-suggestion-sub {
   color: var(--sf-light-text-2);
-  font-size: 0.76rem;
-  line-height: 1.45;
+  font-size: 0.72rem;
+  line-height: 1.35;
 }
 
 /* Message List */
@@ -1122,31 +1093,53 @@
 
 /* ─── Mobile ────────────────────────────────────────────── */
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .sf-chat-header {
-    padding: 0.5rem 0.65rem;
+    padding: 0.5rem 0.75rem;
     gap: 0.4rem;
   }
 
-  .sf-chat-title-context,
+  .sf-chat-title-display,
   .sf-chat-btn-export span,
-  .sf-chat-btn-new-chat span,
-  .sf-chat-title-display {
+  .sf-chat-btn-new-chat span {
     display: none;
   }
 
   .sf-chat-btn-export,
   .sf-chat-btn-new-chat {
-    width: 34px;
+    width: 36px;
     padding: 0;
   }
 
   .sf-chat-course-select-wrap {
     padding: 0 0.4rem;
   }
+}
 
+@media (max-width: 640px) {
   .sf-chat-suggestions {
-    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .sf-suggestion-card {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0.45rem;
+    padding: 0.6rem 0.55rem;
+  }
+
+  .sf-suggestion-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .sf-suggestion-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sf-suggestion-sub {
+    display: none;
   }
 
   .sf-msg-body {

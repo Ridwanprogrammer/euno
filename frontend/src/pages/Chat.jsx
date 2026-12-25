@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
+import { createPortal } from 'react-dom'
 import { useQuery } from '@tanstack/react-query'
-import { useSearchParams, useNavigate, NavLink } from 'react-router-dom'
+import { useSearchParams, NavLink } from 'react-router-dom'
 import { useAuth } from '../stores/authStore'
 import {
   getCourses,
@@ -15,35 +16,35 @@ import { NovaAvatar } from '../components/NovaGuide'
 import {
   Sparkles, MessageSquare, X, Brain,
   Send, FileQuestion, Zap, Trash2, MoreHorizontal, Plus,
-  Copy, Download, Clock, Paperclip, ArrowLeft, Menu,
+  Copy, Download, Clock, Paperclip, Menu,
   BookOpen,
 } from 'lucide-react'
 
 const PRESET_SUGGESTIONS = [
   {
     title: 'Practice questions',
-    subtitle: 'Exam-style problems with step-by-step solutions',
+    subtitle: 'Work through exam-style problems',
     icon: FileQuestion,
     iconBg: 'sf-suggest-icon--exam',
     prompt: 'Give me five exam-style practice questions for this course, then work through each solution step by step.',
   },
   {
-    title: 'Explain from first principles',
-    subtitle: 'Build intuition before formal definitions',
+    title: 'Explain a concept',
+    subtitle: 'Start with the basics',
     icon: Brain,
     iconBg: 'sf-suggest-icon--concept',
     prompt: 'Explain the core ideas of this subject from first principles using a simple analogy, then connect them to the formal definitions.',
   },
   {
     title: 'Revision sheet',
-    subtitle: 'Key formulas, definitions and common traps',
+    subtitle: 'Review formulas and key ideas',
     icon: Zap,
     iconBg: 'sf-suggest-icon--revision',
     prompt: 'Create a concise revision sheet with the key formulas, definitions, and the most common mistakes to avoid.',
   },
   {
     title: 'Quiz me',
-    subtitle: 'Test your understanding one question at a time',
+    subtitle: 'One question at a time',
     icon: Sparkles,
     iconBg: 'sf-suggest-icon--quiz',
     prompt: 'Quiz me on this topic with five questions. Ask them one at a time and explain my answers.',
@@ -52,7 +53,6 @@ const PRESET_SUGGESTIONS = [
 
 export function Chat() {
   const [searchParams] = useSearchParams()
-  const navigate = useNavigate()
   const { user } = useAuth()
   const [sessions, setSessions] = useState([])
   const [currentSessionId, setCurrentSessionId] = useState(null)
@@ -221,8 +221,14 @@ export function Chat() {
   const openSessionContextMenu = (e, sessionId) => {
     e.preventDefault()
     e.stopPropagation()
+    const triggerRect = e.currentTarget.getBoundingClientRect()
+    const menuWidth = 204
+    const menuHeight = 152
     setContextMenuSessionId(sessionId)
-    setContextMenuPosition({ x: e.clientX, y: e.clientY })
+    setContextMenuPosition({
+      x: Math.max(8, Math.min(triggerRect.right - menuWidth, window.innerWidth - menuWidth - 8)),
+      y: Math.max(8, Math.min(triggerRect.top, window.innerHeight - menuHeight - 8)),
+    })
   }
 
   const handleFileUpload = (e) => {
@@ -423,15 +429,6 @@ export function Chat() {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={handleNewChat}
-            className="sf-chat-btn-new"
-          >
-            <Plus size={16} aria-hidden="true" />
-            <span>New chat</span>
-          </button>
-
           <div className="sf-chat-sidebar-scroll">
             <div className="sf-chat-sidebar-section">
               <div className="sf-chat-sidebar-section-title">Recent Chats</div>
@@ -472,13 +469,13 @@ export function Chat() {
                         >
                           <MoreHorizontal size={14} className="sf-chat-icon" />
                         </button>
-                        {isContextMenuOpen && (
+                        {isContextMenuOpen && createPortal(
                           <div
                             ref={contextMenuRef}
                             className="sf-session-context-menu"
                             style={{
-                              left: Math.min(contextMenuPosition.x, window.innerWidth - 208),
-                              top: Math.min(contextMenuPosition.y, window.innerHeight - 120),
+                              left: contextMenuPosition.x,
+                              top: contextMenuPosition.y,
                               position: 'fixed',
                               zIndex: 1000,
                             }}
@@ -513,7 +510,8 @@ export function Chat() {
                                 <span>Delete conversation</span>
                               </button>
                             )}
-                          </div>
+                          </div>,
+                          document.body,
                         )}
                       </div>
                     )
@@ -560,19 +558,6 @@ export function Chat() {
                 <Menu size={18} />
               </button>
 
-              <button
-                type="button"
-                className="sf-chat-btn-menu"
-                title="Go back"
-                aria-label="Go back"
-                onClick={() => {
-                  const historyIndex = window.history.state?.idx
-                  navigate(Number.isInteger(historyIndex) && historyIndex > 0 ? -1 : '/dashboard')
-                }}
-              >
-                <ArrowLeft size={18} />
-              </button>
-
               <div className="sf-chat-nova-badge" aria-label="Nova AI Tutor">
                 <NovaAvatar size={24} alt="" />
                 <span className="sf-chat-nova-name">Nova</span>
@@ -607,17 +592,19 @@ export function Chat() {
                 </select>
               </label>
 
-              <button
-                type="button"
-                onClick={handleExportMarkdown}
-                className="sf-chat-btn-export"
-                title="Export chat to Markdown"
-                aria-label="Export chat"
-                disabled={!messages.length || isLoading}
-              >
-                <Download size={15} />
-                <span>Export</span>
-              </button>
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleExportMarkdown}
+                  className="sf-chat-btn-export"
+                  title="Export chat to Markdown"
+                  aria-label="Export chat"
+                  disabled={isLoading}
+                >
+                  <Download size={15} />
+                  <span>Export</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleNewChat}
@@ -638,15 +625,15 @@ export function Chat() {
                 <div className="sf-chat-empty">
                   <div className="sf-chat-empty-hero">
                     <div className="sf-chat-empty-mascot">
-                      <NovaAvatar size={64} alt="Nova study mascot" />
+                      <NovaAvatar size={44} alt="Nova study mascot" />
                     </div>
                     <h1 className="sf-chat-empty-title">
                       {selectedCourseCode === 'ALL'
-                        ? "Hi, I'm Nova. Where should we start?"
-                        : `Work through ${selectedCourseCode}`}
+                        ? 'What are you working on?'
+                        : `Study ${selectedCourseCode}`}
                     </h1>
                     <p className="sf-chat-empty-sub">
-                      I&apos;m grounded in your Euno course notes. Ask a question, paste a problem, or pick a study task below.
+                      Ask about a course topic or choose a starting point.
                     </p>
                   </div>
 
