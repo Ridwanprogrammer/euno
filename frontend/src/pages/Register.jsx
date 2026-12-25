@@ -51,14 +51,17 @@ export function Register() {
     setIsLoading(true);
 
     try {
-      await register({
+      const { verificationEmailSent } = await register({
         username: formData.username.trim(),
         email: formData.email.trim(),
         password: formData.password,
         full_name: formData.full_name.trim(),
       });
 
-      navigate(`/login?registered=true&email=${encodeURIComponent(formData.email.trim())}`, { state: location.state });
+      navigate(
+        `/login?registered=true&verificationSent=${verificationEmailSent}&email=${encodeURIComponent(formData.email.trim())}`,
+        { state: location.state }
+      );
     } catch (err) {
       setError(err.message || "Registration failed. Please try again.");
     } finally {

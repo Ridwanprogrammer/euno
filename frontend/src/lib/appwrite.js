@@ -147,11 +147,9 @@ export async function signIn(email, password) {
   return account.createEmailPasswordSession({ email, password })
 }
 
-export async function signUp({ email, password, name }) {
+export async function createAccount({ email, password, name }) {
   assertConfigured()
-  const user = await account.create({ userId: ID.unique(), email, password, name })
-  await signIn(email, password)
-  return user
+  return account.create({ userId: ID.unique(), email, password, name })
 }
 
 export async function signOut() {

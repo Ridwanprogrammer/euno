@@ -22,9 +22,14 @@ export function Login() {
     const registered = params.get("registered");
     const reset = params.get("reset");
     const email = params.get("email");
+    const verificationSent = params.get("verificationSent");
 
     if (registered === "true") {
-      setSuccess("Account created. Check your inbox to verify your email, then sign in.");
+      setSuccess(
+        verificationSent === "false"
+          ? "Account created, but we couldn't send the verification email. Sign in to request another."
+          : "Account created. Check your inbox to verify your email, then sign in."
+      );
     }
     if (reset === "true") {
       setSuccess("Password updated. Sign in with your new password.");
@@ -41,8 +46,8 @@ export function Login() {
     setIsLoading(true);
 
     try {
-      await login(formData.email.trim(), formData.password);
-      navigate(returnTo, { replace: true });
+      const signedInUser = await login(formData.email.trim(), formData.password);
+      navigate(signedInUser?.emailVerification === false ? "/verify-email" : returnTo, { replace: true });
     } catch (err) {
       const message = err?.message?.toLowerCase() || "";
       setError(

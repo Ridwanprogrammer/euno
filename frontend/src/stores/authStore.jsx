@@ -3,9 +3,9 @@ import {
   COLLECTIONS,
   Permission,
   Role,
+  createAccount,
   getSessionUser,
   signIn,
-  signUp,
   signOut,
   updateUserName,
   changeUserPassword,
@@ -135,45 +135,50 @@ export function AuthProvider({ children }) {
 
   const register = async ({ username, email, password, full_name }) => {
     const cleanEmail = email.trim()
-    const account = await signUp({
+    const account = await createAccount({
       email: cleanEmail,
       password,
       name: full_name?.trim() || username?.trim() || cleanEmail.split('@')[0],
     })
 
+    await signIn(cleanEmail, password)
+    let verificationEmailSent = false
     try {
-      await createDoc(
-        COLLECTIONS.USERS,
-        {
-          username: username?.trim() || account.name,
-          fullName: account.name,
-          email: cleanEmail,
-          university: '',
-          department: '',
-          level: '',
-          bio: '',
-          theme: 'light',
-          preferredCourses: '[]',
-          lastActive: new Date().toISOString(),
-        },
-        account.$id,
-        [Permission.read(Role.user(account.$id)), Permission.write(Role.user(account.$id))]
-      )
-    } catch {
-      // Account exists even if profile creation fails — sign-in still works.
+      try {
+        await createDoc(
+          COLLECTIONS.USERS,
+          {
+            username: username?.trim() || account.name,
+            fullName: account.name,
+            email: cleanEmail,
+            university: '',
+            department: '',
+            level: '',
+            bio: '',
+            theme: 'light',
+            preferredCourses: '[]',
+            lastActive: new Date().toISOString(),
+          },
+          account.$id,
+          [Permission.read(Role.user(account.$id)), Permission.write(Role.user(account.$id))]
+        )
+      } catch {
+        // Account exists even if profile creation fails.
+      }
+
+      try {
+        await sendEmailVerification()
+        verificationEmailSent = true
+      } catch {
+        verificationEmailSent = false
+      }
+    } finally {
+      await signOut()
     }
 
-    // Appwrite sends the verification email (requires Email/Password auth enabled).
-    try {
-      await sendEmailVerification()
-    } catch {
-      // Non-fatal: the user can request it again from the login page.
-    }
-
-    await signOut()
     setUser(null)
     setIsAuthenticated(false)
-    return account
+    return { account, verificationEmailSent }
   }
 
   const logout = async () => {
