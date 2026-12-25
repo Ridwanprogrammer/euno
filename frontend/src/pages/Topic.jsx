@@ -255,6 +255,10 @@ export function Topic() {
 
           <article className="sf-topic-reader">
             <header className="sf-topic-reader__header">
+              <div className="sf-topic-reader__eyebrow">
+                <span className="sf-topic-reader__course">{course?.code || courseId}</span>
+                <span className="sf-topic-reader__label">Course notes</span>
+              </div>
               <h1>{topic.title}</h1>
             </header>
 

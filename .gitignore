@@ -92,4 +92,6 @@ temp/
 *.webp
 *.pdf
 !frontend/public/web-icons/*.png
+!frontend/public/icons/logo-green-mark.png
+!frontend/public/icons/logo.png
 !frontend/public/media/**

@@ -620,30 +620,11 @@ function FoundationIntro({ foundation, glossaryTerms, glossaryContext, onContinu
   return (
     <section className="sf-learn-session sf-learn-foundation" aria-label="Foundational introduction">
       <div className="sf-learn-thread">
-        <div className="sf-learn-foundation-grid">
-          <article className="sf-learn-turn sf-learn-turn--tutor">
-            <BlockLabel icon={Lightbulb}>Let’s explore an idea</BlockLabel>
-            <h2>{foundation.title}</h2>
-            <Md content={foundation.explanation} className="sf-learn-markdown" />
-            {foundation.sections?.length > 0 && (
-              <div className="sf-learn-sections">
-                {foundation.sections.map((section, index) => (
-                  <section className={`sf-learn-section sf-learn-section--${section.kind}`} key={`${section.kind}-${index}`}>
-                    <h3>{section.title}</h3>
-                    <Md content={section.content} className="sf-learn-markdown" />
-                  </section>
-                ))}
-              </div>
-            )}
-            {foundation.visual && <LearningVisual visual={foundation.visual} />}
-            {foundation.example && (
-              <div className="sf-learn-example">
-                <span>Let’s work through an example</span>
-                <Md content={foundation.example} className="sf-learn-markdown" />
-              </div>
-            )}
-          </article>
-          <figure className="sf-learn-foundation-photo">
+        <article className="sf-learn-turn sf-learn-turn--tutor sf-learn-foundation-content">
+          <BlockLabel icon={Lightbulb}>Let’s explore an idea</BlockLabel>
+          <h2>{foundation.title}</h2>
+          <Md content={foundation.explanation} className="sf-learn-markdown" />
+          <figure className="sf-learn-foundation-media">
             <img
               src={foundationMedia.src}
               alt={foundationMedia.alt || 'A visual example for this lesson'}
@@ -654,7 +635,24 @@ function FoundationIntro({ foundation, glossaryTerms, glossaryContext, onContinu
               <figcaption className="sf-media-caption">{foundationMedia.caption}</figcaption>
             )}
           </figure>
-        </div>
+          {foundation.sections?.length > 0 && (
+            <div className="sf-learn-sections">
+              {foundation.sections.map((section, index) => (
+                <section className={`sf-learn-section sf-learn-section--${section.kind}`} key={`${section.kind}-${index}`}>
+                  <h3>{section.title}</h3>
+                  <Md content={section.content} className="sf-learn-markdown" />
+                </section>
+              ))}
+            </div>
+          )}
+          {foundation.visual && <LearningVisual visual={foundation.visual} />}
+          {foundation.example && (
+            <div className="sf-learn-example">
+              <span>Let’s work through an example</span>
+              <Md content={foundation.example} className="sf-learn-markdown" />
+            </div>
+          )}
+        </article>
         <p className="sf-learn-feedback__hint">Take your time — nothing to answer here. Continue when you’re ready.</p>
         <button type="button" className="sf-learn-primary-link" onClick={onContinue}>
           Continue
