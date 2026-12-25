@@ -16,7 +16,6 @@ import {
   continueAfterFeedback,
   getConsecutiveIncorrectCount,
   getFlowNode,
-  getLessonProgress,
   getResponseHistory,
   submitAnswer,
 } from '../lib/learningFlow'
@@ -208,31 +207,6 @@ function BlockLabel({ icon: Icon, children }) {
   )
 }
 
-function LessonProgress({ steps }) {
-  const currentIndex = steps.findIndex((step) => step.status === 'current')
-  if (currentIndex < 0) return null
-  const currentStep = steps[currentIndex]
-
-  return (
-    <nav className="sf-learn-progress" aria-label="Lesson progress">
-      <span className="sf-learn-progress__label">Lesson path</span>
-      <ol>
-        <li key={currentStep.node.id} data-progress-state="current">
-          <span
-            className="sf-learn-progress__step"
-            aria-current="step"
-            aria-label={`Current step ${currentIndex + 1}: ${currentStep.node.title}`}
-            title={currentStep.node.title}
-          >
-            <span className="sf-learn-progress__index" aria-hidden="true">{currentIndex + 1}</span>
-            <span className="sf-learn-progress__title">{currentStep.node.title}</span>
-          </span>
-        </li>
-      </ol>
-    </nav>
-  )
-}
-
 function LearningConversation({
   flow,
   session,
@@ -256,7 +230,6 @@ function LearningConversation({
   const [motionDirection, setMotionDirection] = useState('backward')
   const [motionPhase, setMotionPhase] = useState('idle')
   const responseHistory = getResponseHistory(flow, session.responses)
-  const progressSteps = getLessonProgress(flow, session)
   const isReviewing = reviewIndex !== null
   const reviewedResponse = isReviewing ? responseHistory[reviewIndex] : null
   const node = reviewedResponse?.node || getFlowNode(flow, session.current_node_id)
@@ -329,14 +302,15 @@ function LearningConversation({
     setMotionPhase('exit')
   }
 
-  const handleViewAnimationEnd = async (event) => {
+  const handleViewAnimationEnd = (event) => {
     if (event.target !== event.currentTarget) return
 
     if (motionPhase === 'exit') {
-      if (pendingAction === 'continue') {
-        await onContinue()
-      } else if (pendingAction === 'restart') {
-        await onRestart()
+      const action = pendingAction
+      if (action === 'continue') {
+        onContinue()
+      } else if (action === 'restart') {
+        onRestart()
       } else {
         setReviewIndex(pendingReviewIndex)
       }
@@ -371,7 +345,6 @@ function LearningConversation({
 
   return (
     <section className="sf-learn-session" aria-label="Guided learning session">
-      <LessonProgress steps={progressSteps} />
       <div
         className="sf-learn-thread"
         aria-live="polite"

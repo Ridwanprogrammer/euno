@@ -44,7 +44,12 @@ export function Login() {
       await login(formData.email.trim(), formData.password);
       navigate(returnTo, { replace: true });
     } catch (err) {
-      setError(err.message || "Invalid email or password. Please try again.");
+      const message = err?.message?.toLowerCase() || "";
+      setError(
+        message.includes("creation of a session is prohibited when a session is active")
+          ? "An active session already exists for this account. Sign out of that session or revoke it in Appwrite, then try again."
+          : err?.message || "Invalid email or password. Please try again."
+      );
     } finally {
       setIsLoading(false);
     }
