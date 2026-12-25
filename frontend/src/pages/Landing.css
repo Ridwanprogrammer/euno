@@ -189,17 +189,16 @@
   background:
     linear-gradient(
       90deg,
-      var(--sf-ink) 0%,
-      color-mix(in srgb, var(--sf-ink) 94%, transparent) 38%,
-      color-mix(in srgb, var(--sf-ink) 94%, transparent) 72%,
-      color-mix(in srgb, var(--sf-ink) 92%, transparent) 100%
+      color-mix(in srgb, var(--sf-ink) 88%, transparent) 0%,
+      color-mix(in srgb, var(--sf-ink) 74%, transparent) 45%,
+      color-mix(in srgb, var(--sf-ink) 45%, transparent) 100%
     ),
     linear-gradient(
       0deg,
-      color-mix(in srgb, var(--sf-blue) 16%, transparent),
+      color-mix(in srgb, var(--sf-blue) 14%, transparent),
       transparent 60%
     ),
-    url("/images/hero.png") right center / auto 128% no-repeat;
+    url("/images/bg-hero-study.jpg") center / cover no-repeat;
   content: "";
 }
 .sf-landing-hero::after {
@@ -262,8 +261,35 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.8rem;
   margin-top: 1.8rem;
+}
+.sf-landing-desktop-option {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--sf-cyan) 34%, transparent);
+  border-radius: var(--sf-radius-pill);
+  background: color-mix(in srgb, var(--sf-navy) 74%, transparent);
+  color: var(--sf-text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sf-landing-desktop-option > svg {
+  flex: 0 0 auto;
+  color: var(--sf-cyan);
+}
+.sf-desktop-status {
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--sf-radius-pill);
+  background: color-mix(in srgb, var(--sf-cyan) 14%, transparent);
+  color: var(--sf-cyan-soft);
+  font-size: 0.66rem;
+  font-weight: 600;
 }
 .sf-landing-demo-link {
   display: inline-flex;
@@ -765,10 +791,10 @@
     background:
       linear-gradient(
         180deg,
-        color-mix(in srgb, var(--sf-ink) 88%, transparent),
-        color-mix(in srgb, var(--sf-ink) 96%, transparent)
+        color-mix(in srgb, var(--sf-ink) 72%, transparent),
+        color-mix(in srgb, var(--sf-ink) 90%, transparent)
       ),
-      url("/images/hero.png") right top / auto 62% no-repeat;
+      url("/images/bg-hero-study.jpg") center / cover no-repeat;
   }
   .sf-landing-hero__inner {
     gap: 2rem;

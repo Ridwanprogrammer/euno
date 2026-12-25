@@ -43,12 +43,18 @@ export function VerifyEmail() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-brand bg-fixed">
+    <div
+      className="min-h-screen flex items-center justify-center p-4 bg-cover bg-center bg-fixed"
+      style={{
+        backgroundImage:
+          "linear-gradient(135deg, rgba(6,16,28,0.72), rgba(10,23,41,0.58)), url('/images/bg-auth-calm.jpg')",
+      }}
+    >
       <div className="w-full max-w-md">
         <Card variant="strong" padding="lg" className="animate-slide-up">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mx-auto mb-4 bg-slate-900/80 border border-cyan-500/30 shadow-[0_0_18px_rgba(1,169,254,0.3)]">
-              <img src="/icons/logo.png" alt="Euno logo" className="w-10 h-10 object-contain" />
+              <img src="/icons/logo-green-mark.png" alt="Euno logo" className="w-10 h-10 object-contain" />
             </div>
             <h1 className="text-2xl font-extrabold text-white">Verify your email</h1>
             <p className="text-slate-400 mt-2">Unlock all features of your Euno account</p>

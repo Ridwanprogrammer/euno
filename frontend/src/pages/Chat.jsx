@@ -11,37 +11,39 @@ import {
   requestAiReply,
 } from '../lib/eunoData'
 import { MarkdownRenderer } from '../components/MarkdownRenderer'
+import { NovaAvatar } from '../components/NovaGuide'
 import {
-  Bot, Sparkles, MessageSquare, X, Brain,
+  Sparkles, MessageSquare, X, Brain,
   Send, FileQuestion, Zap, Trash2, MoreHorizontal, Plus,
   Copy, Download, Clock, Paperclip, ArrowLeft, Menu,
+  BookOpen,
 } from 'lucide-react'
 
 const PRESET_SUGGESTIONS = [
   {
     title: 'Practice questions',
-    subtitle: 'Work through exam-style problems with solutions',
+    subtitle: 'Exam-style problems with step-by-step solutions',
     icon: FileQuestion,
     iconBg: 'sf-suggest-icon--exam',
     prompt: 'Give me five exam-style practice questions for this course, then work through each solution step by step.',
   },
   {
     title: 'Explain from first principles',
-    subtitle: 'Build intuition before the formal definitions',
+    subtitle: 'Build intuition before formal definitions',
     icon: Brain,
     iconBg: 'sf-suggest-icon--concept',
     prompt: 'Explain the core ideas of this subject from first principles using a simple analogy, then connect them to the formal definitions.',
   },
   {
     title: 'Revision sheet',
-    subtitle: 'Key formulas, definitions and common mistakes',
+    subtitle: 'Key formulas, definitions and common traps',
     icon: Zap,
     iconBg: 'sf-suggest-icon--revision',
     prompt: 'Create a concise revision sheet with the key formulas, definitions, and the most common mistakes to avoid.',
   },
   {
     title: 'Quiz me',
-    subtitle: 'Test your understanding as you go',
+    subtitle: 'Test your understanding one question at a time',
     icon: Sparkles,
     iconBg: 'sf-suggest-icon--quiz',
     prompt: 'Quiz me on this topic with five questions. Ask them one at a time and explain my answers.',
@@ -60,7 +62,7 @@ export function Chat() {
   const [selectedCourseCode, setSelectedCourseCode] = useState('ALL')
   const [selectedTopicId, setSelectedTopicId] = useState('ALL')
   const [attachments, setAttachments] = useState([])
-  const [toast, setToast] = useState(null) // { type, message, timeoutId }
+  const [toast, setToast] = useState(null)
 
   const [contextMenuSessionId, setContextMenuSessionId] = useState(null)
   const [contextMenuPosition, setContextMenuPosition] = useState({ x: 0, y: 0 })
@@ -72,16 +74,15 @@ export function Chat() {
   const textareaRef = useRef(null)
   const activeSessionRef = useRef(currentSessionId)
   const contextMenuRef = useRef(null)
+  const quickToolsRef = useRef(null)
 
-  // Auto-grow textarea up to 4 lines
   useEffect(() => {
     const ta = textareaRef.current
     if (!ta) return
     ta.style.height = 'auto'
-    ta.style.height = `${Math.min(ta.scrollHeight, 120)}px`
+    ta.style.height = `${Math.min(ta.scrollHeight, 132)}px`
   }, [input])
 
-  // Fetch courses list for context switching
   const { data: courses = [] } = useQuery({
     queryKey: ['courses'],
     queryFn: getCourses,
@@ -95,7 +96,6 @@ export function Chat() {
 
   const courseTopics = currentCourse?.topics || []
 
-  // Load chat sessions from backend
   useEffect(() => {
     async function loadSessions() {
       if (!user?.$id) return
@@ -112,7 +112,6 @@ export function Chat() {
     loadSessions()
   }, [user?.$id])
 
-  // Handle URL prompt query parameter
   const initialPromptProcessed = useRef(false)
   useEffect(() => {
     const urlPrompt = searchParams.get('prompt')
@@ -122,7 +121,6 @@ export function Chat() {
     }
   }, [searchParams])
 
-  // Optional course/topic context from URL (e.g. AI Tutor handoff from Learn)
   useEffect(() => {
     const urlCourse = searchParams.get('course')
     if (urlCourse) setSelectedCourseCode(urlCourse.toUpperCase())
@@ -130,40 +128,48 @@ export function Chat() {
     if (urlTopic) setSelectedTopicId(urlTopic)
   }, [searchParams])
 
-  // Current session object and messages
   const currentSession = sessions.find((s) => s.id === currentSessionId)
   const messages = currentSession?.messages || []
 
-  // Scroll to bottom when messages update
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages.length, isLoading])
 
-  // Close context menu when clicking outside (but not on the menu itself)
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (contextMenuSessionId && contextMenuRef.current && !contextMenuRef.current.contains(e.target)) {
         setContextMenuSessionId(null)
         setConfirmDeleteId(null)
       }
+      if (quickToolsOpen && quickToolsRef.current && !quickToolsRef.current.contains(e.target)) {
+        setQuickToolsOpen(false)
+      }
+    }
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setQuickToolsOpen(false)
+        setContextMenuSessionId(null)
+        setConfirmDeleteId(null)
+      }
     }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [contextMenuSessionId])
+    document.addEventListener('keydown', handleEsc)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleEsc)
+    }
+  }, [contextMenuSessionId, quickToolsOpen])
 
-  // Keep active session ref in sync
   useEffect(() => {
     activeSessionRef.current = currentSessionId
   }, [currentSessionId])
 
-  // Toast helper
   const showToast = (type, message, duration = 3000) => {
     if (toast?.timeoutId) clearTimeout(toast.timeoutId)
     const timeoutId = setTimeout(() => setToast(null), duration)
     setToast({ type, message, timeoutId })
   }
 
-  // Create a new chat session
   const handleNewChat = async () => {
     try {
       const title = selectedCourseCode !== 'ALL'
@@ -185,7 +191,6 @@ export function Chat() {
     }
   }
 
-  // Delete a chat session (two-step inline confirmation)
   const handleDeleteSession = async (sessionId) => {
     if (confirmDeleteId !== sessionId) {
       setConfirmDeleteId(sessionId)
@@ -194,10 +199,8 @@ export function Chat() {
 
     try {
       await deleteChatSession(sessionId)
-
       setSessions((prev) => prev.filter((s) => s.id !== sessionId))
 
-      // If the deleted session was the active one, switch to another
       if (activeSessionRef.current === sessionId) {
         const remaining = sessions.filter((s) => s.id !== sessionId)
         const nextId = remaining.length > 0 ? remaining[0].id : null
@@ -215,7 +218,6 @@ export function Chat() {
     }
   }
 
-  // Open context menu for session
   const openSessionContextMenu = (e, sessionId) => {
     e.preventDefault()
     e.stopPropagation()
@@ -223,7 +225,6 @@ export function Chat() {
     setContextMenuPosition({ x: e.clientX, y: e.clientY })
   }
 
-  // Handle file uploads (image / text)
   const handleFileUpload = (e) => {
     const files = Array.from(e.target.files || [])
     if (!files.length) return
@@ -263,7 +264,6 @@ export function Chat() {
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
-  // Send message
   const handleSend = async (messageText) => {
     const content = (typeof messageText === 'string' ? messageText : input).trim()
     if ((!content && attachments.length === 0) || isLoading) return
@@ -295,7 +295,6 @@ export function Chat() {
       created_at: new Date().toISOString(),
     }
 
-    // Optimistically update session
     setSessions((prev) =>
       prev.map((s) =>
         s.id === activeSessionId
@@ -340,7 +339,7 @@ export function Chat() {
       console.error('Failed to get response:', error)
       const errorMsg = {
         role: 'assistant',
-        content: '**Could not reach the AI Tutor.** Please check your connection or try another prompt.',
+        content: '**Nova could not connect right now.** Please check your connection or try another prompt.',
         created_at: new Date().toISOString(),
       }
       setSessions((prev) =>
@@ -355,18 +354,17 @@ export function Chat() {
     }
   }
 
-  // Export current chat to Markdown
   const handleExportMarkdown = () => {
     if (!messages.length) return
-    let md = `# Euno AI Tutor Session\n**Course:** ${selectedCourseCode}\n**Date:** ${new Date().toLocaleDateString()}\n\n---\n\n`
+    let md = `# Nova — Euno AI Tutor Session\n**Course:** ${selectedCourseCode}\n**Date:** ${new Date().toLocaleDateString()}\n\n---\n\n`
     messages.forEach((m) => {
-      md += `### ${m.role === 'user' ? 'Student' : 'AI Tutor'}\n${m.content}\n\n`
+      md += `### ${m.role === 'user' ? 'Student' : 'Nova'}\n${m.content}\n\n`
     })
     const blob = new Blob([md], { type: 'text/markdown' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `euno-chat-${Date.now()}.md`
+    a.download = `euno-nova-chat-${Date.now()}.md`
     a.click()
     URL.revokeObjectURL(url)
     showToast('success', 'Chat exported.')
@@ -374,14 +372,11 @@ export function Chat() {
 
   const handleCopyMessage = (text) => {
     navigator.clipboard.writeText(text)
-    showToast('success', 'Copied.')
+    showToast('success', 'Copied to clipboard.')
   }
 
-  // Get context display text
   const getContextDisplay = () => {
-    if (selectedCourseCode === 'ALL') {
-      return { title: '', subtitle: '' }
-    }
+    if (selectedCourseCode === 'ALL') return { title: '', subtitle: '' }
     const courseName = currentCourse?.title || selectedCourseCode
     if (selectedTopicId !== 'ALL') {
       const topic = courseTopics.find((t) => (t.topic_id || t.id) === selectedTopicId)
@@ -391,10 +386,10 @@ export function Chat() {
   }
 
   const contextDisplay = getContextDisplay()
-
-  // Compute chat title for the header
-  const chatTitle = currentSession?.title ||
-    (messages.length > 0 ? messages.find(m => m.role === 'user')?.content?.slice(0, 40) || '' : '') || 'New Chat'
+  const chatTitle =
+    currentSession?.title ||
+    (messages.length > 0 ? messages.find((m) => m.role === 'user')?.content?.slice(0, 40) || '' : '') ||
+    'New Chat'
 
   const formatTime = (iso) => {
     try {
@@ -407,28 +402,44 @@ export function Chat() {
   return (
     <div className="sf-app-body sf-chat-page">
       <div className={`sf-dashboard-layout ${sidebarOpen ? '' : 'sidebar-collapsed'}`}>
-        {/* ─── Left Collapsible Sidebar ───────────────────────────────────── */}
+        {/* Left Collapsible Sidebar */}
         <aside
           className={`sf-chat-sidebar ${sidebarOpen ? 'is-open' : ''}`}
           id="gpt-sidebar"
-          aria-label="Chat history and settings"
+          aria-label="Chat history and navigation"
         >
-          {/* Brand Logo */}
-          <NavLink className="sf-chat-brand" to="/dashboard" onClick={() => setSidebarOpen(false)}>
-            <img src="/icons/logo.png" alt="Euno Logo" className="sf-chat-brand-logo" />
-            <span>Euno</span>
-          </NavLink>
+          <div className="sf-chat-sidebar-top">
+            <NavLink className="sf-chat-brand" to="/dashboard" onClick={() => setSidebarOpen(false)}>
+              <img src="/icons/logo-green-mark.png" onError={(e) => { e.currentTarget.src = '/icons/logo.png' }} alt="Euno Logo" className="sf-chat-brand-logo" />
+              <span>Euno</span>
+            </NavLink>
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              className="sf-chat-btn-close"
+              aria-label="Close sidebar"
+            >
+              <X size={16} />
+            </button>
+          </div>
 
-          {/* Scrollable area: conversations */}
+          <button
+            type="button"
+            onClick={handleNewChat}
+            className="sf-chat-btn-new"
+          >
+            <Plus size={16} aria-hidden="true" />
+            <span>New chat</span>
+          </button>
+
           <div className="sf-chat-sidebar-scroll">
-            {/* Recent Chats Section */}
             <div className="sf-chat-sidebar-section">
               <div className="sf-chat-sidebar-section-title">Recent Chats</div>
               <div className="sf-conversations-list" id="conversations-list">
                 {sessions.length === 0 ? (
                   <div className="sf-empty-chats">
                     <Clock size={20} className="sf-chat-icon" aria-hidden="true" />
-                    <p>Your saved chats will appear here.</p>
+                    <p>Your conversations with Nova will appear here.</p>
                   </div>
                 ) : (
                   sessions.map((sess) => {
@@ -445,29 +456,29 @@ export function Chat() {
                         key={sess.id}
                         onClick={() => {
                           setCurrentSessionId(sess.id)
-                          if (window.innerWidth < 1024) setSidebarOpen(false)
+                          if (window.innerWidth < 900) setSidebarOpen(false)
                         }}
                         onContextMenu={(e) => openSessionContextMenu(e, sess.id)}
                         className={`sf-conversation-item ${isActive ? 'is-active' : ''} ${isContextMenuOpen ? 'is-context-open' : ''}`}
                       >
-                        <MessageSquare size={15} className={`sf-conversation-icon ${isActive ? 'is-active' : ''}`} />
+                        <MessageSquare size={15} className="sf-conversation-icon" />
                         <span className="sf-conversation-title">{sess.title || 'New chat'}</span>
                         {sessionDate && <span className="sf-conversation-date">{sessionDate}</span>}
                         <button
+                          type="button"
                           onClick={(e) => openSessionContextMenu(e, sess.id)}
                           className="sf-conversation-menu"
                           aria-label="Session options"
                         >
                           <MoreHorizontal size={14} className="sf-chat-icon" />
                         </button>
-                        {/* Inline context menu (no portal — renders where clicked) */}
                         {isContextMenuOpen && (
                           <div
                             ref={contextMenuRef}
                             className="sf-session-context-menu"
                             style={{
-                              left: Math.min(contextMenuPosition.x, window.innerWidth - 200),
-                              top: Math.min(contextMenuPosition.y, window.innerHeight - 80),
+                              left: Math.min(contextMenuPosition.x, window.innerWidth - 208),
+                              top: Math.min(contextMenuPosition.y, window.innerHeight - 120),
                               position: 'fixed',
                               zIndex: 1000,
                             }}
@@ -477,6 +488,7 @@ export function Chat() {
                               <>
                                 <p className="sf-context-menu-warning">Delete this chat permanently?</p>
                                 <button
+                                  type="button"
                                   onClick={() => handleDeleteSession(sess.id)}
                                   className="sf-context-menu-item is-danger"
                                 >
@@ -484,6 +496,7 @@ export function Chat() {
                                   <span>Yes, delete</span>
                                 </button>
                                 <button
+                                  type="button"
                                   onClick={() => setConfirmDeleteId(null)}
                                   className="sf-context-menu-item"
                                 >
@@ -492,6 +505,7 @@ export function Chat() {
                               </>
                             ) : (
                               <button
+                                type="button"
                                 onClick={() => handleDeleteSession(sess.id)}
                                 className="sf-context-menu-item"
                               >
@@ -506,15 +520,9 @@ export function Chat() {
                   })
                 )}
               </div>
-              {sessions.length > 0 && (
-                <div className="sf-chat-scroll-hint" aria-hidden="true">
-                  see more
-                </div>
-              )}
             </div>
           </div>
 
-          {/* Sidebar User Info */}
           <div className="sf-chat-sidebar-user">
             <div className="sf-chat-avatar">
               {user?.full_name?.charAt(0).toUpperCase() || user?.username?.charAt(0).toUpperCase() || 'U'}
@@ -535,21 +543,21 @@ export function Chat() {
           />
         )}
 
-        {/* ─── Main Chat Stage ────────────────────────────────────────────────── */}
+        {/* Main Chat Stage — proper 3-row flex column: Header | Scrollable Messages | Composer */}
         <div className="sf-chat-stage">
-          {/* Euno chat header */}
           <header className="sf-chat-header">
             <div className="sf-chat-header-left">
               <button
+                type="button"
                 onClick={() => setSidebarOpen((open) => !open)}
                 className="sf-chat-btn-menu"
                 id="sidebar-open-btn"
-                title={sidebarOpen ? 'Close chat history' : 'Open chat history'}
-                aria-label={sidebarOpen ? 'Close chat history' : 'Open chat history'}
+                title={sidebarOpen ? 'Hide chat history' : 'Show chat history'}
+                aria-label={sidebarOpen ? 'Hide chat history' : 'Show chat history'}
                 aria-expanded={sidebarOpen}
                 aria-controls="gpt-sidebar"
               >
-                <Menu size={18} className="sf-chat-icon" />
+                <Menu size={18} />
               </button>
 
               <button
@@ -562,8 +570,13 @@ export function Chat() {
                   navigate(Number.isInteger(historyIndex) && historyIndex > 0 ? -1 : '/dashboard')
                 }}
               >
-                <ArrowLeft size={18} className="sf-chat-icon" />
+                <ArrowLeft size={18} />
               </button>
+
+              <div className="sf-chat-nova-badge" aria-label="Nova AI Tutor">
+                <NovaAvatar size={24} alt="" />
+                <span className="sf-chat-nova-name">Nova</span>
+              </div>
 
               <div className="sf-chat-title-display">
                 <span className="sf-chat-title-text">{chatTitle}</span>
@@ -574,46 +587,69 @@ export function Chat() {
             </div>
 
             <div className="sf-chat-header-right">
+              <label className="sf-chat-course-select-wrap" title="Focus course context">
+                <BookOpen size={14} aria-hidden="true" />
+                <select
+                  className="sf-chat-course-select"
+                  aria-label="Select course context"
+                  value={selectedCourseCode}
+                  onChange={(e) => {
+                    setSelectedCourseCode(e.target.value)
+                    setSelectedTopicId('ALL')
+                  }}
+                >
+                  <option value="ALL">All courses</option>
+                  {courses.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.code}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
               <button
+                type="button"
                 onClick={handleExportMarkdown}
                 className="sf-chat-btn-export"
                 title="Export chat to Markdown"
                 aria-label="Export chat"
                 disabled={!messages.length || isLoading}
               >
-                <Download size={16} className="sf-chat-icon" />
+                <Download size={15} />
                 <span>Export</span>
               </button>
               <button
+                type="button"
                 onClick={handleNewChat}
                 className="sf-chat-btn-new-chat"
                 title="Start a new chat"
                 aria-label="New chat"
               >
-                <Plus size={15} className="sf-chat-icon" />
+                <Plus size={15} />
                 <span>New chat</span>
               </button>
             </div>
           </header>
 
-          {/* Messages Container */}
+          {/* Messages Scroll Region */}
           <div className="sf-chat-messages" id="messages-container">
             <div className="sf-chat-messages-inner" id="messages-inner">
               {messages.length === 0 ? (
-                /* Empty State Hero & Suggestion Cards */
                 <div className="sf-chat-empty">
-                  <div className="sf-chat-empty-greeting">
+                  <div className="sf-chat-empty-hero">
+                    <div className="sf-chat-empty-mascot">
+                      <NovaAvatar size={64} alt="Nova study mascot" />
+                    </div>
                     <h1 className="sf-chat-empty-title">
                       {selectedCourseCode === 'ALL'
-                        ? 'Where should we start?'
+                        ? "Hi, I'm Nova. Where should we start?"
                         : `Work through ${selectedCourseCode}`}
                     </h1>
                     <p className="sf-chat-empty-sub">
-                      Your AI Tutor uses your study notes. Ask a question or choose a task below.
+                      I&apos;m grounded in your Euno course notes. Ask a question, paste a problem, or pick a study task below.
                     </p>
                   </div>
 
-                  {/* Suggested study prompts */}
                   <div className="sf-chat-suggestions">
                     {PRESET_SUGGESTIONS.map((suggestion, idx) => (
                       <button
@@ -624,7 +660,7 @@ export function Chat() {
                         disabled={isLoading}
                       >
                         <div className={`sf-suggestion-icon ${suggestion.iconBg}`} aria-hidden="true">
-                          <suggestion.icon size={22} />
+                          <suggestion.icon size={19} />
                         </div>
                         <div className="sf-suggestion-text">
                           <span className="sf-suggestion-title">{suggestion.title}</span>
@@ -633,10 +669,8 @@ export function Chat() {
                       </button>
                     ))}
                   </div>
-
                 </div>
               ) : (
-                /* Message List */
                 <div className="sf-chat-message-list">
                   {messages.map((msg, idx) => (
                     <div
@@ -645,39 +679,46 @@ export function Chat() {
                     >
                       {msg.role === 'assistant' && (
                         <div className="sf-msg-avatar">
-                          <img src="/icons/logo.png" alt="" />
+                          <NovaAvatar size={22} alt="" />
                         </div>
                       )}
-                      <div className="sf-msg-bubble">
-                        <MarkdownRenderer content={msg.content} />
-                        {msg.role === 'assistant' && (
-                          <div className="sf-msg-actions">
-                            <button
-                              type="button"
-                              className="sf-msg-btn-copy"
-                              onClick={() => handleCopyMessage(msg.content)}
-                              aria-label="Copy message"
-                              title="Copy"
-                            >
-                              <Copy size={14} className="sf-chat-icon" />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                      <div className="sf-msg-meta">
-                        <span className="sf-msg-role">{msg.role === 'user' ? 'You' : 'AI Tutor'}</span>
-                        <span className="sf-msg-time">{formatTime(msg.created_at)}</span>
+                      <div className="sf-msg-body">
+                        <div className="sf-msg-bubble">
+                          <MarkdownRenderer content={msg.content} />
+                          {msg.role === 'assistant' && (
+                            <div className="sf-msg-actions">
+                              <button
+                                type="button"
+                                className="sf-msg-btn-copy"
+                                onClick={() => handleCopyMessage(msg.content)}
+                                aria-label="Copy message"
+                                title="Copy"
+                              >
+                                <Copy size={13} />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="sf-msg-meta">
+                          <span className="sf-msg-role">{msg.role === 'user' ? 'You' : 'Nova'}</span>
+                          <span className="sf-msg-time">{formatTime(msg.created_at)}</span>
+                        </div>
                       </div>
                     </div>
                   ))}
                   {isLoading && (
                     <div className="sf-chat-message sf-msg-assistant sf-msg-loading">
                       <div className="sf-msg-avatar">
-                        <img src="/icons/logo.png" alt="" />
+                        <NovaAvatar size={22} alt="" />
                       </div>
-                      <div className="sf-msg-bubble">
-                        <div className="sf-thinking">
-                          <span /><span /><span />
+                      <div className="sf-msg-body">
+                        <div className="sf-msg-bubble">
+                          <div className="sf-thinking" aria-label="Nova is thinking">
+                            <span /><span /><span />
+                          </div>
+                        </div>
+                        <div className="sf-msg-meta">
+                          <span className="sf-msg-role">Nova is thinking…</span>
                         </div>
                       </div>
                     </div>
@@ -688,16 +729,15 @@ export function Chat() {
             </div>
           </div>
 
-          {/* Input Composer */}
+          {/* Input Composer Dock (flex footer — never clips messages or cards) */}
           <div className="sf-chat-input-dock">
-            <div className="sf-chat-input-wrapper">
-              {/* Quick Prompt Pills Bar */}
+            <div className="sf-chat-input-wrapper" ref={quickToolsRef}>
               {messages.length > 0 && (
                 <div
                   className="sf-chat-quick-chips"
                   id="sf-chat-quick-chips"
                   role="group"
-                  aria-label="Suggested follow-up prompts; scroll horizontally for more"
+                  aria-label="Suggested follow-up prompts"
                 >
                   <button
                     type="button"
@@ -742,9 +782,86 @@ export function Chat() {
                 </div>
               )}
 
-              <div className="sf-chat-capsule" id="input-capsule">
-                {/* Quick tool prompt button */}
+              {attachments.length > 0 && (
+                <div className="sf-chat-attachment-tray is-visible" id="attachment-tray">
+                  {attachments.map((att, idx) => (
+                    <div key={idx} className="sf-chat-attachment-chip">
+                      <Paperclip size={12} aria-hidden="true" />
+                      <span>{att.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => setAttachments((prev) => prev.filter((_, i) => i !== idx))}
+                        className="sf-chat-attachment-remove"
+                        aria-label="Remove attachment"
+                      >
+                        <X size={12} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className={`sf-chat-quick-tools ${quickToolsOpen ? 'is-open' : ''}`} id="quick-tools-menu">
                 <button
+                  type="button"
+                  className="sf-chat-quick-tool"
+                  onClick={() => {
+                    setQuickToolsOpen(false)
+                    fileInputRef.current?.click()
+                  }}
+                >
+                  <Paperclip size={15} />
+                  <span>Attach image or note file</span>
+                </button>
+                <button
+                  type="button"
+                  className="sf-chat-quick-tool"
+                  onClick={() => {
+                    setQuickToolsOpen(false)
+                    handleSend('Explain this topic with a simple example, then give me a short practice task.')
+                  }}
+                >
+                  <Sparkles size={15} />
+                  <span>Explain + practice</span>
+                </button>
+                <button
+                  type="button"
+                  className="sf-chat-quick-tool"
+                  onClick={() => {
+                    setQuickToolsOpen(false)
+                    handleSend('Quiz me with 5 exam-style questions. Hide the answers until after the questions.')
+                  }}
+                >
+                  <FileQuestion size={15} />
+                  <span>Quiz me</span>
+                </button>
+                <button
+                  type="button"
+                  className="sf-chat-quick-tool"
+                  onClick={() => {
+                    setQuickToolsOpen(false)
+                    handleSend('Turn this into concise flashcards with question and answer pairs.')
+                  }}
+                >
+                  <Brain size={15} />
+                  <span>Make flashcards</span>
+                </button>
+                <button
+                  type="button"
+                  className="sf-chat-quick-tool"
+                  onClick={() => {
+                    setQuickToolsOpen(false)
+                    handleSend('Summarize the key points and list common exam traps.')
+                  }}
+                >
+                  <Zap size={15} />
+                  <span>Summarize</span>
+                </button>
+              </div>
+
+              <div className="sf-chat-capsule" id="input-capsule">
+                <button
+                  type="button"
                   className="sf-chat-tool-btn"
                   id="capsule-tool-btn"
                   title="Quick actions & file upload"
@@ -753,7 +870,7 @@ export function Chat() {
                   aria-controls="quick-tools-menu"
                   onClick={() => setQuickToolsOpen((v) => !v)}
                 >
-                  <Plus size={18} className="sf-chat-icon" />
+                  <Plus size={18} />
                 </button>
                 <input
                   type="file"
@@ -776,7 +893,7 @@ export function Chat() {
                       handleSend()
                     }
                   }}
-                  placeholder={isLoading ? 'AI Tutor is thinking…' : 'Ask a question, paste notes, or work through an exam problem…'}
+                  placeholder={isLoading ? 'Nova is thinking…' : 'Ask Nova a question, paste notes, or solve an exam problem…'}
                   rows={1}
                   className="sf-chat-textarea"
                   disabled={isLoading}
@@ -784,7 +901,6 @@ export function Chat() {
                   spellCheck={false}
                 />
 
-                {/* Morphing Circular Send / Stop Button */}
                 <button
                   type="button"
                   onClick={() => handleSend()}
@@ -792,85 +908,12 @@ export function Chat() {
                   disabled={isLoading || (!input.trim() && attachments.length === 0)}
                   aria-label="Send message"
                 >
-                  <Send size={20} className="sf-chat-icon" />
-                </button>
-              </div>
-
-              <div className={`sf-chat-attachment-tray ${attachments.length > 0 ? 'is-visible' : ''}`} id="attachment-tray">
-                {attachments.map((att, idx) => (
-                  <div key={idx} className="sf-chat-attachment-chip">
-                    <span>{att.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => setAttachments((prev) => prev.filter((_, i) => i !== idx))}
-                      className="sf-chat-attachment-remove"
-                      aria-label="Remove attachment"
-                    >
-                      <X size={12} className="sf-chat-icon" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-              <div className={`sf-chat-quick-tools ${quickToolsOpen ? 'is-open' : ''}`} id="quick-tools-menu">
-                <button
-                  type="button"
-                  className="sf-chat-quick-tool"
-                  onClick={() => {
-                    setQuickToolsOpen(false)
-                    fileInputRef.current?.click()
-                  }}
-                >
-                  <Paperclip size={14} className="sf-chat-icon" />
-                  <span>Attach image or note file</span>
-                </button>
-                <button
-                  type="button"
-                  className="sf-chat-quick-tool"
-                  onClick={() => {
-                    setQuickToolsOpen(false)
-                    handleSend('Explain this topic with a simple example, then give me a short practice task.')
-                  }}
-                >
-                  <Sparkles size={14} className="sf-chat-icon" />
-                  <span>Explain + practice</span>
-                </button>
-                <button
-                  type="button"
-                  className="sf-chat-quick-tool"
-                  onClick={() => {
-                    setQuickToolsOpen(false)
-                    handleSend('Quiz me with 5 exam-style questions. Hide the answers until after the questions.')
-                  }}
-                >
-                  <Bot size={14} className="sf-chat-icon" />
-                  <span>Quiz me</span>
-                </button>
-                <button
-                  type="button"
-                  className="sf-chat-quick-tool"
-                  onClick={() => {
-                    setQuickToolsOpen(false)
-                    handleSend('Turn this into concise flashcards with question and answer pairs.')
-                  }}
-                >
-                  <FileQuestion size={14} className="sf-chat-icon" />
-                  <span>Make flashcards</span>
-                </button>
-                <button
-                  type="button"
-                  className="sf-chat-quick-tool"
-                  onClick={() => {
-                    setQuickToolsOpen(false)
-                    handleSend('Summarize the key points and list common exam traps.')
-                  }}
-                >
-                  <Zap size={14} className="sf-chat-icon" />
-                  <span>Summarize</span>
+                  <Send size={17} />
                 </button>
               </div>
 
               <div className="sf-chat-disclaimer">
-                AI Tutor works from your Euno notes. Check important formulas against your course material.
+                Nova works from your Euno notes. Double-check important formulas against your course material.
               </div>
             </div>
           </div>

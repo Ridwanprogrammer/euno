@@ -39,7 +39,7 @@ export function Sidebar({ isOpen, onClose, user }) {
       <aside className={`sf-sidebar ${isOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         <div className="sf-sidebar-brand-row">
           <NavLink to="/dashboard" onClick={onClose} className="sf-sidebar-brand" aria-label="Euno home">
-            <img src="/icons/logo.png" alt="" className="sf-sidebar-logo" />
+            <img src="/icons/logo-green-mark.png" alt="" className="sf-sidebar-logo" />
             <span className="sf-sidebar-wordmark">Euno</span>
           </NavLink>
           <button type="button" className="sf-sidebar-close" onClick={onClose} aria-label="Close navigation">

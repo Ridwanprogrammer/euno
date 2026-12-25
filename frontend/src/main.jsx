@@ -14,6 +14,7 @@ import './theme/learning.css'
 import './theme/media.css'
 import './theme/loading.css'
 import './theme/light.css'
+import './theme/nova.css'
 import 'katex/dist/katex.min.css'
 
 const queryClient = new QueryClient({
@@ -27,10 +28,11 @@ const queryClient = new QueryClient({
 })
 
 // Packaged shells load a single local document, so history routing would 404 on
-// reload. Hash routing keeps every route inside that document.
+// reload. Hash routing keeps every route inside that document. The preload bridge
+// is the reliable marker now that packaged builds run on a local HTTP origin.
 const isPackagedShell =
   typeof window !== 'undefined' &&
-  (window.location.protocol === 'file:' || window.location.protocol === 'euno:')
+  (Boolean(window.eunoDesktop?.isDesktop) || window.location.protocol === 'file:')
 
 const Router = isPackagedShell ? HashRouter : BrowserRouter
 

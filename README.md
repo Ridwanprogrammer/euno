@@ -98,7 +98,7 @@ Run these from `frontend/`:
 | `npm run electron:build:dir` | Unpacked Windows app in `release/desktop/` |
 | `npm run electron:build` | Windows installer + portable `.exe` |
 
-See [frontend/DESKTOP.md](frontend/DESKTOP.md) for desktop details, including the `euno://app` origin that must be allowed in Appwrite.
+See [frontend/DESKTOP.md](frontend/DESKTOP.md) for desktop details, including the local HTTP origin the packaged app uses to call Appwrite.
 
 ## Deployment
 

@@ -261,9 +261,9 @@
   --sf-cyan: #2ba9ff;
   border-color: color-mix(in srgb, var(--sf-cyan) 22%, transparent);
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 96%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 94%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 92%, transparent) 100%),
-    linear-gradient(0deg, color-mix(in srgb, var(--sf-blue) 18%, transparent), transparent 60%),
-    url('/images/hero.png') right center / auto 158% no-repeat;
+    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 88%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 72%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 45%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--sf-blue) 16%, transparent), transparent 60%),
+    url('/images/bg-abstract-mesh.jpg') center / cover no-repeat;
   box-shadow: var(--sf-shadow-2);
   color: var(--sf-on-dark);
 }

@@ -1,0 +1,430 @@
+/* Nova mascot & app-wide onboarding guide */
+
+.sf-nova-img,
+.sf-nova-fallback {
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.sf-nova-fallback svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sf-nova-root {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.sf-nova-root > * {
+  pointer-events: auto;
+}
+
+.sf-nova-fab-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sf-nova-nudge {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 999px;
+  background: var(--sf-light-surface);
+  color: var(--sf-light-text);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(10, 23, 41, 0.14);
+  cursor: pointer;
+  white-space: nowrap;
+  animation: sfNovaSlideIn 260ms var(--sf-ease);
+  transition: transform 160ms var(--sf-ease), border-color 160ms var(--sf-ease);
+}
+
+.sf-nova-nudge:hover {
+  transform: translateY(-1px);
+  border-color: #10b981;
+}
+
+.sf-nova-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid rgba(10, 99, 230, 0.24);
+  border-radius: 18px;
+  background: var(--sf-light-surface);
+  color: var(--sf-light-text);
+  box-shadow:
+    0 12px 30px rgba(6, 16, 28, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+  cursor: pointer;
+  transition: transform 180ms var(--sf-ease), box-shadow 180ms var(--sf-ease), border-color 180ms var(--sf-ease);
+}
+
+.sf-nova-fab:hover {
+  transform: translateY(-2px);
+  border-color: #10b981;
+  box-shadow:
+    0 16px 36px rgba(6, 16, 28, 0.2),
+    0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.sf-nova-fab.is-open {
+  background: var(--sf-navy);
+  color: var(--sf-on-dark);
+  border-color: var(--sf-navy);
+}
+
+.sf-nova-fab.is-pulsing::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 22px;
+  border: 2px solid rgba(16, 185, 129, 0.45);
+  animation: sfNovaPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.sf-nova-status-dot {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #10b981;
+  border: 2px solid var(--sf-light-surface);
+}
+
+/* Popover dialog */
+.sf-nova-panel {
+  width: min(332px, calc(100vw - 2rem));
+  border: 1px solid var(--sf-light-line-strong);
+  border-radius: 18px;
+  background: var(--sf-light-surface);
+  color: var(--sf-light-text);
+  box-shadow: 0 22px 54px rgba(6, 16, 28, 0.2);
+  overflow: hidden;
+  animation: sfNovaSlideIn 220ms var(--sf-ease);
+}
+
+.sf-nova-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(135deg, #06101c 0%, #0e2038 100%);
+  color: var(--sf-on-dark);
+}
+
+.sf-nova-panel-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.sf-nova-panel-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.sf-nova-panel-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.sf-nova-panel-sub {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.7rem;
+  color: #9bb0c7;
+}
+
+.sf-nova-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf3ff;
+  cursor: pointer;
+  transition: background 150ms var(--sf-ease);
+}
+
+.sf-nova-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sf-nova-panel-body {
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sf-nova-tip {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--sf-light-text-2);
+}
+
+.sf-nova-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--sf-light-line);
+  border-radius: 12px;
+  background: var(--sf-light-surface-2);
+}
+
+.sf-nova-step-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.sf-nova-step-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--sf-light-text);
+}
+
+.sf-nova-step-text {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--sf-light-text-2);
+}
+
+.sf-nova-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.sf-nova-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sf-light-line-strong);
+  transition: width 180ms var(--sf-ease), background 180ms var(--sf-ease);
+}
+
+.sf-nova-dot.is-active {
+  width: 18px;
+  background: #10b981;
+}
+
+.sf-nova-tour-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sf-nova-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sf-nova-link-btn {
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--sf-light-text-3);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sf-nova-link-btn:hover {
+  color: var(--sf-light-text);
+}
+
+.sf-nova-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 32px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 150ms var(--sf-ease), border-color 150ms var(--sf-ease);
+}
+
+.sf-nova-btn--ghost {
+  background: transparent;
+  border-color: var(--sf-light-line-strong);
+  color: var(--sf-light-text-2);
+}
+
+.sf-nova-btn--ghost:hover {
+  background: var(--sf-light-surface-3);
+  color: var(--sf-light-text);
+}
+
+.sf-nova-btn--primary {
+  background: var(--sf-light-accent);
+  color: #ffffff;
+}
+
+.sf-nova-btn--primary:hover {
+  background: #004ea6;
+}
+
+.sf-nova-btn--emerald {
+  background: #059669;
+  color: #ffffff;
+}
+
+.sf-nova-btn--emerald:hover {
+  background: #047857;
+}
+
+.sf-nova-shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--sf-light-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sf-light-accent);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms var(--sf-ease), border-color 150ms var(--sf-ease);
+}
+
+.sf-nova-shortcut-row:hover {
+  background: rgba(10, 99, 230, 0.06);
+  border-color: var(--sf-light-accent);
+}
+
+.sf-nova-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.sf-nova-quick-grid button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--sf-light-line);
+  border-radius: 10px;
+  background: var(--sf-light-surface-2);
+  color: var(--sf-light-text);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms var(--sf-ease), background 150ms var(--sf-ease);
+}
+
+.sf-nova-quick-grid button:hover {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.07);
+}
+
+.sf-nova-chat-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0a63e6 0%, #059669 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms var(--sf-ease), transform 150ms var(--sf-ease);
+}
+
+.sf-nova-chat-cta:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.sf-nova-cta-arrow {
+  margin-left: auto;
+}
+
+@keyframes sfNovaSlideIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sfNovaPulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+@media (max-width: 560px) {
+  .sf-nova-root {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .sf-nova-nudge {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-nova-nudge,
+  .sf-nova-panel,
+  .sf-nova-fab.is-pulsing::after {
+    animation: none;
+  }
+}

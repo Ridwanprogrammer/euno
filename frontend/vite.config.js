@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
-  // Relative assets work on the web, in Electron's custom scheme and in Android's WebView.
+  // Relative assets work on the web, in the Electron local server and in Android's WebView.
   base: './',
   plugins: [react()],
   resolve: {

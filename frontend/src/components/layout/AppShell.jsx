@@ -4,6 +4,7 @@ import { useAuth } from "../../stores/authStore";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { CommandPalette } from "../ui/CommandPalette";
+import { NovaGuide } from "../NovaGuide";
 
 export function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -49,6 +50,7 @@ export function AppShell() {
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
       />
+      <NovaGuide />
     </div>
   );
 }

@@ -27,7 +27,7 @@ export function MarketingShell({ activePage, children }) {
       <header className="sf-landing-nav">
         <div className="sf-landing-wrap sf-landing-nav__inner">
           <Link to="/" className="sf-landing-brand" aria-label="Euno home">
-            <img src="/icons/logo.png" alt="" />
+            <img src="/icons/logo-green-mark.png" alt="" />
             <span>Euno</span>
           </Link>
           <nav
@@ -73,7 +73,7 @@ export function MarketingShell({ activePage, children }) {
       <footer className="sf-landing-footer">
         <div className="sf-landing-wrap sf-landing-footer__main">
           <Link to="/" className="sf-landing-brand" aria-label="Euno home">
-            <img src="/icons/logo.png" alt="" />
+            <img src="/icons/logo-green-mark.png" alt="" />
             <span>Euno</span>
             <small>Learn. Grow. Achieve.</small>
           </Link>

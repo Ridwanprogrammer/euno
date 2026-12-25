@@ -23,6 +23,7 @@ import { VerifyEmail } from './pages/VerifyEmail'
 import { Landing } from './pages/Landing'
 import { FeaturesPage } from './pages/Features'
 import { useAuth } from './stores/authStore'
+import { NovaGuide } from './components/NovaGuide'
 import { Loader2 } from 'lucide-react'
 
 function LearningPageLayout() {
@@ -36,7 +37,7 @@ function LearningPageLayout() {
       <div className="sf-learning-shell__inner">
         <header className="sf-learning-header">
           <NavLink to="/dashboard" className="sf-learning-brand" aria-label="Euno dashboard">
-            <img src="/icons/logo.png" alt="" />
+            <img src="/icons/logo-green-mark.png" alt="" />
             <span>Euno</span>
           </NavLink>
           <nav className="sf-learning-nav" aria-label="Learning navigation">
@@ -57,6 +58,7 @@ function LearningPageLayout() {
           <Outlet />
         </main>
       </div>
+      <NovaGuide />
     </div>
   )
 }

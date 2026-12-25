@@ -15,7 +15,7 @@ The same Vite/React app builds a Windows desktop app with Electron. No Next.js o
 
 - `electron/main.cjs` creates the native window and loads the app.
 - In development it loads `http://127.0.0.1:5173`.
-- In packaged builds it serves `dist/` through a secure custom scheme `euno://app`.
+- In packaged builds it serves `dist/` from a local HTTP origin (`http://127.0.0.1:<free port>`). Appwrite rejects custom schemes such as `euno://`, so a local origin is used instead.
 - `electron/preload.cjs` exposes only `window.eunoDesktop` — no Node APIs.
 - `base: './'` in `vite.config.js` keeps built assets relative.
 - Packaged shells use `HashRouter` automatically so routes work from one local document.
@@ -33,7 +33,7 @@ External links open in the system browser.
 
 ## Appwrite / auth origin
 
-Add `euno://app` to your Appwrite console → **Web platforms → Allowed origins** so the packaged app can call Appwrite. Local dev uses `http://127.0.0.1:5173`.
+The packaged app runs on `http://127.0.0.1:<port>`; Appwrite already accepts `localhost`/`127.0.0.1` origins, so no new platform is needed. Do **not** add `euno://app` — Appwrite returns `403 Invalid Scheme` for non-HTTP(S) origins. Local dev uses `http://127.0.0.1:5173`.
 
 ## Notes
 

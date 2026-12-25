@@ -71,7 +71,7 @@ export function FeaturesPage() {
 
             <div className="sf-features-preview" aria-label="Sample guided lesson">
               <div className="sf-features-preview__header">
-                <span className="sf-preview-brand"><img src="/icons/logo.png" alt="" /> Euno</span>
+                <span className="sf-preview-brand"><img src="/icons/logo-green-mark.png" alt="" /> Euno</span>
                 <span className="sf-preview-pill">Guided lesson</span>
               </div>
               <div className="sf-features-preview__context">
@@ -176,7 +176,7 @@ export function FeaturesPage() {
 
       <section className="sf-landing-cta" aria-labelledby="sf-features-cta-title">
         <div className="sf-landing-wrap sf-landing-cta__inner">
-          <img src="/icons/logo.png" alt="" className="sf-landing-cta__mark" />
+          <img src="/icons/logo-green-mark.png" alt="" className="sf-landing-cta__mark" />
           <div>
             <h2 id="sf-features-cta-title">Start with the topic in front of you.</h2>
             <p>Bring your courses, notes, and practice into one study space.</p>

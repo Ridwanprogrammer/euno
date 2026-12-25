@@ -6,6 +6,7 @@ import {
   Brain,
   FileText,
   Lightbulb,
+  MonitorDown,
   Sparkles,
   Target,
 } from 'lucide-react'
@@ -37,7 +38,7 @@ function LessonPreview() {
     <section id="lesson-preview" className="sf-preview-frame" aria-label="Interactive lesson preview">
       <div className="sf-preview-shell">
         <div className="sf-preview-header">
-          <span className="sf-preview-brand"><img src="/icons/logo.png" alt="" /> Euno</span>
+          <span className="sf-preview-brand"><img src="/icons/logo-green-mark.png" alt="" /> Euno</span>
           <span className="sf-preview-pill">Lesson preview</span>
         </div>
         <div className="sf-preview-context">
@@ -98,14 +99,20 @@ export function Landing() {
                 <p className="sf-landing-lede">
                   Euno teaches you, tests your understanding, and helps you study effectively.
                 </p>
-                <div className="sf-landing-actions">
+                <div className="sf-landing-actions" role="group" aria-label="Choose how to use Euno">
                   <Link to="/register" className="sf-landing-cta-btn">
-                    Start learning <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
+                    Use in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
                   </Link>
-                  <Link to="/features" className="sf-landing-demo-link">
-                    <span className="sf-demo-icon"><ArrowRight size={14} aria-hidden="true" /></span>
-                    Explore the features
-                  </Link>
+                  <button
+                    type="button"
+                    className="sf-landing-desktop-option"
+                    disabled
+                    aria-label="Desktop app, coming soon"
+                  >
+                    <MonitorDown size={18} aria-hidden="true" />
+                    <span>Desktop app</span>
+                    <span className="sf-desktop-status">Coming soon</span>
+                  </button>
                 </div>
               </div>
               <LessonPreview />
@@ -178,13 +185,13 @@ export function Landing() {
 
         <section className="sf-landing-cta" aria-labelledby="sf-cta-title">
           <div className="sf-landing-wrap sf-landing-cta__inner">
-            <img src="/icons/logo.png" alt="" className="sf-landing-cta__mark" />
+            <img src="/icons/logo-green-mark.png" alt="" className="sf-landing-cta__mark" />
             <div>
               <h2 id="sf-cta-title">Ready to make study time count?</h2>
               <p>Create an account to open your courses, notes, and study tools.</p>
             </div>
             <Link to="/register" className="sf-landing-cta-btn">
-              Get started free <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
+              Use in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
             </Link>
           </div>
         </section>
