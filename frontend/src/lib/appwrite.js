@@ -31,6 +31,8 @@ export const config = {
 
 export const COLLECTIONS = {
   USERS: 'users',                       // profile doc keyed by Appwrite user $id
+  STUDENT_PROFILES: 'student_profiles',
+  STUDENT_COURSES: 'student_courses',
   DISCIPLINES: 'disciplines',
   COURSES: 'courses',
   TOPICS: 'topics',

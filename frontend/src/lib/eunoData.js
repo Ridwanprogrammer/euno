@@ -18,6 +18,7 @@ import {
   isOfflineMode,
 } from './appwrite'
 import { enrichNormalizedTopic } from '../data/topicEnrichments'
+import { getStudentCourseIds } from './studentData'
 
 const PAGE = 100
 
@@ -345,6 +346,15 @@ export async function getCourses() {
     ...c,
     topics: (byCourse.get(c.id) || []).map((t) => ({ ...t, course: c })),
   }))
+}
+
+export async function getStudentCourses(userId) {
+  const courses = await getCourses()
+  if (isOfflineMode()) return courses
+  if (!userId) return []
+
+  const selectedIds = new Set(await getStudentCourseIds(userId))
+  return courses.filter((course) => selectedIds.has(course.id))
 }
 
 export async function getCourseByCode(code) {

@@ -9,20 +9,6 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 @font-face {
-  font-family: 'Poppins';
-  src: url('/fonts/Poppins-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lemon';
-  src: url('/fonts/Lemon-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Handel';
   src: url('/fonts/HandelGothic Regular.ttf') format('truetype');
   font-weight: 400;
@@ -69,9 +55,9 @@
   --violet: #9ea8ff;
   --glow: rgba(0, 124, 254, 0.18);
 
-  --font-interface: 'Poppins', 'Segoe UI', sans-serif;
-  --font-reading: 'Poppins', 'Segoe UI', sans-serif;
-  --font-hand: 'Lemon', cursive;
+  --font-interface: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-reading: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-hand: 'Handel', var(--font-interface);
   --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
 
   /* Remap Tailwind color utilities to the product palette. */
@@ -645,6 +631,10 @@ body {
   width: 30px;
   height: 30px;
   object-fit: contain;
+}
+
+.sf-learning-brand span {
+  font-family: 'Handel', var(--font-interface);
 }
 
 .sf-learning-brand em {

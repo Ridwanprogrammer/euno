@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { getCourses, getAllTopics } from '../lib/eunoData'
+import { getStudentCourses, getAllTopics } from '../lib/eunoData'
 import { useAuth } from '../stores/authStore'
 import { getSemesterEvents } from '../components/layout/TopBar'
 import { WorkspaceLoading } from '../components/ui/LoadingState'
@@ -33,8 +33,8 @@ export function Dashboard() {
   }, [])
 
   const { data: courses = [], isLoading: coursesLoading } = useQuery({
-    queryKey: ['courses'],
-    queryFn: getCourses,
+    queryKey: ['student-courses', user?.$id],
+    queryFn: () => getStudentCourses(user?.$id),
   })
 
   const { data: topics = [] } = useQuery({
@@ -64,7 +64,7 @@ export function Dashboard() {
           </div>
         </div>
         <div className="sf-dash-stats">
-          <StatTile value={courses.length} label="Enrolled courses" icon={BookOpen} />
+          <StatTile value={courses.length} label="My courses" icon={BookOpen} />
           <StatTile value={topics.length} label="Topics available" icon={FileText} />
           <StatTile value={upcoming.length} label="Upcoming dates" icon={Calendar} />
           <StatTile value={`${completion}%`} label="Topics completed" icon={TrendingUp} />

@@ -75,7 +75,7 @@
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: 0.045em;
-  font-family: 'Handel';
+  font-family: 'Handel', var(--sf-font);
 }
 
 .sf-sidebar-wordmark em {

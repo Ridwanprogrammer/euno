@@ -2,9 +2,9 @@ import { Navigate, useLocation, Outlet } from 'react-router-dom'
 import { useAuth } from '../stores/authStore'
 import { Loader2 } from 'lucide-react'
 
-export function ProtectedRoute({ children, requireAuth = false }) {
+export function ProtectedRoute({ children, requireAuth = false, requireOnboarding = true }) {
   const location = useLocation()
-  const { isAuthenticated, isLoading } = useAuth()
+  const { isAuthenticated, isLoading, user } = useAuth()
 
   if (isLoading) {
     return (
@@ -17,6 +17,10 @@ export function ProtectedRoute({ children, requireAuth = false }) {
   // Guests land on the front door instead of being dropped straight into a login form.
   if (requireAuth && !isAuthenticated) {
     return <Navigate to="/" state={{ from: location }} replace />
+  }
+
+  if (requireAuth && requireOnboarding && user && !user.onboardingComplete) {
+    return <Navigate to="/onboarding" state={{ from: location }} replace />
   }
 
   return children ? <>{children}</> : <Outlet />

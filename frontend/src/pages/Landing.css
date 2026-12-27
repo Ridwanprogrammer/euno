@@ -70,7 +70,7 @@
   font-style: normal;
 }
 .sf-landing-brand span {
-  font-family: "Handel";
+  font-family: "Handel", var(--sf-font);
   letter-spacing: 0.045em;
 }
 .sf-landing-brand small {
@@ -461,7 +461,7 @@
   font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: 0.045em;
-  font-family: "Handel";
+  font-family: "Handel", var(--sf-font);
 }
 .sf-preview-brand img {
   width: 28px;

@@ -4,18 +4,16 @@ import { useAuth } from "../stores/authStore";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 import { Card } from "../components/ui/Card";
-import { Lock, Mail, User } from 'lucide-react';
+import { Lock, Mail } from 'lucide-react';
 
 export function Register() {
   const navigate = useNavigate();
   const location = useLocation();
   const { register } = useAuth();
   const [formData, setFormData] = useState({
-    username: "",
     email: "",
     password: "",
     confirmPassword: "",
-    full_name: "",
   });
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -51,17 +49,12 @@ export function Register() {
     setIsLoading(true);
 
     try {
-      const { verificationEmailSent } = await register({
-        username: formData.username.trim(),
+      await register({
         email: formData.email.trim(),
         password: formData.password,
-        full_name: formData.full_name.trim(),
       });
 
-      navigate(
-        `/login?registered=true&verificationSent=${verificationEmailSent}&email=${encodeURIComponent(formData.email.trim())}`,
-        { state: location.state }
-      );
+      navigate("/onboarding", { replace: true, state: location.state });
     } catch (err) {
       setError(err.message || "Registration failed. Please try again.");
     } finally {
@@ -102,32 +95,6 @@ export function Register() {
                 {error}
               </div>
             )}
-
-            <Input
-              label="Full Name"
-              name="full_name"
-              type="text"
-              value={formData.full_name}
-              onChange={handleChange}
-              placeholder="Enter your full name"
-              leftIcon={<User size={18} />}
-              required
-              autoComplete="name"
-              fullWidth
-            />
-
-            <Input
-              label="Username"
-              name="username"
-              type="text"
-              value={formData.username}
-              onChange={handleChange}
-              placeholder="Choose a username"
-              leftIcon={<User size={18} />}
-              required
-              autoComplete="username"
-              fullWidth
-            />
 
             <Input
               label="Email"

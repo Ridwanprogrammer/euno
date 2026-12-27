@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { getCourses, getDisciplines } from '../lib/eunoData'
+import { getStudentCourses, getDisciplines } from '../lib/eunoData'
 import { CourseCard } from '../components/CourseCard'
 import { Search, X, Cpu, Briefcase, FlaskConical, GraduationCap, BookOpen, SearchX } from 'lucide-react'
+import { useAuth } from '../stores/authStore'
 
 const disciplineIcons = {
   'Computer Science': <Cpu size={15} className="sf-discipline-icon" />,
@@ -14,12 +15,13 @@ const disciplineIcons = {
 }
 
 export function Courses() {
+  const { user } = useAuth()
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedDiscipline, setSelectedDiscipline] = useState('all')
 
   const { data: courses = [], isLoading } = useQuery({
-    queryKey: ['courses'],
-    queryFn: getCourses,
+    queryKey: ['student-courses', user?.$id],
+    queryFn: () => getStudentCourses(user?.$id),
   })
 
   const { data: disciplines = [] } = useQuery({
@@ -62,7 +64,7 @@ export function Courses() {
     <div className="sf-courses-page p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       <div className="sf-page-heading">
         <h1>My courses</h1>
-        <p>Your enrolled courses and everything inside them.</p>
+        <p>Your selected courses and everything inside them.</p>
       </div>
 
       {/* Search & Filter Header Card */}
@@ -131,9 +133,13 @@ export function Courses() {
         {filtered.length === 0 ? (
           <div className="sf-courses-empty col-span-full p-12 sm:p-16 rounded-3xl bg-slate-900/40 border border-dashed border-white/10 text-center space-y-3">
             <SearchX size={48} className="mx-auto text-slate-500 opacity-60" />
-            <h3 className="font-extrabold text-white text-lg">No courses found</h3>
+            <h3 className="font-extrabold text-white text-lg">
+              {courses.length === 0 ? 'No courses in your list yet' : 'No courses found'}
+            </h3>
             <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              No course matches &quot;{searchQuery}&quot;. Try adjusting your keywords or clearing the active discipline filter.
+              {courses.length === 0
+                ? 'You have not added any courses yet. Complete onboarding to choose courses from the Euno catalog.'
+                : `No course matches "${searchQuery}". Try adjusting your keywords or clearing the active discipline filter.`}
             </p>
             <button
               type="button"

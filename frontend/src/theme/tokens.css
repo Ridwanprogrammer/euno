@@ -28,8 +28,8 @@
   --sf-line-strong: rgba(138, 180, 224, 0.24);
 
   /* Type — one interface family, one accent family */
-  --sf-font: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  --sf-font-accent: 'Lemon', cursive;
+  --sf-font: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --sf-font-accent: 'Handel', ui-sans-serif, system-ui, sans-serif;
 
   /* Spatial scale */
   --sf-space-1: 0.25rem;

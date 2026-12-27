@@ -6,8 +6,8 @@ export const APP_CONFIG = {
   institution: {
     name: 'Federal University, Gusau',
     shortName: 'FUGUS',
-    level: '200 Level',
-    semester: '2nd Semester',
+    level: '200L',
+    semester: '1st Semester',
     program: 'B.Sc Computer Science',
   },
 

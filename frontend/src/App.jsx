@@ -20,6 +20,7 @@ import { Register } from './pages/Register'
 import { ForgotPassword } from './pages/ForgotPassword'
 import { ResetPassword } from './pages/ResetPassword'
 import { VerifyEmail } from './pages/VerifyEmail'
+import { Onboarding } from './pages/Onboarding'
 import { Landing } from './pages/Landing'
 import { FeaturesPage } from './pages/Features'
 import { useAuth } from './stores/authStore'
@@ -98,6 +99,10 @@ function AppRoutes() {
       <Route element={<PublicOnlyRoute />}>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+      </Route>
+
+      <Route element={<ProtectedRoute requireAuth={true} requireOnboarding={false} />}>
+        <Route path="/onboarding" element={<Onboarding />} />
       </Route>
 
       {/* Auth links from email must work even while signed in */}

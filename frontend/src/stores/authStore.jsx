@@ -1,8 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import {
   COLLECTIONS,
-  Permission,
-  Role,
   createAccount,
   getSessionUser,
   signIn,
@@ -14,10 +12,10 @@ import {
   requestPasswordReset,
   resetPassword,
   getDoc,
-  createDoc,
   updateDoc,
   isConfigured,
 } from '../lib/appwrite'
+import { getStudentProfile, saveStudentCourses, saveStudentProfile } from '../lib/studentData'
 
 const AuthContext = createContext(null)
 
@@ -30,19 +28,22 @@ export function isOfflineSession() {
 }
 
 /** Normalize an Appwrite account (+ optional profile doc) for the existing UI */
-function normalizeUser(account, profile = {}) {
+function normalizeUser(account, profile = {}, studentProfile = {}) {
   const email = account.email || ''
-  const name = profile.fullName || account.name || account.email?.split('@')[0] || 'Student'
+  const name = studentProfile.fullName || profile.fullName || account.name || account.email?.split('@')[0] || 'Student'
   return {
     ...account,
     full_name: name,
-    username: profile.username || name,
-    university: profile.university || '',
-    department: profile.department || '',
-    level: profile.level || '',
+    username: studentProfile.username || profile.username || name,
+    university: studentProfile.university || profile.university || '',
+    department: studentProfile.program || profile.department || '',
+    program: studentProfile.program || profile.department || '',
+    level: studentProfile.level || profile.level || '',
+    semester: studentProfile.semester || '',
+    onboardingComplete: studentProfile.onboardingComplete === true || isOfflineSession(),
     bio: profile.bio || '',
     theme: 'light',
-    isAdmin: email === 'ridwanmuhammad2056@gmail.com',
+    isAdmin: email.toLowerCase() === 'ridwanmuhammad2056@gmail.com',
   }
 }
 
@@ -62,6 +63,7 @@ export function AuthProvider({ children }) {
         fullName: 'Demo Designer',
         username: 'demo-designer',
         university: 'Euno Demo',
+        onboardingComplete: true,
       })
       setUser(offlineUser)
       setIsAuthenticated(true)
@@ -78,12 +80,14 @@ export function AuthProvider({ children }) {
     try {
       const account = await getSessionUser()
       let profile = {}
+      let studentProfile = null
       try {
         profile = await getDoc(COLLECTIONS.USERS, account.$id)
       } catch {
         // Profile document is optional — older accounts may not have one.
       }
-      const normalized = normalizeUser(account, profile)
+      studentProfile = await getStudentProfile(account.$id)
+      const normalized = normalizeUser(account, profile, studentProfile || {})
       setUser(normalized)
       setIsAuthenticated(true)
       return normalized
@@ -133,52 +137,37 @@ export function AuthProvider({ children }) {
     return result
   }
 
-  const register = async ({ username, email, password, full_name }) => {
+  const register = async ({ email, password }) => {
     const cleanEmail = email.trim()
     const account = await createAccount({
       email: cleanEmail,
       password,
-      name: full_name?.trim() || username?.trim() || cleanEmail.split('@')[0],
+      name: cleanEmail.split('@')[0],
     })
 
     await signIn(cleanEmail, password)
-    let verificationEmailSent = false
-    try {
-      try {
-        await createDoc(
-          COLLECTIONS.USERS,
-          {
-            username: username?.trim() || account.name,
-            fullName: account.name,
-            email: cleanEmail,
-            university: '',
-            department: '',
-            level: '',
-            bio: '',
-            theme: 'light',
-            preferredCourses: '[]',
-            lastActive: new Date().toISOString(),
-          },
-          account.$id,
-          [Permission.read(Role.user(account.$id)), Permission.write(Role.user(account.$id))]
-        )
-      } catch {
-        // Account exists even if profile creation fails.
-      }
+    setUser(normalizeUser(account))
+    setIsAuthenticated(true)
+    return account
+  }
 
-      try {
-        await sendEmailVerification()
-        verificationEmailSent = true
-      } catch {
-        verificationEmailSent = false
-      }
-    } finally {
-      await signOut()
+  const completeOnboarding = async ({ profile, courseIds }) => {
+    if (!user?.$id) throw new Error('Sign in before saving onboarding details.')
+
+    await saveStudentCourses(user.$id, courseIds)
+    if (profile.full_name && profile.full_name !== user.full_name) {
+      await updateUserName({ name: profile.full_name })
     }
-
-    setUser(null)
-    setIsAuthenticated(false)
-    return { account, verificationEmailSent }
+    await saveStudentProfile(user.$id, {
+      fullName: profile.full_name,
+      username: profile.username,
+      email: user.email,
+      university: profile.university,
+      program: profile.program,
+      level: profile.level,
+      semester: profile.semester,
+    })
+    return fetchUser()
   }
 
   const logout = async () => {
@@ -207,7 +196,9 @@ export function AuthProvider({ children }) {
         } : {}),
         ...(data.university !== undefined ? { university: data.university } : {}),
         ...(data.department !== undefined ? { department: data.department } : {}),
+        ...(data.program !== undefined ? { program: data.program, department: data.program } : {}),
         ...(data.level !== undefined ? { level: data.level } : {}),
+        ...(data.semester !== undefined ? { semester: data.semester } : {}),
         ...(data.bio !== undefined ? { bio: data.bio } : {}),
       }))
       return fetchUser()
@@ -216,15 +207,34 @@ export function AuthProvider({ children }) {
     if (data.full_name && data.full_name !== user?.full_name) {
       await updateUserName({ name: data.full_name })
     }
+    if (user?.$id && user.onboardingComplete) {
+      await saveStudentProfile(user.$id, {
+        fullName: data.full_name ?? user.full_name,
+        username: data.username ?? user.username,
+        email: user.email,
+        university: data.university ?? user.university,
+        program: data.program ?? data.department ?? user.program,
+        level: data.level ?? user.level,
+        semester: data.semester ?? user.semester,
+      })
+    }
     if (user?.$id) {
+      const legacyProfileData = user.onboardingComplete
+        ? {
+            ...(data.bio !== undefined ? { bio: data.bio } : {}),
+            ...(data.theme !== undefined ? { theme: data.theme } : {}),
+          }
+        : {
+            ...(data.username ? { username: data.username } : {}),
+            ...(data.university !== undefined ? { university: data.university } : {}),
+            ...(data.department !== undefined ? { department: data.department } : {}),
+            ...(data.level !== undefined ? { level: data.level } : {}),
+            ...(data.bio !== undefined ? { bio: data.bio } : {}),
+            ...(data.theme !== undefined ? { theme: data.theme } : {}),
+          }
       try {
         await updateDoc(COLLECTIONS.USERS, user.$id, {
-          ...(data.username ? { username: data.username } : {}),
-          ...(data.university !== undefined ? { university: data.university } : {}),
-          ...(data.department !== undefined ? { department: data.department } : {}),
-          ...(data.level !== undefined ? { level: data.level } : {}),
-          ...(data.bio !== undefined ? { bio: data.bio } : {}),
-          ...(data.theme !== undefined ? { theme: data.theme } : {}),
+          ...legacyProfileData,
           lastActive: new Date().toISOString(),
         })
       } catch {
@@ -245,6 +255,7 @@ export function AuthProvider({ children }) {
     isConfigured,
     login,
     register,
+    completeOnboarding,
     logout,
     updateProfile,
     changePassword,

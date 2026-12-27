@@ -77,9 +77,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
-        logo: ['Lemon', 'cursive'],
+        sans: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+        display: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+        logo: ['Handel', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       fontSize: {
