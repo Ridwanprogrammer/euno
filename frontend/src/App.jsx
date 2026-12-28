@@ -23,6 +23,7 @@ import { VerifyEmail } from './pages/VerifyEmail'
 import { Onboarding } from './pages/Onboarding'
 import { Landing } from './pages/Landing'
 import { FeaturesPage } from './pages/Features'
+import { AdminUsers } from './pages/AdminUsers'
 import { useAuth } from './stores/authStore'
 import { NovaGuide } from './components/NovaGuide'
 import { BookOpen, ChevronLeft, Loader2 } from 'lucide-react'
@@ -122,6 +123,9 @@ function AppRoutes() {
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/help" element={<HelpPage />} />
+          <Route element={<ProtectedRoute requireAuth={true} requireAdmin={true} />}>
+            <Route path="/admin/users" element={<AdminUsers />} />
+          </Route>
         </Route>
 
         <Route element={<LearningPageLayout />}>

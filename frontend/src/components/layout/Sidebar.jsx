@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import {
   Home, BookOpen, FileText, Sparkles, Bot, Calendar, BarChart3,
-  Settings, X,
+  Settings, X, Users,
 } from 'lucide-react'
 
 const groups = [
@@ -68,6 +68,19 @@ export function Sidebar({ isOpen, onClose, user }) {
               })}
             </div>
           ))}
+          {user?.isAdmin && (
+            <div className="sf-nav-group" key="Admin">
+              <p className="sf-nav-group-label">Admin</p>
+              <NavLink
+                to="/admin/users"
+                onClick={onClose}
+                className={({ isActive }) => `sf-nav-link${isActive ? ' is-active' : ''}`}
+              >
+                <Users size={19} strokeWidth={1.7} className="sf-nav-icon" aria-hidden="true" />
+                <span>Users</span>
+              </NavLink>
+            </div>
+          )}
         </nav>
 
         <div className="sf-sidebar-footer">

@@ -16,6 +16,11 @@ import {
   isConfigured,
 } from '../lib/appwrite'
 import { getStudentProfile, saveStudentCourses, saveStudentProfile } from '../lib/studentData'
+import {
+  isAccountAlreadyExists,
+  isNetworkFailure,
+  recoverMatchingSession,
+} from '../lib/authRecovery'
 
 const AuthContext = createContext(null)
 
@@ -115,38 +120,53 @@ export function AuthProvider({ children }) {
     try {
       await signIn(cleanEmail, password)
     } catch (error) {
-      const isActiveSessionConflict = error?.message
-        ?.toLowerCase()
-        .includes('creation of a session is prohibited when a session is active')
-      if (!isActiveSessionConflict) throw error
-
-      let activeAccount
-      try {
-        activeAccount = await getSessionUser()
-      } catch {
-        throw error
-      }
-
-      if (activeAccount.email?.toLowerCase() !== cleanEmail.toLowerCase()) throw error
-      const activeUser = await fetchUser()
-      if (activeUser) return activeUser
-      throw error
+      return recoverMatchingSession(error, cleanEmail, getSessionUser, fetchUser)
     }
 
     const result = await fetchUser()
+    if (!result) throw new Error('You are signed in, but Euno could not load your account. Please try again.')
     return result
   }
 
   const register = async ({ email, password }) => {
     const cleanEmail = email.trim()
-    const account = await createAccount({
+    const accountDetails = {
       email: cleanEmail,
       password,
       name: cleanEmail.split('@')[0],
-    })
+    }
+    let account
 
-    await signIn(cleanEmail, password)
-    setUser(normalizeUser(account))
+    try {
+      account = await createAccount(accountDetails)
+    } catch (error) {
+      if (isNetworkFailure(error)) {
+        try {
+          account = await createAccount(accountDetails)
+        } catch (retryError) {
+          if (!isAccountAlreadyExists(retryError)) throw retryError
+        }
+      } else if (!isAccountAlreadyExists(error)) {
+        throw error
+      }
+    }
+
+    let sessionUser
+    try {
+      await signIn(cleanEmail, password)
+    } catch (error) {
+      sessionUser = await recoverMatchingSession(error, cleanEmail, getSessionUser, fetchUser)
+    }
+    if (account) {
+      setUser(normalizeUser(account))
+    } else {
+      const existingUser = sessionUser || await fetchUser()
+      if (!existingUser) {
+        throw new Error('You are signed in, but Euno could not load your account. Please try again.')
+      }
+      setUser(existingUser)
+      return existingUser
+    }
     setIsAuthenticated(true)
     return account
   }

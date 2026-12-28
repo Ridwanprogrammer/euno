@@ -6,7 +6,10 @@ student information separately from the general `users` collection.
 ## Student profiles
 
 Create a `student_profiles` collection with document security enabled and
-authenticated-user create permission. Add these attributes:
+authenticated-user create permission. Also add collection-level read permission
+for the Euno admin's specific Appwrite user ID; do not grant read to all
+authenticated users. Keep each profile document's existing student-only read
+and write permissions. Add these attributes:
 
 | Key | Type | Required | Size/default |
 | --- | --- | --- | --- |
@@ -25,7 +28,10 @@ creation, the frontend grants that account read and write access to its row.
 ## Student course selections
 
 Create a `student_courses` collection with document security enabled and
-authenticated-user create permission. Add:
+authenticated-user create permission. Also add collection-level read permission
+for the Euno admin's specific Appwrite user ID; do not grant read to all
+authenticated users. Keep each selection document's existing student-only read
+and write permissions. Add:
 
 | Key | Type | Required | Size |
 | --- | --- | --- | --- |
@@ -38,3 +44,8 @@ grants read and write access only to its student.
 
 Existing Euno course records use `level` and `semester` to display catalog
 matches. These fields are not a verified university or program curriculum.
+
+The admin collection read permissions are enforced by Appwrite, so only that
+user can list student profiles and course selections. The `/admin/users` route
+is also restricted in the frontend, but that UI check is not the security
+boundary.
