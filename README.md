@@ -15,15 +15,18 @@ Euno is a focused study workspace for FUGUS 200-level Computer Science courses: 
 | Backend | Appwrite - Auth, Database, Storage, Functions |
 | AI tutor | `euno-ai-tutor` Appwrite Function calling the NVIDIA API (key stored as a function secret) |
 | Desktop | Electron 45 + electron-builder (Windows NSIS and portable `.exe`) |
-| Hosting | Netlify - see [frontend/netlify.toml](frontend/netlify.toml) |
+| Hosting | Two static sites from this repository: `website/` and `frontend/` |
 
 ## Repository layout
 
 ```
 Euno/
+├── website/                # Marketing landing/features site → euno.software
+│   ├── src/                 # Marketing pages, shell and styles
+│   └── public/              # Marketing-only logo, font and hero image
 ├── frontend/               # React + Vite app (the product)
 │   ├── src/
-│   │   ├── components/     # Shared UI, layout and marketing shells
+│   │   ├── components/     # Shared UI and app layout
 │   │   ├── pages/          # Dashboard, Courses, Topic, Learn, Chat, Glossary, ...
 │   │   ├── lib/            # Appwrite service, data helpers, learning flows
 │   │   ├── stores/         # Zustand auth store
@@ -68,6 +71,17 @@ npm run dev                # http://localhost:5173
 
 The app talks directly to the hosted Appwrite project, so it works without a backend process. You can use the committed example values for the public Appwrite project, but a real `.env` is never committed.
 
+The marketing site is a separate Vite project:
+
+```bash
+cd ../website
+npm ci
+npm run dev
+```
+
+The marketing site's app links default to `https://app.euno.software`; set
+`VITE_APP_URL` when previewing against a different app deployment.
+
 ### Environment variables
 
 | Variable | Purpose |
@@ -102,7 +116,10 @@ See [frontend/DESKTOP.md](frontend/DESKTOP.md) for desktop details, including th
 
 ## Deployment
 
-- **Web:** Netlify uses `frontend/netlify.toml` - build `npm ci && npm run build`, publish `dist`, with `base = "frontend"`. Set the `VITE_APPWRITE_*` variables in the Netlify dashboard and add the deployed domain as an Appwrite web platform.
+- **Marketing site (`euno.software`):** deploy `website/` as its own static site. Run `npm ci && npm run build` in that directory and publish `dist/`.
+- **App (`app.euno.software`):** deploy `frontend/` as a separate static site. Run `npm ci && npm run build` in that directory and publish `dist/`; set the `VITE_APPWRITE_*` variables only for this deployment.
+- **Netlify:** create two sites connected to this repository and set their base directories to `website` and `frontend`, respectively. Add both custom domains to their corresponding sites. Each directory includes its own `_redirects` SPA fallback.
+- **Appwrite:** register `app.euno.software` as the app's web platform and use that domain for email verification and password-recovery redirects.
 - **Desktop:** `npm run electron:build` produces the Windows installer and portable executable in `frontend/release/desktop/`.
 - **AI:** the `euno-ai-tutor` function is deployed in Appwrite; its model and secret are configured in the console.
 

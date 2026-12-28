@@ -21,6 +21,7 @@ import {
   isNetworkFailure,
   recoverMatchingSession,
 } from '../lib/authRecovery'
+import { getAccountNameError } from '../lib/accountName'
 
 const AuthContext = createContext(null)
 
@@ -173,13 +174,16 @@ export function AuthProvider({ children }) {
 
   const completeOnboarding = async ({ profile, courseIds }) => {
     if (!user?.$id) throw new Error('Sign in before saving onboarding details.')
+    const fullName = profile.full_name?.trim()
+    const nameError = getAccountNameError(fullName)
+    if (nameError) throw new Error(nameError)
 
     await saveStudentCourses(user.$id, courseIds)
-    if (profile.full_name && profile.full_name !== user.full_name) {
-      await updateUserName({ name: profile.full_name })
+    if (fullName !== user.full_name) {
+      await updateUserName(fullName)
     }
     await saveStudentProfile(user.$id, {
-      fullName: profile.full_name,
+      fullName,
       username: profile.username,
       email: user.email,
       university: profile.university,
@@ -225,7 +229,7 @@ export function AuthProvider({ children }) {
     }
 
     if (data.full_name && data.full_name !== user?.full_name) {
-      await updateUserName({ name: data.full_name })
+      await updateUserName(data.full_name)
     }
     if (user?.$id && user.onboardingComplete) {
       await saveStudentProfile(user.$id, {

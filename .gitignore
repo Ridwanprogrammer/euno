@@ -83,7 +83,7 @@ temp/
 
 # ------------------------------------------------------------
 # Binary assets are not source code by default.
-# Exceptions below are assets the app ships and must be tracked.
+# Exceptions below are assets the sites ship and must be tracked.
 # ------------------------------------------------------------
 *.png
 *.jpg
@@ -95,3 +95,5 @@ temp/
 !frontend/public/icons/logo-green-mark.png
 !frontend/public/icons/logo.png
 !frontend/public/media/**
+!website/public/icons/logo-green-mark.png
+!website/public/images/bg-hero-study.jpg

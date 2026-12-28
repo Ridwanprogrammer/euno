@@ -21,8 +21,6 @@ import { ForgotPassword } from './pages/ForgotPassword'
 import { ResetPassword } from './pages/ResetPassword'
 import { VerifyEmail } from './pages/VerifyEmail'
 import { Onboarding } from './pages/Onboarding'
-import { Landing } from './pages/Landing'
-import { FeaturesPage } from './pages/Features'
 import { AdminUsers } from './pages/AdminUsers'
 import { useAuth } from './stores/authStore'
 import { NovaGuide } from './components/NovaGuide'
@@ -71,7 +69,7 @@ function LearningPageLayout() {
   )
 }
 
-// The first page a visitor sees: a landing page for guests, the workspace for members.
+// The app subdomain opens the workspace or its sign-in screen.
 function HomeRoute() {
   const { isAuthenticated, isLoading } = useAuth()
 
@@ -86,15 +84,16 @@ function HomeRoute() {
     )
   }
 
-  return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Landing />
+  return isAuthenticated
+    ? <Navigate to="/dashboard" replace />
+    : <Navigate to="/login" replace />
 }
 
 function AppRoutes() {
   return (
     <Routes>
-      {/* The front door */}
+      {/* App entry point */}
       <Route path="/" element={<HomeRoute />} />
-      <Route path="/features" element={<FeaturesPage />} />
 
       {/* Public routes */}
       <Route element={<PublicOnlyRoute />}>

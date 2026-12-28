@@ -3,6 +3,25 @@
 The frontend uses the `euno` database. The academic onboarding flow stores
 student information separately from the general `users` collection.
 
+## Disciplines
+
+The public `disciplines` catalog groups glossary terms and courses. Configure it
+with collection-level `read("any")` permission and document security disabled.
+Add these attributes:
+
+| Key | Type | Required | Size/default |
+| --- | --- | --- | --- |
+| `name` | string | Yes | 100 |
+| `slug` | string | Yes | 100 |
+| `icon` | string | No | 50 |
+| `color` | string | No | 20 |
+| `order` | integer | No | `0` |
+| `isActive` | boolean | No | `true` |
+
+Create a unique index on `slug` and a key index on `order`. The restored
+document IDs must match the existing `glossary.disciplineId` values:
+`computer-science`, `mathematics`, `physics`, and `chemistry`.
+
 ## Student profiles
 
 Create a `student_profiles` collection with document security enabled and

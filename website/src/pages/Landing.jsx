@@ -11,13 +11,14 @@ import {
   Target,
 } from 'lucide-react'
 import { MarketingShell } from '../components/marketing/MarketingShell'
+import { APP_REGISTER_URL } from '../config'
 
 const capabilities = [
-  { title: 'Course materials', icon: BookOpen, to: '/courses' },
-  { title: 'Structured notes', icon: FileText, to: '/notes' },
-  { title: 'Guided lessons', icon: Target, to: '/courses' },
-  { title: 'Course glossary', icon: Sparkles, to: '/glossary' },
-  { title: 'AI tutor', icon: Brain, to: '/chat' },
+  { title: 'Course materials', icon: BookOpen },
+  { title: 'Structured notes', icon: FileText },
+  { title: 'Guided lessons', icon: Target },
+  { title: 'Course glossary', icon: Sparkles },
+  { title: 'AI tutor', icon: Brain },
 ]
 
 const answers = [
@@ -27,13 +28,6 @@ const answers = [
 
 const desktopDownloadUrl =
   'https://github.com/Ridwanprogrammer/euno/releases/latest/download/Euno%20Setup%200.0.0.exe'
-
-function featureRoute(to) {
-  return {
-    to: '/register',
-    state: { from: { pathname: to } },
-  }
-}
 
 function LessonPreview() {
   const [answer, setAnswer] = useState('')
@@ -103,9 +97,9 @@ export function Landing() {
                   Euno teaches you, tests your understanding, and helps you study effectively.
                 </p>
                 <div className="sf-landing-actions" role="group" aria-label="Choose how to use Euno">
-                  <Link to="/register" className="sf-landing-cta-btn">
+                  <a href={APP_REGISTER_URL} className="sf-landing-cta-btn">
                     Use in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
-                  </Link>
+                  </a>
                   <a
                     className="sf-landing-desktop-option"
                     href={desktopDownloadUrl}
@@ -121,11 +115,11 @@ export function Landing() {
             </div>
 
             <nav className="sf-landing-capabilities" aria-label="Euno learning tools">
-              {capabilities.map(({ title, icon: Icon, to }) => (
-                <Link key={title} {...featureRoute(to)}>
+              {capabilities.map(({ title, icon: Icon }) => (
+                <a key={title} href={APP_REGISTER_URL}>
                   <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
                   <span>{title}</span>
-                </Link>
+                </a>
               ))}
             </nav>
           </div>
@@ -192,9 +186,9 @@ export function Landing() {
               <h2 id="sf-cta-title">Ready to make study time count?</h2>
               <p>Create an account to open your courses, notes, and study tools.</p>
             </div>
-            <Link to="/register" className="sf-landing-cta-btn">
+            <a href={APP_REGISTER_URL} className="sf-landing-cta-btn">
               Use in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
-            </Link>
+            </a>
           </div>
         </section>
     </MarketingShell>

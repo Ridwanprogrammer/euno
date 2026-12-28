@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Menu, X } from 'lucide-react'
+import { APP_LOGIN_URL, APP_REGISTER_URL } from '../../config'
 import '../../pages/Landing.css'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -52,9 +53,9 @@ export function MarketingShell({ activePage, children }) {
               Features
             </Link>
           </nav>
-          <Link to="/register" className="sf-landing-cta-btn sf-landing-cta-btn--sm">
+          <a href={APP_REGISTER_URL} className="sf-landing-cta-btn sf-landing-cta-btn--sm">
             Get started <span className="sf-cta-icon"><ArrowRight size={14} aria-hidden="true" /></span>
-          </Link>
+          </a>
           <button
             type="button"
             className="sf-landing-menu-toggle"
@@ -80,7 +81,7 @@ export function MarketingShell({ activePage, children }) {
           <nav aria-label="Footer navigation">
             <Link to="/">Home</Link>
             <Link to="/features">Features</Link>
-            <Link to="/login">Sign in</Link>
+            <a href={APP_LOGIN_URL}>Sign in</a>
           </nav>
         </div>
         <div className="sf-landing-wrap sf-landing-footer__bottom">

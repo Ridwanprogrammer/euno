@@ -1,0 +1,5 @@
+# Euno marketing site - SPA fallback for static hosting
+# This file is copied to dist/ during build
+
+# SPA fallback - all routes serve index.html
+/*    /index.html   200

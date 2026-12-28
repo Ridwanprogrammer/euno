@@ -9,6 +9,7 @@ import { APP_CONFIG } from '../config/AppConfig'
 import { getCourses } from '../lib/eunoData'
 import { getCatalogMatches } from '../lib/academicOnboarding'
 import { getStudentCourseIds } from '../lib/studentData'
+import { APPWRITE_NAME_MAX_LENGTH, getAccountNameError } from '../lib/accountName'
 import { Button } from '../components/ui/Button'
 import { Input } from '../components/ui/Input'
 import { Card } from '../components/ui/Card'
@@ -158,7 +159,8 @@ export function Onboarding() {
     : formData.university.trim()
 
   const validateProfile = () => {
-    if (!formData.full_name.trim()) return 'Enter your full name.'
+    const nameError = getAccountNameError(formData.full_name)
+    if (nameError) return nameError
     if (formData.username.trim().length < 2) return 'Enter a username with at least 2 characters.'
     if (!resolvedUniversity) return 'Choose a university or enter its name under Other.'
     if (!formData.program.trim()) return 'Enter your course or program.'
@@ -312,6 +314,7 @@ export function Onboarding() {
                   value={formData.full_name}
                   onChange={handleChange}
                   autoComplete="name"
+                  maxLength={APPWRITE_NAME_MAX_LENGTH}
                   required
                 />
                 <Input

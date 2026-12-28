@@ -1,0 +1,30 @@
+@import './theme/tokens.css';
+
+@font-face {
+  font-family: 'Handel';
+  src: url('/fonts/HandelGothic%20Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --bg: var(--sf-white);
+  --bg-gradient: none;
+  --text: var(--sf-text-dark);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  font-family: var(--sf-font);
+}
+

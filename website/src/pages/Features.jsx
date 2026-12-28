@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   BookOpen,
@@ -10,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { MarketingShell } from '../components/marketing/MarketingShell'
+import { APP_REGISTER_URL } from '../config'
 import './Features.css'
 
 const studyTools = [
@@ -59,9 +59,9 @@ export function FeaturesPage() {
                 so you can keep moving when a topic gets difficult.
               </p>
               <div className="sf-landing-actions">
-                <Link to="/register" className="sf-landing-cta-btn">
+                <a href={APP_REGISTER_URL} className="sf-landing-cta-btn">
                   Start learning <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
-                </Link>
+                </a>
                 <a href="#study-tools" className="sf-landing-demo-link">
                   <span className="sf-demo-icon"><ArrowRight size={14} aria-hidden="true" /></span>
                   Explore the tools
@@ -181,9 +181,9 @@ export function FeaturesPage() {
             <h2 id="sf-features-cta-title">Start with the topic in front of you.</h2>
             <p>Bring your courses, notes, and practice into one study space.</p>
           </div>
-          <Link to="/register" className="sf-landing-cta-btn">
+          <a href={APP_REGISTER_URL} className="sf-landing-cta-btn">
             Get started <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
-          </Link>
+          </a>
         </div>
       </section>
     </MarketingShell>
