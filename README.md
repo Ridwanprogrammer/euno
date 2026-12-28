@@ -15,6 +15,7 @@ Euno is a focused study workspace for FUGUS 200-level Computer Science courses: 
 | Backend | Appwrite - Auth, Database, Storage, Functions |
 | AI tutor | `euno-ai-tutor` Appwrite Function calling the NVIDIA API (key stored as a function secret) |
 | Desktop | Electron 45 + electron-builder (Windows NSIS and portable `.exe`) |
+| Mobile | Capacitor 9 for Android and iOS, built by Codemagic |
 | Hosting | Two static sites from this repository: `website/` and `frontend/` |
 
 ## Repository layout
@@ -56,6 +57,7 @@ Euno/
 - **Calendar** - semester events on their real dates
 - **PWA** - light-only interface with navy accents, responsive layout, installable manifest and app icons
 - **Desktop** - the same app packaged as a Windows app via Electron
+- **Mobile** - the same React app packaged in Android and iOS shells via Capacitor
 
 ## Quick start
 
@@ -113,6 +115,25 @@ Run these from `frontend/`:
 | `npm run electron:build` | Windows installer + portable `.exe` |
 
 See [frontend/DESKTOP.md](frontend/DESKTOP.md) for desktop details, including the local HTTP origin the packaged app uses to call Appwrite.
+
+## Mobile development
+
+The mobile app uses Capacitor with the permanent package/bundle ID
+`com.euno.studyflow.mobile`. The Android and iOS native projects live under
+`frontend/android/` and `frontend/ios/`; the app itself remains React/JavaScript.
+
+Run `npm ci` and then `npm run mobile:sync` from `frontend/` to build the web
+assets and sync them into the native projects. Android can be built locally
+with its SDK and Gradle wrapper. iOS builds require macOS/Xcode or Codemagic.
+
+The repository-root `codemagic.yaml` contains manual workflows for a debug
+Android APK and a development-signed iOS IPA; it does not publish to either
+store. Connect the repository in Codemagic and start either workflow manually.
+Android builds need no local SDK setup. For iPhone installation, configure an
+Apple development certificate and provisioning profile in Codemagic, with the
+iPhone registered in that profile. Add the Android and iOS app IDs as platforms
+in the Appwrite project. Native email verification and password-recovery links
+return to the web app.
 
 ## Deployment
 

@@ -18,6 +18,7 @@ import {
   Permission,
   Role,
 } from 'appwrite'
+import { Capacitor } from '@capacitor/core'
 
 const ENDPOINT = import.meta.env.VITE_APPWRITE_ENDPOINT || 'https://fra.cloud.appwrite.io/v1'
 const PROJECT_ID = import.meta.env.VITE_APPWRITE_PROJECT_ID || 'euno-placeholder'
@@ -173,8 +174,12 @@ export async function changeUserPassword(password, oldPassword) {
  * Email verification & password recovery                              *
  * ------------------------------------------------------------------ */
 
-const authUrl = (path) =>
-  `${window.location.origin}${path}`
+const authUrl = (path) => {
+  const origin = Capacitor.isNativePlatform()
+    ? import.meta.env.VITE_MOBILE_AUTH_ORIGIN || 'https://app.euno.software'
+    : window.location.origin
+  return new URL(path, origin).toString()
+}
 
 /** Send a verification email with a link back to /verify-email */
 export async function sendEmailVerification() {

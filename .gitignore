@@ -10,6 +10,19 @@ dist-ssr/
 build/
 *.tsbuildinfo
 frontend/release/
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/**/build/
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/app/src/main/assets/capacitor.plugins.json
+frontend/ios/App/Pods/
+frontend/ios/App/DerivedData/
+frontend/ios/App/xcuserdata/
+frontend/ios/App/*.xcuserstate
+frontend/ios/App/App/public/
+frontend/ios/App/App/capacitor.config.json
+frontend/ios/App/App/capacitor.plugins.json
 .opencode/
 init-db/
 
@@ -95,5 +108,13 @@ temp/
 !frontend/public/icons/logo-green-mark.png
 !frontend/public/icons/logo.png
 !frontend/public/media/**
+!frontend/android/**/*.png
+!frontend/android/**/*.jpg
+!frontend/android/**/*.jpeg
+!frontend/android/**/*.webp
+!frontend/ios/**/*.png
+!frontend/ios/**/*.jpg
+!frontend/ios/**/*.jpeg
+!frontend/ios/**/*.webp
 !website/public/icons/logo-green-mark.png
 !website/public/images/bg-hero-study.jpg

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Euno</string>
+    <string name="title_activity_main">Euno</string>
+    <string name="package_name">com.euno.studyflow.mobile</string>
+    <string name="custom_url_scheme">com.euno.studyflow.mobile</string>
+</resources>

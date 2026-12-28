@@ -68,3 +68,12 @@ The admin collection read permissions are enforced by Appwrite, so only that
 user can list student profiles and course selections. The `/admin/users` route
 is also restricted in the frontend, but that UI check is not the security
 boundary.
+
+## Mobile platforms
+
+The React app is wrapped with Capacitor. Add both mobile platforms in the
+Appwrite project settings using the package/bundle ID `com.euno.studyflow.mobile`.
+Native app verification and password-recovery links intentionally return to
+the web app at `https://app.euno.software`; set `VITE_MOBILE_AUTH_ORIGIN` only
+when that public app origin changes. The user can then return to the mobile app
+and sign in after completing the link in the browser.

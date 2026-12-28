@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Capacitor } from '@capacitor/core'
 import { BrowserRouter, HashRouter } from 'react-router-dom'
 import App from './App'
 import './theme/tokens.css'
@@ -27,12 +28,13 @@ const queryClient = new QueryClient({
   },
 })
 
-// Packaged shells load a single local document, so history routing would 404 on
-// reload. Hash routing keeps every route inside that document. The preload bridge
-// is the reliable marker now that packaged builds run on a local HTTP origin.
+// Packaged shells load a single local document, so hash routing keeps every
+// route inside that document on Electron and Capacitor.
 const isPackagedShell =
   typeof window !== 'undefined' &&
-  (Boolean(window.eunoDesktop?.isDesktop) || window.location.protocol === 'file:')
+  (Capacitor.isNativePlatform() ||
+    Boolean(window.eunoDesktop?.isDesktop) ||
+    window.location.protocol === 'file:')
 
 const Router = isPackagedShell ? HashRouter : BrowserRouter
 
