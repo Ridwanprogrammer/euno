@@ -5,6 +5,7 @@ import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 import { Card } from "../components/ui/Card";
 import { Lock, Mail } from 'lucide-react';
+import { isNetworkFailure } from '../lib/authRecovery';
 
 export function Register() {
   const navigate = useNavigate();
@@ -56,7 +57,11 @@ export function Register() {
 
       navigate("/onboarding", { replace: true, state: location.state });
     } catch (err) {
-      setError(err.message || "Registration failed. Please try again.");
+      setError(
+        isNetworkFailure(err)
+          ? "The connection was interrupted. Try again; Euno will recover an account that was already created."
+          : err.message || "Registration failed. Please try again."
+      );
     } finally {
       setIsLoading(false);
     }

@@ -37,7 +37,7 @@ export function AdminUsers() {
       <header className="sf-page-heading">
         <p className="sf-page-kicker">ADMINISTRATION</p>
         <h1>Student directory</h1>
-        <p>Account and study profile details shared with the Euno admin.</p>
+        <p>Study profiles appear here after students complete onboarding. Authentication-only accounts are not included.</p>
       </header>
 
       <section className="sf-admin-users__toolbar" aria-label="Directory controls">

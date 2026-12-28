@@ -5,6 +5,7 @@ import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 import { Card } from "../components/ui/Card";
 import { Lock, Mail } from 'lucide-react';
+import { isActiveSessionConflict, isNetworkFailure } from '../lib/authRecovery';
 
 export function Login() {
   const navigate = useNavigate();
@@ -49,11 +50,12 @@ export function Login() {
       const signedInUser = await login(formData.email.trim(), formData.password);
       navigate(signedInUser?.emailVerification === false ? "/verify-email" : returnTo, { replace: true });
     } catch (err) {
-      const message = err?.message?.toLowerCase() || "";
       setError(
-        message.includes("creation of a session is prohibited when a session is active")
-          ? "An active session already exists for this account. Sign out of that session or revoke it in Appwrite, then try again."
-          : err?.message || "Invalid email or password. Please try again."
+        isActiveSessionConflict(err)
+          ? "A different Euno account is already signed in here. Sign out of it before signing in to another account."
+          : isNetworkFailure(err)
+            ? "The connection was interrupted. Check your internet and try again; Euno will recover a sign-in that already completed."
+            : err?.message || "Invalid email or password. Please try again."
       );
     } finally {
       setIsLoading(false);
