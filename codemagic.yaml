@@ -13,7 +13,7 @@ workflows:
       - name: Build web app and sync Android
         script: cd frontend && npm run build && npx cap sync android
       - name: Build debug APK
-        script: cd frontend/android && ./gradlew assembleDebug
+        script: cd frontend/android && bash ./gradlew assembleDebug
     artifacts:
       - frontend/android/app/build/outputs/apk/debug/*.apk
 
