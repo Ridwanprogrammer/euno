@@ -28,7 +28,7 @@
   --sf-line-strong: rgba(138, 180, 224, 0.24);
 
   /* Type — one interface family, one accent family */
-  --sf-font: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --sf-font: 'Poppins', 'Segoe UI', sans-serif;
   --sf-font-accent: 'Handel', ui-sans-serif, system-ui, sans-serif;
 
   /* Spatial scale */

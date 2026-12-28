@@ -15,6 +15,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
    Design Tokens (Enhanced - following frontend-design principles)
    ───────────────────────────────────────────────────────────────────────────── */
@@ -55,8 +62,8 @@
   --violet: #9ea8ff;
   --glow: rgba(0, 124, 254, 0.18);
 
-  --font-interface: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-  --font-reading: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-interface: 'Poppins', 'Segoe UI', sans-serif;
+  --font-reading: 'Poppins', 'Segoe UI', sans-serif;
   --font-hand: 'Handel', var(--font-interface);
   --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
 

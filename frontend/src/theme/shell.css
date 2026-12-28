@@ -97,15 +97,28 @@
 }
 
 .sf-sidebar-nav {
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--sf-space-5);
   overflow-y: auto;
-  scrollbar-width: none;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--sf-text-3) transparent;
+  scrollbar-width: thin;
 }
 
 .sf-sidebar-nav::-webkit-scrollbar {
-  display: none;
+  width: 6px;
+}
+
+.sf-sidebar-nav::-webkit-scrollbar-thumb {
+  border-radius: var(--sf-radius-pill);
+  background: var(--sf-text-3);
+}
+
+.sf-sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: var(--sf-cyan);
 }
 
 .sf-nav-group {
