@@ -24,7 +24,7 @@ export function MarketingShell({ activePage, children }) {
   const featuresAreCurrent = activePage === 'features'
 
   return (
-    <div className="sf-landing" id="top">
+    <div className={`sf-landing${activePage === 'home' ? ' sf-landing--home' : ''}`} id="top">
       <header className="sf-landing-nav">
         <div className="sf-landing-wrap sf-landing-nav__inner">
           <Link to="/" className="sf-landing-brand" aria-label="Euno home">

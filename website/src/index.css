@@ -7,6 +7,27 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-font/Aeonik-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-font/Aeonik-Medium.ttf') format('truetype');
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-font/Aeonik-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+  font-display: swap;
+}
+
 :root {
   --bg: var(--sf-white);
   --bg-gradient: none;
@@ -26,5 +47,14 @@ body {
   min-width: 320px;
   margin: 0;
   font-family: var(--sf-font);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Aeonik', 'Inter Variable', 'Segoe UI', sans-serif;
 }
 

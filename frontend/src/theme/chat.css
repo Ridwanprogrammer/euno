@@ -3,9 +3,9 @@
    No overlapping absolute dock; full light-mode contrast; working desktop collapse. */
 
 .sf-chat-page {
-  --chat-accent: var(--sf-light-accent);
-  --chat-emerald: #059669;
-  --chat-emerald-soft: rgba(16, 185, 129, 0.12);
+  --chat-accent: var(--sf-blue);
+  --chat-emerald: var(--sf-blue);
+  --chat-emerald-soft: var(--sf-cyan-12);
   background: var(--sf-paper);
   color: var(--sf-light-text);
   height: 100dvh;
@@ -121,7 +121,7 @@
 }
 
 .sf-chat-brand span {
-  font-family: 'Handel', var(--sf-font);
+  font-family: var(--sf-font-logo);
 }
 
 .sf-chat-btn-close {
@@ -377,8 +377,8 @@
   height: 100dvh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 52% 40% at 88% 0%, rgba(16, 185, 129, 0.055), transparent 65%),
-    radial-gradient(ellipse 46% 36% at 10% 100%, rgba(10, 99, 230, 0.045), transparent 65%),
+    radial-gradient(ellipse 52% 40% at 88% 0%, rgba(21, 94, 239, 0.06), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 10% 100%, rgba(21, 94, 239, 0.05), transparent 65%),
     var(--sf-paper);
 }
 
@@ -393,7 +393,7 @@
   min-height: 62px;
   padding: 0.6rem clamp(0.9rem, 2.5vw, 2rem);
   border-bottom: 1px solid var(--sf-light-line);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--sf-ink);
   backdrop-filter: blur(12px);
 }
 
@@ -432,13 +432,13 @@
   gap: 0.4rem;
   flex: 0 0 auto;
   padding: 0.22rem 0.6rem 0.22rem 0.28rem;
-  border: 1px solid rgba(16, 185, 129, 0.26);
+  border: 1px solid var(--sf-cyan-25);
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.08);
+  background: var(--sf-cyan-08);
 }
 
 .sf-chat-nova-name {
-  color: #065f46;
+  color: var(--sf-blue);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: -0.01em;

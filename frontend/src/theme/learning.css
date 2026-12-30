@@ -37,19 +37,19 @@
 }
 
 .sf-learning-shell__main > .sf-learn-page {
-  --sf-paper: #f5f6f8;
-  --sf-cyan: var(--sf-blue);
-  --sf-cyan-soft: var(--sf-blue);
-  --sf-citron: var(--sf-blue);
+  --sf-paper: #050814;
+  --sf-cyan: #155eef;
+  --sf-cyan-soft: #8bb4ff;
+  --sf-citron: #155eef;
   --sf-light-accent: var(--sf-blue);
   --sf-light-citron: var(--sf-blue);
-  --sf-text: #374151;
-  --sf-text-2: #4b5563;
-  --sf-text-3: #6b7280;
-  --sf-text-dark: #374151;
-  --sf-light-text: #374151;
-  --sf-light-text-2: #4b5563;
-  --sf-light-text-3: #6b7280;
+  --sf-text: #f3f6ff;
+  --sf-text-2: #a4aec3;
+  --sf-text-3: #7f8ba3;
+  --sf-text-dark: #f3f6ff;
+  --sf-light-text: #f3f6ff;
+  --sf-light-text-2: #a4aec3;
+  --sf-light-text-3: #7f8ba3;
   --sf-cyan-06: color-mix(in srgb, var(--sf-blue) 6%, transparent);
   --sf-cyan-08: color-mix(in srgb, var(--sf-blue) 8%, transparent);
   --sf-cyan-10: color-mix(in srgb, var(--sf-blue) 10%, transparent);
@@ -1392,11 +1392,11 @@
 }
 
 .sf-study-workspace {
-  --text: #374151;
-  --text-soft: #4b5563;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --mist: #374151;
+  --text: var(--sf-text);
+  --text-soft: var(--sf-text-2);
+  --text-secondary: var(--sf-text-2);
+  --text-muted: var(--sf-text-3);
+  --mist: var(--sf-text);
   --cyan: var(--sf-blue);
   --brand-cyan: var(--sf-blue);
   --sea-glass: var(--sf-blue);
@@ -1406,7 +1406,7 @@
   --bg-800: var(--sf-light-surface-2);
   width: min(100%, 1180px);
   padding: 0 0 3rem;
-  color: #374151;
+  color: var(--sf-text);
 }
 
 .sf-study-toolbar {
@@ -1563,17 +1563,17 @@
 .sf-topic-reader__header h1 {
   max-width: 26ch;
   margin: 0;
-  color: #374151;
+  color: var(--sf-text);
   font-size: clamp(1.7rem, 3.6vw, 2.35rem);
 }
 
 .sf-topic-markdown {
-  color: #4b5563;
+  color: var(--sf-text-2);
 }
 
 .sf-topic-markdown .sf-md-h2[data-kind="example"],
 .sf-topic-markdown .sf-md-h3[data-kind="example"] {
-  color: #374151;
+  color: var(--sf-text);
 }
 
 .sf-study-guide {
@@ -1615,11 +1615,11 @@
 
 .sf-study-guide__content p {
   margin: 0;
-  color: #4b5563;
+  color: var(--sf-text-2);
 }
 
 .sf-study-guide__content p strong {
-  color: #374151;
+  color: var(--sf-text);
 }
 
 .sf-study-guide .sf-study-guide__check {

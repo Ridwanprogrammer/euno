@@ -45,7 +45,7 @@
   height: 100vh;
   height: 100dvh;
   padding: var(--sf-space-5) var(--sf-space-4);
-  background: linear-gradient(180deg, var(--sf-navy-side), var(--sf-ink));
+  background: var(--sf-ink);
   border-right: 1px solid var(--sf-line-strong);
 }
 
@@ -72,10 +72,11 @@
 }
 
 .sf-sidebar-wordmark {
+  font-family: var(--sf-font-logo);
   font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.045em;
-  font-family: 'Handel', var(--sf-font);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  font-family: var(--sf-font);
 }
 
 .sf-sidebar-wordmark em {
@@ -200,7 +201,7 @@
   height: 34px;
   place-items: center;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--sf-blue), var(--sf-cyan));
+  background: var(--sf-blue);
   color: var(--sf-on-dark);
   font-size: 0.8rem;
   font-weight: 800;
@@ -238,8 +239,7 @@
   min-height: 78px;
   padding: var(--sf-space-4) clamp(1rem, 3vw, 2.5rem);
   border-bottom: 1px solid var(--sf-line);
-  background: var(--sf-ink-88);
-  backdrop-filter: blur(18px);
+  background: var(--sf-ink);
 }
 
 :root .sf-topbar {
@@ -286,7 +286,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--sf-line);
-  border-radius: 11px;
+  border-radius: var(--sf-radius-sm);
   background: var(--sf-white-03);
   color: var(--sf-text-2);
   cursor: pointer;
@@ -316,7 +316,7 @@
   min-height: 38px;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--sf-line);
-  border-radius: 11px;
+  border-radius: var(--sf-radius-sm);
   background: var(--sf-white-03);
   color: var(--sf-text-3);
   cursor: pointer;
@@ -447,7 +447,7 @@
   place-items: center;
   border: 1px solid var(--sf-cyan-32);
   border-radius: var(--sf-radius-pill);
-  background: linear-gradient(135deg, var(--sf-blue), var(--sf-cyan));
+  background: var(--sf-surface-3);
   color: var(--sf-on-dark);
   cursor: pointer;
   font-size: 0.82rem;

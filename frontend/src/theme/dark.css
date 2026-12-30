@@ -1,0 +1,402 @@
+:root {
+  color-scheme: dark;
+}
+
+:root body,
+#root,
+.sf-app-shell,
+.sf-app-shell-main,
+.sf-app-content,
+.sf-learning-shell,
+.sf-chat-page {
+  background-color: var(--sf-ink);
+  color: var(--sf-text);
+}
+
+.sf-chat-page .sf-chat-stage {
+  background:
+    radial-gradient(ellipse 52% 40% at 88% 0%, rgba(21, 94, 239, 0.06), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 10% 100%, rgba(21, 94, 239, 0.05), transparent 65%),
+    var(--sf-ink);
+}
+
+.sf-chat-page .sf-chat-header {
+  background: var(--sf-ink);
+}
+
+.sf-chat-page .sf-chat-nova-badge {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-cyan-08);
+}
+
+.sf-chat-page .sf-chat-nova-name {
+  color: var(--sf-cyan-soft);
+}
+
+.sf-app-content .sf-course-card,
+.sf-app-content .sf-course-topic-card,
+.sf-app-content .sf-course-metadata,
+.sf-app-content .sf-course-metadata-item,
+.sf-app-content .sf-courses-toolbar,
+.sf-app-content .sf-notes-index,
+.sf-app-content .sf-notes-index-card,
+.sf-app-content .sf-calendar-grid-panel,
+.sf-app-content .sf-upcoming-events,
+.sf-app-content .sf-glossary-controls-card,
+.sf-app-content .sf-glossary-list-panel,
+.sf-app-content .sf-glossary-detail-panel,
+.sf-app-content .sf-term-card {
+  border-color: var(--sf-line);
+  background-color: var(--sf-surface);
+  box-shadow: none;
+  color: var(--sf-text);
+}
+
+.sf-app-content .sf-course-card:hover,
+.sf-app-content .sf-course-topic-card:hover,
+.sf-app-content .sf-notes-index-card:hover,
+.sf-app-content .sf-term-card:hover {
+  border-color: var(--sf-cyan-32);
+  background-color: var(--sf-surface-2);
+}
+
+.sf-app-content .sf-course-card h3,
+.sf-app-content .sf-course-card h4,
+.sf-app-content .sf-course-topic-title,
+.sf-app-content .sf-course-metadata h3,
+.sf-app-content .sf-notes-index-header h2,
+.sf-app-content .sf-notes-index-card strong,
+.sf-app-content .sf-calendar-month-title,
+.sf-app-content .sf-upcoming-events__header h2,
+.sf-app-content .sf-term-card h2 {
+  color: var(--sf-text);
+}
+
+.sf-app-content .sf-course-card p,
+.sf-app-content .sf-notes-index-header p,
+.sf-app-content .sf-notes-index-snippet,
+.sf-app-content .sf-calendar-weekdays,
+.sf-app-content .sf-term-card p {
+  color: var(--sf-text-2);
+}
+
+.sf-app-content .sf-course-card__accent {
+  display: none;
+}
+
+.sf-app-content .sf-markdown-body,
+.sf-app-content .sf-topic-markdown {
+  color: var(--sf-text-2);
+}
+
+.sf-app-content .sf-markdown-body strong,
+.sf-app-content .sf-md-strong {
+  color: var(--sf-text);
+}
+
+.sf-app-content .sf-learn-page,
+.sf-app-content .sf-study-workspace,
+.sf-app-content .sf-topic-reader,
+.sf-app-content .sf-glossary-page,
+.sf-app-content .sf-calendar-page {
+  color: var(--sf-text);
+}
+
+.sf-learning-shell__main > .sf-learn-page,
+.sf-learning-shell__main .sf-study-workspace,
+.sf-learning-shell__main .sf-topic-reader {
+  color: var(--sf-text);
+}
+
+.sf-learn-page .sf-learn-thread .sf-learn-choice,
+.sf-learn-page .sf-learn-thread .sf-learn-secondary-button,
+.sf-learn-page .sf-learn-thread .sf-learn-choice-breakdown li,
+.sf-learn-page .sf-learn-thread .sf-learn-numeric input {
+  border-color: var(--sf-line-strong);
+  background: var(--sf-surface-2);
+  color: var(--sf-text);
+}
+
+.sf-learn-page .sf-learn-thread .sf-learn-choice:has(input:checked),
+.sf-learn-page .sf-learn-thread .sf-learn-choice-breakdown li.is-selected,
+.sf-learn-page .sf-learn-thread .sf-learn-turn--learner {
+  border-color: var(--sf-cyan-32);
+  background: var(--sf-cyan-08);
+  color: var(--sf-text);
+}
+
+.sf-learn-page .sf-learn-thread .sf-learn-feedback.is-correct {
+  border-color: var(--sf-cyan-25);
+  background: var(--sf-cyan-08);
+  color: var(--sf-text);
+}
+
+.sf-learn-page .sf-learn-progress li[data-progress-state="current"] .sf-learn-progress__step {
+  border-color: var(--sf-cyan);
+  background: var(--sf-cyan-12);
+  color: var(--sf-text);
+}
+
+.sf-learn-page .sf-learn-progress li[data-progress-state="current"] .sf-learn-progress__index {
+  color: #fff;
+}
+
+.sf-learn-page .sf-learn-thread .sf-learn-primary-link,
+.sf-learn-page .sf-learn-thread .sf-learn-primary-link:hover:not(:disabled) {
+  border-color: #3475ff;
+  background: linear-gradient(110deg, #155eef 0%, #0c48cf 58%, #0938a8 100%);
+  color: #fff;
+}
+
+.sf-app-content .sf-btn-primary,
+.sf-app-content .sf-notes-new-btn,
+.sf-app-content button.bg-blue-600,
+.sf-app-content a.bg-blue-600 {
+  border-color: #3475ff;
+  background: linear-gradient(110deg, #155eef 0%, #0c48cf 58%, #0938a8 100%);
+  color: #fff;
+}
+
+.sf-app-content .sf-btn-primary:hover,
+.sf-app-content .sf-notes-new-btn:hover,
+.sf-app-content button.bg-blue-600:hover,
+.sf-app-content a.bg-blue-600:hover {
+  filter: brightness(1.12);
+}
+
+.sf-app-content .sf-topic-reader__header h1,
+.sf-app-content .sf-topic-markdown,
+.sf-app-content .sf-topic-markdown .sf-md-h2[data-kind="example"],
+.sf-app-content .sf-topic-markdown .sf-md-h3[data-kind="example"],
+.sf-app-content .sf-study-guide__content p,
+.sf-app-content .sf-study-guide__content p strong {
+  color: var(--sf-text);
+}
+
+.sf-app-content .sf-study-toolbar,
+.sf-app-content .sf-study-tool,
+.sf-app-content .sf-study-more__menu,
+.sf-app-content .sf-study-font-controls,
+.sf-app-content .sf-study-guide,
+.sf-app-content .sf-topic-outline,
+.sf-app-content .sf-learn-header,
+.sf-app-content .sf-learn-turn,
+.sf-app-content .sf-learn-choice,
+.sf-app-content .sf-learn-state {
+  border-color: var(--sf-line);
+  background-color: var(--sf-surface);
+  color: var(--sf-text);
+}
+
+.sf-app-content .sf-learn-choice:hover,
+.sf-app-content .sf-learn-choice:has(input:checked) {
+  border-color: var(--sf-cyan);
+  background-color: var(--sf-cyan-10);
+}
+
+.sf-app-content .sf-study-guide__content p,
+.sf-app-content .sf-learn-turn p,
+.sf-app-content .sf-learn-markdown {
+  color: var(--sf-text-2);
+}
+
+.sf-app-content .sf-calendar-day {
+  border-color: var(--sf-line);
+  background: var(--sf-surface-2);
+  color: var(--sf-text-2);
+}
+
+.sf-app-content .sf-calendar-day-number,
+.sf-app-content .sf-upcoming-event,
+.sf-app-content .sf-calendar-legend {
+  color: var(--sf-text);
+}
+
+.sf-app-content .sf-calendar-month,
+.sf-app-content .sf-calendar-weekdays,
+.sf-app-content .sf-upcoming-events__header {
+  border-color: var(--sf-line);
+  background: var(--sf-surface-2);
+}
+
+.sf-app-content .sf-calendar-days,
+.sf-app-content .sf-calendar-days > div {
+  background: var(--sf-surface);
+}
+
+.sf-app-content .sf-calendar-day.is-today {
+  border-color: var(--sf-cyan);
+  background: var(--sf-cyan-10);
+}
+
+.auth-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 7vh, 4.5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 90% 48% at 100% 0%, rgba(21, 94, 239, 0.22), transparent 72%),
+    radial-gradient(ellipse 70% 40% at 0% 100%, rgba(21, 94, 239, 0.12), transparent 75%),
+    #050814;
+  color: var(--sf-text);
+}
+
+.auth-page::before,
+.auth-page::after {
+  position: absolute;
+  z-index: -1;
+  width: min(112vw, 1050px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(75, 125, 245, 0.18);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.auth-page::before {
+  top: -76%;
+  right: -34%;
+  box-shadow: inset 0 0 150px rgba(21, 94, 239, 0.08);
+}
+
+.auth-page::after {
+  bottom: -92%;
+  left: -60%;
+  border-color: rgba(75, 125, 245, 0.12);
+}
+
+.auth-page__content {
+  width: min(100%, 440px);
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--sf-text);
+  font-family: var(--sf-font-logo);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.auth-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.auth-tagline {
+  margin: 0.8rem 0 2rem;
+  color: #a4aec3;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.auth-panel {
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(119, 145, 197, 0.2);
+}
+
+.auth-heading h1 {
+  margin: 0;
+  color: var(--sf-text);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.auth-heading p {
+  margin: 0.45rem 0 1.5rem;
+  color: var(--sf-text-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.auth-page .auth-form label {
+  color: #dce3f2;
+}
+
+.auth-page .auth-form input {
+  min-height: 3.2rem;
+  border-color: rgba(119, 145, 197, 0.28);
+  background: rgba(8, 13, 26, 0.82);
+  color: var(--sf-text);
+}
+
+.auth-page .auth-form input::placeholder {
+  color: #7f8ba3;
+}
+
+.auth-page .auth-form input:focus {
+  border-color: #3b72f6;
+  --tw-ring-color: rgba(21, 94, 239, 0.28);
+}
+
+.auth-page .auth-panel button.bg-blue-600,
+.auth-page .auth-panel a.bg-cyan-500,
+.auth-page .auth-form button[type="submit"] {
+  min-height: 3.25rem;
+  border: 1px solid #3475ff;
+  background: linear-gradient(110deg, #155eef 0%, #0c48cf 58%, #0938a8 100%);
+  box-shadow: 0 8px 26px rgba(21, 94, 239, 0.24);
+  color: #fff;
+  font-weight: 600;
+  transition: filter 150ms ease, box-shadow 150ms ease;
+}
+
+.auth-page .auth-panel button.bg-blue-600:hover:not(:disabled),
+.auth-page .auth-panel a.bg-cyan-500:hover,
+.auth-page .auth-form button[type="submit"]:hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: 0 10px 32px rgba(21, 94, 239, 0.34);
+}
+
+.auth-link {
+  color: #78a5ff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  color: #a5c2ff;
+  text-decoration: underline;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  color: var(--sf-text-2);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.auth-footer p {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .auth-page {
+    padding-inline: 1rem;
+  }
+
+  .auth-tagline {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page::before,
+  .auth-page::after {
+    display: none;
+  }
+}

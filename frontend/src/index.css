@@ -9,16 +9,23 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 @font-face {
-  font-family: 'Handel';
-  src: url('/fonts/HandelGothic Regular.ttf') format('truetype');
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-font/Aeonik-Regular.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Poppins';
-  src: url('/fonts/Poppins-Medium.ttf') format('truetype');
-  font-weight: 500;
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-font/Aeonik-Medium.ttf') format('truetype');
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aeonik';
+  src: url('/fonts/aeonik-font/Aeonik-Bold.ttf') format('truetype');
+  font-weight: 700 900;
   font-display: swap;
 }
 
@@ -27,94 +34,96 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --ink: #071018;
-  --slate: #0b1a31;
-  --mineral: #112646;
-  --mist: #edf4ff;
-  --sea-glass: #007cfe;
-  --citron: #2ba9ff;
+  color-scheme: dark;
 
-  --brand-cyan: #007cfe;
-  --brand-blue: #0757cf;
-  --brand-lime: #2ba9ff;
-  --brand-green: #2ba9ff;
+  --ink: #050814;
+  --slate: #080d1a;
+  --mineral: #111a2b;
+  --mist: #f3f6ff;
+  --sea-glass: #155eef;
+  --citron: #155eef;
 
-  --bg: #08152a;
-  --bg-800: #0c1e39;
-  --bg-700: #11294a;
+  --brand-cyan: #155eef;
+  --brand-blue: #155eef;
+  --brand-lime: #8bb4ff;
+  --brand-green: #34d399;
 
-  --panel: rgba(12, 18, 27, 0.72);
-  --panel-strong: rgba(14, 22, 31, 0.96);
-  --panel-raised: rgba(16, 23, 32, 0.9);
+  --bg: #050814;
+  --bg-800: #0b1020;
+  --bg-700: #111a2b;
 
-  --line: rgba(173, 188, 206, 0.08);
-  --border: rgba(180, 205, 226, 0.12);
-  --border-strong: rgba(180, 205, 226, 0.2);
-  --grid-line: rgba(180, 205, 226, 0.035);
+  --panel: #0b1020;
+  --panel-strong: #0b1020;
+  --panel-raised: #111a2b;
 
-  --text: #edf4ff;
-  --text-soft: #e9f0fa;
-  --text-secondary: #8b99ac;
-  --text-muted: #748297;
+  --line: rgba(154, 169, 193, 0.12);
+  --border: rgba(154, 169, 193, 0.12);
+  --border-strong: rgba(154, 169, 193, 0.2);
+  --grid-line: rgba(154, 169, 193, 0.06);
 
-  --cyan: #54baff;
-  --lime: #8bd4ff;
+  --text: #f3f6ff;
+  --text-soft: #a4aec3;
+  --text-secondary: #a4aec3;
+  --text-muted: #7f8ba3;
+
+  --cyan: #155eef;
+  --lime: #8bb4ff;
   --violet: #9ea8ff;
-  --glow: rgba(0, 124, 254, 0.18);
+  --glow: rgba(40, 100, 240, 0.12);
 
-  --font-interface: 'Poppins', 'Segoe UI', sans-serif;
-  --font-reading: 'Poppins', 'Segoe UI', sans-serif;
-  --font-hand: 'Handel', var(--font-interface);
+  --font-interface: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
+  --font-reading: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
+  --font-hand: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
   --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
 
   /* Remap Tailwind color utilities to the product palette. */
-  --color-slate-50: #edf4ff;
-  --color-slate-100: #e9f0fa;
-  --color-slate-200: #cbd6e5;
-  --color-slate-300: #aebbd0;
-  --color-slate-400: #91a2bc;
-  --color-slate-500: #718198;
-  --color-slate-600: #53647b;
-  --color-slate-700: #334459;
-  --color-slate-800: #1a2e4b;
-  --color-slate-900: #0c1e39;
-  --color-slate-950: #08152a;
+  --color-slate-50: #f3f6ff;
+  --color-slate-100: #e4e9f5;
+  --color-slate-200: #c8d0e0;
+  --color-slate-300: #b0bbd0;
+  --color-slate-400: #a4aec3;
+  --color-slate-500: #7f8ba3;
+  --color-slate-600: #5b6780;
+  --color-slate-700: #354057;
+  --color-slate-800: #202b42;
+  --color-slate-900: #111a2b;
+  --color-slate-950: #050814;
 
   --color-cyan-50: #eaf3ff;
   --color-cyan-100: #d3e6ff;
   --color-cyan-200: #a8d0ff;
   --color-cyan-300: #78b9ff;
-  --color-cyan-400: #45a0ff;
-  --color-cyan-500: #007cfe;
-  --color-cyan-600: #0066df;
-  --color-cyan-700: #0754b7;
-  --color-cyan-800: #10458e;
-  --color-cyan-900: #153a70;
-  --color-cyan-950: #0b2448;
+  --color-cyan-400: #5d8fff;
+  --color-cyan-500: #155eef;
+  --color-cyan-600: #1d50d7;
+  --color-cyan-700: #1944b5;
+  --color-cyan-800: #183a91;
+  --color-cyan-900: #192f6d;
+  --color-cyan-950: #111d43;
 
   --color-blue-50: #eaf0ff;
   --color-blue-100: #d6e2ff;
   --color-blue-200: #b7ccff;
   --color-blue-300: #8bbaff;
   --color-blue-400: #5da0ff;
-  --color-blue-500: #287ff2;
-  --color-blue-600: #0757cf;
-  --color-blue-700: #0949ac;
-  --color-blue-800: #103c86;
-  --color-blue-900: #123367;
-  --color-blue-950: #0b1c49;
+  --color-blue-500: #155eef;
+  --color-blue-600: #155eef;
+  --color-blue-700: #194fc5;
+  --color-blue-800: #193e93;
+  --color-blue-900: #1a326c;
+  --color-blue-950: #111f45;
 
   --color-lime-50: #eaf3ff;
   --color-lime-100: #d3e6ff;
   --color-lime-200: #a8d0ff;
   --color-lime-300: #78b9ff;
   --color-lime-400: #45a0ff;
-  --color-lime-500: #2ba9ff;
-  --color-lime-600: #1689e5;
-  --color-lime-700: #126fc4;
-  --color-lime-800: #145b9b;
-  --color-lime-900: #164b78;
-  --color-lime-950: #0e2e4a;
+  --color-lime-500: #3b82f6;
+  --color-lime-600: #2f70df;
+  --color-lime-700: #285dbb;
+  --color-lime-800: #234b93;
+  --color-lime-900: #1e3c70;
+  --color-lime-950: #15264a;
 
   /* Shadows - EXACT from Euno reference */
   --shadow-soft: rgba(0, 0, 0, 0.12);
@@ -125,44 +134,15 @@
   --warning-bg: rgba(245, 158, 11, 0.12);
   --warning-border: rgba(245, 158, 11, 0.28);
 
-  --success-emerald: #2ba9ff;
-  --success-bg: rgba(43, 169, 255, 0.12);
-  --success-border: rgba(43, 169, 255, 0.28);
+  --success-emerald: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.28);
 
   /* Transitions - EXACT from Euno reference */
   --transition-snappy: 180ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: 260ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  --bg-gradient:
-    radial-gradient(circle at top right, rgba(0, 124, 254, 0.12), transparent 40%),
-    radial-gradient(circle at bottom left, rgba(16, 75, 171, 0.08), transparent 42%);
-}
-
-/* Light canvas - the only theme */
-:root {
-  --bg: #e8f0f3;
-  --bg-800: #dce7ec;
-  --bg-700: #cbd9df;
-
-  --panel: rgba(255, 255, 255, 0.8);
-  --panel-strong: rgba(255, 255, 255, 0.95);
-  --panel-raised: rgba(255, 255, 255, 0.9);
-
-  --border: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.15);
-
-  --text: #14232b;
-  --text-soft: #213844;
-  --text-secondary: #405861;
-  --text-muted: #536a72;
-
-  --bg-gradient:
-    radial-gradient(
-      circle at top right,
-      rgba(0, 124, 254, 0.1),
-      transparent 40%
-    ),
-    radial-gradient(circle at bottom left, rgba(16, 75, 171, 0.06), transparent 42%);
+  --bg-gradient: none;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -190,6 +170,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Aeonik', 'Inter Variable', 'Segoe UI', sans-serif;
 }
 
 #root {
@@ -641,13 +630,12 @@ body {
 }
 
 .sf-learning-brand span {
-  font-family: 'Handel', var(--font-interface);
+  font-family: var(--font-interface);
 }
 
 .sf-learning-brand em {
   color: var(--brand-cyan);
   font-style: normal;
-  font-family: 'Handel';
 }
 
 .sf-learning-nav {

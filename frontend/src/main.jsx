@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Capacitor } from '@capacitor/core'
 import { BrowserRouter, HashRouter } from 'react-router-dom'
 import App from './App'
+import '@fontsource-variable/inter'
 import './theme/tokens.css'
 import './index.css'
 import './theme/foundations.css'
@@ -14,9 +15,9 @@ import './theme/overrides.css'
 import './theme/learning.css'
 import './theme/media.css'
 import './theme/loading.css'
-import './theme/light.css'
 import './theme/nova.css'
 import 'katex/dist/katex.min.css'
+import './theme/dark.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

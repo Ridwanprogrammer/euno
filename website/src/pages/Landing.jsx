@@ -88,17 +88,20 @@ function LessonPreview() {
 export function Landing() {
   return (
     <MarketingShell activePage="home">
+      <div className="sf-home-page">
         <section className="sf-landing-hero" aria-labelledby="sf-landing-title">
           <div className="sf-landing-wrap sf-landing-hero__inner">
             <div className="sf-landing-hero__stage">
               <div className="sf-landing-hero__copy">
-                <h1 id="sf-landing-title">Learn Smarter.<br /><span>Not Harder.</span></h1>
+                <p className="sf-home-eyebrow">A study space that moves with you</p>
+                <h1 id="sf-landing-title">Study with a clearer<br /><span>next step.</span></h1>
                 <p className="sf-landing-lede">
-                  Euno teaches you, tests your understanding, and helps you study effectively.
+                  Understand a topic, try what you have learned, and get a useful explanation
+                  when you need another way through.
                 </p>
                 <div className="sf-landing-actions" role="group" aria-label="Choose how to use Euno">
                   <a href={APP_REGISTER_URL} className="sf-landing-cta-btn">
-                    Use in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
+                    Open Euno in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
                   </a>
                   <a
                     className="sf-landing-desktop-option"
@@ -128,10 +131,11 @@ export function Landing() {
         <section className="sf-landing-learning" aria-labelledby="sf-learning-title">
           <div className="sf-landing-wrap sf-landing-learning__grid">
             <div className="sf-landing-learning__copy">
-              <h2 id="sf-learning-title">Understand it. Try it. Build on it.</h2>
+              <p className="sf-home-eyebrow sf-home-eyebrow--section">How learning works</p>
+              <h2 id="sf-learning-title">Build understanding one step at a time.</h2>
               <p>
-                Get more than questions. Euno introduces a concept, asks follow-up
-                questions based on your answers, and fills the gaps step by step.
+                A good study session is more than reading and recalling. Euno helps you
+                connect an explanation to a question, then learn from how you respond.
               </p>
               <ol className="sf-landing-steps">
                 <li>
@@ -155,24 +159,25 @@ export function Landing() {
         <section className="sf-landing-features" aria-labelledby="sf-features-title">
           <div className="sf-landing-wrap">
             <div className="sf-landing-features__intro">
-              <h2 id="sf-features-title">One study space for your whole course.</h2>
-              <p>Move between guided practice, course notes, and one-to-one support without losing your place.</p>
+              <p className="sf-home-eyebrow sf-home-eyebrow--section">Everything stays connected</p>
+              <h2 id="sf-features-title">Your course, practice, and notes in one place.</h2>
+              <p>Move from a tricky topic to the right reference or study tool without losing your place.</p>
             </div>
             <div className="sf-landing-highlights">
               <article className="sf-landing-highlight">
                 <Lightbulb size={21} strokeWidth={1.6} aria-hidden="true" />
-                <h3>Learn through practice</h3>
-                <p>Get a clear explanation, then check what you understand.</p>
+                <h3>Practise with guidance</h3>
+                <p>Work through a concept and see what your answer tells you.</p>
               </article>
               <article className="sf-landing-highlight">
                 <FileText size={21} strokeWidth={1.6} aria-hidden="true" />
-                <h3>Keep useful notes close</h3>
-                <p>Return to course explanations and diagrams whenever you need them.</p>
+                <h3>Keep course notes close</h3>
+                <p>Return to explanations and diagrams while you work through a lesson.</p>
               </article>
               <article className="sf-landing-highlight">
                 <Brain size={21} strokeWidth={1.6} aria-hidden="true" />
-                <h3>Ask for another explanation</h3>
-                <p>Work through difficult ideas with the AI tutor and course context.</p>
+                <h3>Ask when you get stuck</h3>
+                <p>Explore difficult ideas with an AI tutor that knows your course context.</p>
               </article>
             </div>
             <Link className="sf-landing-text-link" to="/features">See all features</Link>
@@ -183,14 +188,15 @@ export function Landing() {
           <div className="sf-landing-wrap sf-landing-cta__inner">
             <img src="/icons/logo-green-mark.png" alt="" className="sf-landing-cta__mark" />
             <div>
-              <h2 id="sf-cta-title">Ready to make study time count?</h2>
-              <p>Create an account to open your courses, notes, and study tools.</p>
+              <h2 id="sf-cta-title">Start with the topic in front of you.</h2>
+              <p>Open your study space and pick up where you need help.</p>
             </div>
             <a href={APP_REGISTER_URL} className="sf-landing-cta-btn">
-              Use in your browser <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
+              Start learning <span className="sf-cta-icon"><ArrowRight size={16} aria-hidden="true" /></span>
             </a>
           </div>
         </section>
+      </div>
     </MarketingShell>
   )
 }

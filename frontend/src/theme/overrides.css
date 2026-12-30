@@ -54,33 +54,24 @@
 .sf-course-metadata { border-color: var(--sf-line); background: var(--sf-surface); }
 .sf-course-metadata-item { border-color: var(--sf-line); background: var(--sf-surface-2); }
 
-/* The calendar keeps its photo-led hero; the glossary follows workspace surfaces. */
+/* Page headers use typography and spacing rather than background photography. */
 .sf-calendar-overview {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   margin-bottom: 1.5rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid color-mix(in srgb, var(--sf-cyan) 22%, transparent);
-  border-radius: var(--sf-radius-xl);
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 90%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 72%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 44%, transparent) 100%),
-    url('/images/bg-abstract-mesh.jpg') center / cover no-repeat;
-  box-shadow: var(--sf-shadow-2);
-  color: var(--sf-on-dark);
-  animation: sfPageIn var(--sf-t-slow) var(--sf-ease) both;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--sf-line);
+  color: var(--sf-text);
 }
 .sf-calendar-overview h1 {
-  color: var(--sf-on-dark);
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.03;
+  color: var(--sf-text);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 .sf-calendar-overview p {
-  color: var(--sf-on-dark-2);
-  line-height: 1.7;
+  color: var(--sf-text-2);
+  line-height: 1.55;
 }
 
 .glossary-page .sf-glossary-page-header {
@@ -122,20 +113,17 @@
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--sf-cyan) 22%, transparent);
   border-radius: var(--sf-radius-xl);
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 90%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 72%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 44%, transparent) 100%),
-    url('/images/bg-abstract-mesh.jpg') center / cover no-repeat;
-  box-shadow: var(--sf-shadow-2);
-  animation: sfPageIn var(--sf-t-slow) var(--sf-ease) both;
+  background: var(--sf-surface);
 }
 .sf-course-detail-hero h1 {
-  color: var(--sf-on-dark);
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  letter-spacing: -0.055em;
-  line-height: 1.03;
+  color: var(--sf-text);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
 }
 .sf-course-detail-hero p {
-  color: var(--sf-on-dark-2);
+  color: var(--sf-text-2);
 }
 
 /* Compact date cells — half the previous height */
@@ -175,20 +163,10 @@
 }
 
 .sf-notes-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   margin-bottom: var(--sf-space-6);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid color-mix(in srgb, var(--sf-cyan) 22%, transparent);
-  border-radius: var(--sf-radius-xl);
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 88%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 70%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 44%, transparent) 100%),
-    linear-gradient(0deg, color-mix(in srgb, var(--sf-blue) 16%, transparent), transparent 60%),
-    url('/images/bg-abstract-mesh.jpg') center / cover no-repeat;
-  box-shadow: var(--sf-shadow-2);
-  color: var(--sf-on-dark);
-  animation: sfPageIn var(--sf-t-slow) var(--sf-ease) both;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--sf-line);
+  color: var(--sf-text);
 }
 
 .sf-notes-hero-icon {
@@ -202,18 +180,18 @@
 
 .sf-notes-hero h1 {
   margin: 0.75rem 0 0.25rem;
-  color: var(--sf-on-dark);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1.05;
+  color: var(--sf-text);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
 }
 
 .sf-notes-hero p {
   margin: 0;
-  color: var(--sf-on-dark-2);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: var(--sf-text-2);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 .sf-notes-workspace {
@@ -245,20 +223,19 @@
   gap: 0.45rem;
   min-height: 40px;
   padding: 0.5rem 1rem;
-  border-radius: var(--sf-radius-pill);
+  border-radius: var(--sf-radius-sm);
   background: var(--sf-cyan);
-  color: var(--sf-ink);
+  color: #fff;
   font: inherit;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: transform var(--sf-t-fast) var(--sf-ease), background var(--sf-t-fast) var(--sf-ease);
+  transition: background var(--sf-t-fast) var(--sf-ease);
 }
 
 .sf-notes-new-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px var(--sf-citron-20);
+  background: #3b72f6;
 }
 
 .sf-notes-library-search {
