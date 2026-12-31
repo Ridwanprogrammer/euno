@@ -188,10 +188,17 @@ export function CourseDetail() {
         {topics.length === 0 && (
           <div className="p-12 text-center rounded-3xl bg-slate-900/40 border border-white/10 text-slate-400 space-y-2">
             <BookOpen size={40} className="mx-auto text-slate-600 mb-2" />
-            <h3 className="font-bold text-white">No topics yet</h3>
+            <h3 className="font-bold text-white">Content coming soon</h3>
             <p className="text-xs">
-              Curriculum topics will appear here once loaded.
+              Topics and study notes for {course.code} are being added. Check back soon, or ask the AI Tutor for an overview in the meantime.
             </p>
+            <NavLink
+              to={`/chat?prompt=${encodeURIComponent(`Give me an overview of ${course.code}: ${course.title}`)}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-xs font-bold hover:bg-cyan-500/20 transition-all"
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>Ask AI Tutor about {course.code}</span>
+            </NavLink>
           </div>
         )}
       </section>
@@ -222,9 +229,9 @@ export function CourseDetail() {
           </div>
           <div className="sf-course-metadata-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 space-y-1">
             <span className="text-slate-400 block font-medium">
-              Institution
+              Catalog
             </span>
-            <span className="text-white font-bold">FUGUS</span>
+            <span className="text-white font-bold">Euno catalog</span>
           </div>
         </div>
       </section>

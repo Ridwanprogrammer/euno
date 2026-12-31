@@ -2,7 +2,7 @@
 
 Euno is a focused study workspace for FUGUS 200-level Computer Science courses: structured notes, guided learning flows, a searchable glossary, progress tracking, and an AI tutor. It runs in the browser or as a Windows desktop app.
 
-> **Note:** Euno no longer has a Django/PostgreSQL backend. Auth, data, files and AI all run on **Appwrite**. See [frontend/APPWRITE_SETUP.md](frontend/APPWRITE_SETUP.md) for the full backend setup.
+> **Note:** Euno no longer has a Django/PostgreSQL backend. Auth, data, files and AI all run on **Appwrite**. See [frontend/APPWRITE_SETUP.md](frontend/APPWRITE_SETUP.md) for the full backend setup. Read [AGENTS.md](AGENTS.md) before changing onboarding, the course catalog or the study profile.
 
 ## Stack
 

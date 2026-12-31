@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { getStudentCourses, getAllTopics } from '../lib/eunoData'
 import { useAuth } from '../stores/authStore'
-import { getSemesterEvents } from '../components/layout/TopBar'
 import { WorkspaceLoading } from '../components/ui/LoadingState'
 import {
-  ArrowRight, BookOpen, FileText, Sparkles, Bot, Calendar, TrendingUp, ChevronRight,
+  ArrowRight, BookOpen, FileText, Sparkles, Bot, TrendingUp, ChevronRight, UserRound,
 } from 'lucide-react'
 
 function StatTile({ value, label, icon: Icon }) {
@@ -44,7 +43,6 @@ export function Dashboard() {
 
   const completed = topics.filter((t) => t.user_progress?.is_completed || t.user_progress?.completion_percentage === 100).length
   const completion = topics.length ? Math.round((completed / topics.length) * 100) : 0
-  const upcoming = getSemesterEvents().filter((e) => e.date > new Date()).sort((a, b) => a.date - b.date).slice(0, 3)
 
   if (coursesLoading) return <WorkspaceLoading />
 
@@ -52,10 +50,7 @@ export function Dashboard() {
     <div className="sf-dashboard-page">
       <section className="sf-dash-hero">
         <div className="sf-dash-hero-copy">
-          <p className="sf-page-kicker">
-            Good {(() => { const h = new Date().getHours(); if (h < 12) return 'morning'; if (h < 17) return 'afternoon'; return 'evening'; })()},{' '}
-            {user?.isAdmin ? 'White Dragon' : (user?.full_name || user?.username || 'Ridwan').split(' ')[0]}
-          </p>
+          <p className="sf-page-kicker">Study overview</p>
           <h2>Learn. Grow. Achieve.</h2>
           <p>Continue a lesson, review a course, or ask for help with a problem.</p>
           <div className="sf-dash-actions">
@@ -66,7 +61,6 @@ export function Dashboard() {
         <div className="sf-dash-stats">
           <StatTile value={courses.length} label="My courses" icon={BookOpen} />
           <StatTile value={topics.length} label="Topics available" icon={FileText} />
-          <StatTile value={upcoming.length} label="Upcoming dates" icon={Calendar} />
           <StatTile value={`${completion}%`} label="Topics completed" icon={TrendingUp} />
         </div>
       </section>
@@ -100,22 +94,7 @@ export function Dashboard() {
             <Link to="/chat"><span><Bot size={17} /></span> Ask AI Tutor <ChevronRight size={15} /></Link>
             <Link to="/notes"><span><FileText size={17} /></span> Open notes <ChevronRight size={15} /></Link>
             <Link to="/glossary"><span><Sparkles size={17} /></span> Explore glossary <ChevronRight size={15} /></Link>
-            <Link to="/calendar"><span><Calendar size={17} /></span> View calendar <ChevronRight size={15} /></Link>
-          </div>
-        </section>
-
-        <section className="sf-dash-card">
-          <div className="sf-dash-card-head">
-            <h3>Upcoming</h3>
-            <Link to="/calendar">Calendar <ChevronRight size={14} /></Link>
-          </div>
-          <div className="sf-upcoming-list">
-            {upcoming.map((event) => (
-              <div key={event.title} className="sf-upcoming-item">
-                <span className="sf-upcoming-date">{event.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                <span>{event.title}</span>
-              </div>
-            ))}
+            <Link to="/profile"><span><UserRound size={17} /></span> View profile <ChevronRight size={15} /></Link>
           </div>
         </section>
 
@@ -125,7 +104,11 @@ export function Dashboard() {
             <Link to="/courses">View all <ChevronRight size={14} /></Link>
           </div>
           <div className="sf-dash-course-list">
-            {courses.map((course) => (
+            {courses.length === 0 ? (
+              <p className="text-sm" style={{ color: 'var(--sf-text-3)' }}>
+                No courses selected yet. <Link to="/courses">Add courses</Link> from the catalog.
+              </p>
+            ) : courses.map((course) => (
               <Link to={`/courses/${course.code}`} key={course.id || course.code}>
                 <strong>{course.code}</strong>
                 <span>{course.title || course.discipline?.name}</span>

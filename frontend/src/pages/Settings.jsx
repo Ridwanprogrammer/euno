@@ -1,17 +1,10 @@
-import { useState } from 'react'
 import { useAuth } from '../stores/authStore'
-import { Bell, LogOut, HelpCircle, ExternalLink } from 'lucide-react'
+import { LogOut, HelpCircle, ChevronRight, UserRound } from 'lucide-react'
 import { useNavigate, Link } from 'react-router-dom'
 
 export function SettingsPage() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
-  const [notifications, setNotifications] = useState(() => localStorage.getItem('sf-notify') !== 'off')
-
-  function changeNotifications(next) {
-    setNotifications(next)
-    localStorage.setItem('sf-notify', next ? 'on' : 'off')
-  }
 
   async function signOut() {
     await logout()
@@ -26,14 +19,9 @@ export function SettingsPage() {
       </div>
 
       <div className="sf-settings-group">
-        <h2>Notifications</h2>
-        <p>Show upcoming academic deadlines in the header.</p>
-        <label className="sf-toggle-row">
-          <Bell size={17} />
-          <span>Deadline reminders</span>
-          <input type="checkbox" checked={notifications} onChange={(e) => changeNotifications(e.target.checked)} />
-          <span className="sf-switch" aria-hidden="true" />
-        </label>
+        <h2>Profile</h2>
+        <p>Update your profile picture, discipline, level, semester, and optional university.</p>
+        <Link to="/profile" className="sf-btn-outline"><UserRound size={16} /> Edit profile</Link>
       </div>
 
       <div className="sf-settings-group">
@@ -45,7 +33,7 @@ export function SettingsPage() {
       <div className="sf-settings-group">
         <h2>Help &amp; Support</h2>
         <p>Guides and answers for using Euno.</p>
-        <Link to="/help" className="sf-btn-outline"><HelpCircle size={16} /> Help &amp; Support <ExternalLink size={14} /></Link>
+        <Link to="/help" className="sf-btn-outline"><HelpCircle size={16} /> Help &amp; Support <ChevronRight size={14} /></Link>
       </div>
     </div>
   )

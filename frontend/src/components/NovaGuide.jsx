@@ -34,7 +34,7 @@ const TOUR_STEPS = [
   {
     id: "tools",
     title: "Fast lookup tools",
-    body: "Press Ctrl+K anywhere to jump to a topic, check the Glossary for formal definitions, or review Calendar dates.",
+    body: "Press Ctrl+K anywhere to jump to a topic, check the Glossary for formal definitions, or review your Progress.",
     ctaLabel: "Open Glossary",
     ctaTo: "/glossary",
     icon: FileText,
@@ -73,7 +73,7 @@ const ROUTE_TIPS = [
   {
     match: /^\/courses/,
     label: "Courses",
-    tip: "Choose any 200-level course to inspect its topics and jump into guided lessons.",
+    tip: "Open any course to inspect its topics, or use Add courses to pick more from the catalog.",
   },
   {
     match: /^\/notes/,
@@ -86,19 +86,19 @@ const ROUTE_TIPS = [
     tip: "Filter by category to quickly verify formal definitions and worked examples.",
   },
   {
-    match: /^\/calendar/,
-    label: "Calendar",
-    tip: "All dates reflect your real semester schedule. Check upcoming items at the top.",
-  },
-  {
     match: /^\/progress/,
     label: "Progress",
     tip: "Track completed topics and bookmarks across all your courses.",
   },
   {
+    match: /^\/profile/,
+    label: "Profile",
+    tip: "Add a profile picture, update your discipline and level, or add your university.",
+  },
+  {
     match: /^\/settings/,
     label: "Settings",
-    tip: "Update your profile or preferences here. Need help? Visit Help anytime.",
+    tip: "Open your profile or sign out here. Need help? Visit Help anytime.",
   },
   {
     match: /^\/help/,

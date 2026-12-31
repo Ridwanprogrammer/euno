@@ -1,0 +1,323 @@
+{
+  "source": "NUC Core Curriculum and Minimum Academic Standards (CCMAS) 2023 - Computing - B.Sc. Computer Science",
+  "sourceUrl": "https://www.nuc.edu.ng/wp-content/uploads/2026/03/Computing-CCMAS-2023-FINAL.pdf",
+  "discipline": "computer-science",
+  "note": "Global course structure by level; semester split follows the odd/even course-code convention and NUC-aligned university handbooks. SIWES (CSC 299/399) runs in the long vacation. Universities may add electives.",
+  "courses": [
+    {
+      "code": "GST111",
+      "title": "Communication in English",
+      "description": "Use of English: comprehension, summary writing, essay writing, and effective communication skills.",
+      "level": "100L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 1
+    },
+    {
+      "code": "MTH101",
+      "title": "Elementary Mathematics I",
+      "description": "Sets and numbers, algebra, trigonometry, coordinate geometry, limits, and differentiation.",
+      "level": "100L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 2
+    },
+    {
+      "code": "PHY101",
+      "title": "General Physics I",
+      "description": "Mechanics, heat, and the properties of matter.",
+      "level": "100L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 3
+    },
+    {
+      "code": "PHY107",
+      "title": "General Practical Physics I",
+      "description": "Laboratory experiments covering measurement, mechanics, and heat.",
+      "level": "100L",
+      "semester": "1st Semester",
+      "credits": 1,
+      "order": 4
+    },
+    {
+      "code": "STA111",
+      "title": "Descriptive Statistics",
+      "description": "Data collection and presentation, measures of location and dispersion, and an introduction to probability.",
+      "level": "100L",
+      "semester": "1st Semester",
+      "credits": 3,
+      "order": 5
+    },
+    {
+      "code": "COS101",
+      "title": "Introduction to Computing Sciences",
+      "description": "Overview of computing, hardware and software, data representation, and computer problem-solving.",
+      "level": "100L",
+      "semester": "1st Semester",
+      "credits": 3,
+      "order": 6
+    },
+    {
+      "code": "GST112",
+      "title": "Nigerian Peoples and Culture",
+      "description": "Nigerian history, peoples, cultures, and contemporary national issues.",
+      "level": "100L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 7
+    },
+    {
+      "code": "MTH102",
+      "title": "Elementary Mathematics II",
+      "description": "Integration, sequences and series, vectors, matrices, and an introduction to differential equations.",
+      "level": "100L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 8
+    },
+    {
+      "code": "PHY102",
+      "title": "General Physics II",
+      "description": "Electricity and magnetism, waves, optics, and introductory modern physics.",
+      "level": "100L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 9
+    },
+    {
+      "code": "PHY108",
+      "title": "General Practical Physics II",
+      "description": "Laboratory experiments covering electricity, magnetism, waves, and optics.",
+      "level": "100L",
+      "semester": "2nd Semester",
+      "credits": 1,
+      "order": 10
+    },
+    {
+      "code": "COS102",
+      "title": "Problem Solving",
+      "description": "Algorithmic thinking, flowcharts, pseudocode, and introductory programming.",
+      "level": "100L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 11
+    },
+    {
+      "code": "ENT211",
+      "title": "Entrepreneurship and Innovation",
+      "description": "Entrepreneurial mindset, innovation, opportunity identification, and business basics.",
+      "level": "200L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 1
+    },
+    {
+      "code": "IFT211",
+      "title": "Digital Logic Design",
+      "description": "Number systems, Boolean algebra, logic gates, combinational and sequential circuits, and memory.",
+      "level": "200L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 2
+    },
+    {
+      "code": "SEN201",
+      "title": "Introduction to Software Engineering",
+      "description": "Software process models, requirements, system design, UML, testing, and software project management.",
+      "level": "200L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 3
+    },
+    {
+      "code": "GST212",
+      "title": "Philosophy, Logic and Human Existence",
+      "description": "Philosophical reasoning, logic, and their application to human existence and society.",
+      "level": "200L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 4
+    },
+    {
+      "code": "MTH202",
+      "title": "Elementary Differential Equations",
+      "description": "First- and second-order ordinary differential equations and their applications.",
+      "level": "200L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 5
+    },
+    {
+      "code": "COS202",
+      "title": "Computer Programming II",
+      "description": "Intermediate programming: data structures, modules, file handling, and object-oriented design.",
+      "level": "200L",
+      "semester": "2nd Semester",
+      "credits": 3,
+      "order": 6
+    },
+    {
+      "code": "IFT212",
+      "title": "Computer Architecture and Organisation",
+      "description": "CPU organisation, instruction sets, memory hierarchy, and input/output systems.",
+      "level": "200L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 7
+    },
+    {
+      "code": "CSC299",
+      "title": "SIWES I",
+      "description": "Students Industrial Work Experience Scheme: supervised industrial attachment during the long vacation.",
+      "level": "200L",
+      "semester": "2nd Semester",
+      "credits": 3,
+      "order": 8
+    },
+    {
+      "code": "CSC301",
+      "title": "Data Structures",
+      "description": "Linear and non-linear data structures, their implementations, and algorithm analysis.",
+      "level": "300L",
+      "semester": "1st Semester",
+      "credits": 3,
+      "order": 1
+    },
+    {
+      "code": "CSC308",
+      "title": "Operating Systems",
+      "description": "Processes, threads, scheduling, memory management, file systems, and concurrency.",
+      "level": "300L",
+      "semester": "1st Semester",
+      "credits": 3,
+      "order": 2
+    },
+    {
+      "code": "CSC309",
+      "title": "Artificial Intelligence",
+      "description": "Search, knowledge representation, reasoning, agents, and introductory machine learning.",
+      "level": "300L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 3
+    },
+    {
+      "code": "ICT305",
+      "title": "Data Communication System & Network",
+      "description": "Communication models, transmission media, network protocols, and internetworking.",
+      "level": "300L",
+      "semester": "1st Semester",
+      "credits": 3,
+      "order": 4
+    },
+    {
+      "code": "CYB201",
+      "title": "Introduction to Cybersecurity and Strategy",
+      "description": "Security fundamentals, threats and vulnerabilities, defence strategies, and security policy.",
+      "level": "300L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 5
+    },
+    {
+      "code": "GST312",
+      "title": "Peace and Conflict Resolution",
+      "description": "Nature and causes of conflict, peace-building, and conflict resolution approaches.",
+      "level": "300L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 6
+    },
+    {
+      "code": "ENT312",
+      "title": "Venture Creation",
+      "description": "Business planning, market research, feasibility analysis, and launching a new venture.",
+      "level": "300L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 7
+    },
+    {
+      "code": "CSC322",
+      "title": "Computer Science Innovation and New Technologies",
+      "description": "Innovation, business models, digital marketing, and emerging technologies for IT ventures.",
+      "level": "300L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 8
+    },
+    {
+      "code": "DTS304",
+      "title": "Data Management I",
+      "description": "Database concepts, data modelling, relational design, SQL, and transaction management.",
+      "level": "300L",
+      "semester": "2nd Semester",
+      "credits": 3,
+      "order": 9
+    },
+    {
+      "code": "CSC399",
+      "title": "SIWES II",
+      "description": "Second industrial attachment during the long vacation, with work report and seminar presentation.",
+      "level": "300L",
+      "semester": "2nd Semester",
+      "credits": 3,
+      "order": 10
+    },
+    {
+      "code": "COS409",
+      "title": "Research Methodology and Technical Report Writing",
+      "description": "Research design, data collection, technical writing, and presentation of research findings.",
+      "level": "400L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 1
+    },
+    {
+      "code": "CSC401",
+      "title": "Algorithms and Complexity Analysis",
+      "description": "Asymptotic analysis, algorithm strategies, sorting, searching, graphs, and complexity classes.",
+      "level": "400L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 2
+    },
+    {
+      "code": "INS401",
+      "title": "Project Management",
+      "description": "Project planning, scheduling, risk, resources, and delivery in computing projects.",
+      "level": "400L",
+      "semester": "1st Semester",
+      "credits": 2,
+      "order": 3
+    },
+    {
+      "code": "CSC497",
+      "title": "Final Year Project I",
+      "description": "Project proposal, literature review, and initial design of a capstone project.",
+      "level": "400L",
+      "semester": "1st Semester",
+      "credits": 3,
+      "order": 4
+    },
+    {
+      "code": "CSC402",
+      "title": "Ethics and Legal Issues in Computer Science",
+      "description": "Professional ethics, computer law, privacy, intellectual property, and responsible computing.",
+      "level": "400L",
+      "semester": "2nd Semester",
+      "credits": 2,
+      "order": 5
+    },
+    {
+      "code": "CSC498",
+      "title": "Final Year Project II",
+      "description": "Implementation, testing, evaluation, and reporting of the capstone project.",
+      "level": "400L",
+      "semester": "2nd Semester",
+      "credits": 3,
+      "order": 6
+    }
+  ]
+}

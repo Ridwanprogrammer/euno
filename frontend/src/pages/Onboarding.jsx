@@ -2,109 +2,37 @@ import { useMemo, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
-  ArrowLeft, ArrowRight, Check, GraduationCap, Loader2, Search,
+  ArrowLeft, ArrowRight, Check, GraduationCap, Loader2,
 } from 'lucide-react'
 import { useAuth } from '../stores/authStore'
-import { APP_CONFIG } from '../config/AppConfig'
-import { getCourses } from '../lib/eunoData'
-import { getCatalogMatches } from '../lib/academicOnboarding'
+import { getCourses, getRecommendedMappings } from '../lib/eunoData'
 import { getStudentCourseIds } from '../lib/studentData'
 import { APPWRITE_NAME_MAX_LENGTH, getAccountNameError } from '../lib/accountName'
 import { Button } from '../components/ui/Button'
 import { Input } from '../components/ui/Input'
 import { Card } from '../components/ui/Card'
-
-const UNIVERSITIES = [
-  'Abia State University',
-  'Abubakar Tafawa Balewa University',
-  'Adekunle Ajasin University',
-  'Afe Babalola University',
-  'Ahmadu Bello University',
-  'Akwa Ibom State University',
-  'Ambrose Alli University',
-  'Babcock University',
-  'Bayero University Kano',
-  'Bells University of Technology',
-  'Benue State University',
-  'Bingham University',
-  'Bowen University',
-  'Caleb University',
-  'Caritas University',
-  'Chrisland University',
-  'Covenant University',
-  'Crawford University',
-  'Delta State University',
-  'Ebonyi State University',
-  'Edwin Clark University',
-  'Ekiti State University',
-  'Enugu State University of Science and Technology',
-  'Federal University of Agriculture, Abeokuta',
-  'Federal University of Technology, Akure',
-  'Federal University of Technology, Minna',
-  'Federal University of Technology, Owerri',
-  'Federal University, Birnin Kebbi',
-  'Federal University, Dutse',
-  'Federal University, Dutsin-Ma',
-  'Federal University, Gusau',
-  'Federal University, Kashere',
-  'Federal University, Lafia',
-  'Federal University, Lokoja',
-  'Federal University, Otuoke',
-  'Federal University, Wukari',
-  'Godfrey Okoye University',
-  'Imo State University',
-  'Kaduna State University',
-  'Kano University of Science and Technology',
-  'Kogi State University',
-  'Kwara State University',
-  'Lagos State University',
-  'Landmark University',
-  'Lead City University',
-  'Madonna University',
-  'Michael Okpara University of Agriculture',
-  'Nasarawa State University',
-  'National Open University of Nigeria',
-  'Niger Delta University',
-  'Nile University of Nigeria',
-  'Nnamdi Azikiwe University',
-  'Obafemi Awolowo University',
-  'Ondo State University of Science and Technology',
-  'Osun State University',
-  'Pan-Atlantic University',
-  'Redeemer’s University',
-  'Rivers State University',
-  'Tai Solarin University of Education',
-  'University of Abuja',
-  'University of Benin',
-  'University of Calabar',
-  'University of Ibadan',
-  'University of Ilorin',
-  'University of Jos',
-  'University of Lagos',
-  'University of Maiduguri',
-  'University of Nigeria, Nsukka',
-  'University of Port Harcourt',
-  'University of Uyo',
-  'Usmanu Danfodiyo University',
-  'Other',
-]
-
-const LEVELS = ['100L', '200L', '300L', '400L', '500L', '600L']
-const SEMESTERS = ['1st Semester', '2nd Semester']
+import { CourseCatalogPicker } from '../components/CourseCatalogPicker'
+import {
+  FACULTY_OF_SCIENCE_DISCIPLINES,
+  ONBOARDING_LEVELS,
+  ONBOARDING_SEMESTERS,
+  findDisciplineByName,
+} from '../config/disciplines'
 
 function initialForm(user) {
   const isAdmin = user?.isAdmin
   const accountName = user?.email?.split('@')[0]
   const name = user?.full_name && user.full_name !== accountName ? user.full_name : ''
+  const discipline = isAdmin ? 'Computer Science' : user?.discipline || ''
+  const matched = findDisciplineByName(discipline)
 
   return {
     full_name: name,
     username: user?.username && user.username !== user.full_name ? user.username : '',
-    university: isAdmin ? APP_CONFIG.institution.name : user?.university || '',
-    otherUniversity: '',
-    program: isAdmin ? APP_CONFIG.institution.program : user?.program || user?.department || '',
-    level: isAdmin ? APP_CONFIG.institution.level : user?.level || '',
-    semester: isAdmin ? APP_CONFIG.institution.semester : user?.semester || '',
+    discipline,
+    disciplineSlug: isAdmin ? 'computer-science' : user?.disciplineSlug || matched?.slug || '',
+    level: isAdmin ? '200L' : user?.level || '',
+    semester: isAdmin ? '1st Semester' : user?.semester || '',
   }
 }
 
@@ -116,6 +44,7 @@ export function Onboarding() {
   const [formData, setFormData] = useState(() => initialForm(user))
   const [step, setStep] = useState(1)
   const [selectedIds, setSelectedIds] = useState(null)
+  const [requestSubmitted, setRequestSubmitted] = useState(false)
   const [error, setError] = useState('')
   const [verificationError, setVerificationError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
@@ -129,6 +58,15 @@ export function Onboarding() {
     error: coursesError,
     refetch: refetchCourses,
   } = useQuery({ queryKey: ['courses'], queryFn: getCourses })
+
+  const {
+    data: recommendedRows = [],
+    isLoading: isLoadingRecommended,
+    isError: hasRecommendedError,
+    error: recommendedError,
+    refetch: refetchRecommended,
+  } = useQuery({ queryKey: ['recommended-courses'], queryFn: getRecommendedMappings })
+
   const {
     data: savedCourseIds = [],
     isLoading: isLoadingSelections,
@@ -140,30 +78,31 @@ export function Onboarding() {
     enabled: Boolean(user?.$id),
   })
 
-  const matchingCourses = useMemo(
-    () => getCatalogMatches(courses, formData.level, formData.semester),
-    [courses, formData.level, formData.semester]
+  const selectedCourseIds = useMemo(
+    () => selectedIds ?? savedCourseIds,
+    [selectedIds, savedCourseIds]
   )
-  const selectedCourseIds = selectedIds ?? savedCourseIds
 
   if (!user?.$id) return <Navigate to="/login" replace />
   if (user.onboardingComplete && !isSaved) return <Navigate to="/dashboard" replace />
 
   const handleChange = (event) => {
-    setFormData((current) => ({ ...current, [event.target.name]: event.target.value }))
+    const { name, value } = event.target
+    setFormData((current) => {
+      if (name === 'discipline') {
+        const matched = findDisciplineByName(value)
+        return { ...current, discipline: value, disciplineSlug: matched?.slug || '' }
+      }
+      return { ...current, [name]: value }
+    })
     setError('')
   }
-
-  const resolvedUniversity = formData.university === 'Other'
-    ? formData.otherUniversity.trim()
-    : formData.university.trim()
 
   const validateProfile = () => {
     const nameError = getAccountNameError(formData.full_name)
     if (nameError) return nameError
     if (formData.username.trim().length < 2) return 'Enter a username with at least 2 characters.'
-    if (!resolvedUniversity) return 'Choose a university or enter its name under Other.'
-    if (!formData.program.trim()) return 'Enter your course or program.'
+    if (!formData.disciplineSlug) return 'Choose your discipline from the list.'
     if (!formData.level) return 'Choose your current level.'
     if (!formData.semester) return 'Choose your current semester.'
     return ''
@@ -176,8 +115,13 @@ export function Onboarding() {
       setError(validationError)
       return
     }
-    if (hasCoursesError || hasSelectionsError) {
-      setError(coursesError?.message || selectionsError?.message || 'Could not load courses. Try again.')
+    if (hasCoursesError || hasRecommendedError || hasSelectionsError) {
+      setError(
+        coursesError?.message
+        || recommendedError?.message
+        || selectionsError?.message
+        || 'Could not load courses. Try again.'
+      )
       return
     }
     setError('')
@@ -194,8 +138,8 @@ export function Onboarding() {
   }
 
   const finishOnboarding = async () => {
-    if (selectedCourseIds.length === 0) {
-      setError('Choose at least one course to continue.')
+    if (selectedCourseIds.length === 0 && !requestSubmitted) {
+      setError('Choose at least one course or request a missing course to continue.')
       return
     }
 
@@ -205,10 +149,11 @@ export function Onboarding() {
       await completeOnboarding({
         profile: {
           ...formData,
-          university: resolvedUniversity,
           full_name: formData.full_name.trim(),
           username: formData.username.trim(),
-          program: formData.program.trim(),
+          program: formData.discipline,
+          discipline: formData.discipline,
+          disciplineSlug: formData.disciplineSlug,
         },
         courseIds: selectedCourseIds,
       })
@@ -243,7 +188,6 @@ export function Onboarding() {
     } catch (logoutError) {
       setVerificationError(`Verification email sent, but sign-out failed: ${logoutError.message || 'try signing out and back in.'}`)
       setIsSendingVerification(false)
-      return
     }
   }
 
@@ -278,6 +222,10 @@ export function Onboarding() {
     )
   }
 
+  const isLoadingStepTwo = isLoadingCourses || isLoadingRecommended || isLoadingSelections
+  const hasStepTwoError = hasCoursesError || hasRecommendedError || hasSelectionsError
+  const canFinish = selectedCourseIds.length > 0 || requestSubmitted
+
   return (
     <main className="min-h-screen flex items-center justify-center px-4 py-8 bg-slate-950">
       <div className="w-full max-w-3xl space-y-5">
@@ -290,8 +238,8 @@ export function Onboarding() {
           </h1>
           <p className="text-sm text-slate-400">
             {step === 1
-              ? 'Tell us what you study so Euno can shape your workspace.'
-              : `Courses in the Euno catalog matching ${formData.level} and ${formData.semester}.`}
+              ? 'Tell us what you study so Euno can suggest the right courses.'
+              : `Recommended ${formData.level} courses for ${formData.discipline}, plus the full catalog for carry-over and cross-department courses.`}
           </p>
         </header>
 
@@ -327,44 +275,24 @@ export function Onboarding() {
                 />
               </div>
 
-              <div>
-                <Input
-                  label="University"
-                  name="university"
-                  value={formData.university}
+              <label className="block text-sm font-medium text-slate-300">
+                Discipline
+                <select
+                  name="discipline"
+                  value={formData.discipline}
                   onChange={handleChange}
-                  list="nigerian-universities"
-                  autoComplete="organization"
-                  placeholder="Search or type your university"
-                  hint="Choose a listed university or type its name. Select Other to enter an unlisted university."
                   required
-                />
-                <datalist id="nigerian-universities">
-                  {UNIVERSITIES.map((university) => <option key={university} value={university} />)}
-                </datalist>
-                {formData.university === 'Other' && (
-                  <div className="mt-4">
-                    <Input
-                      label="University name"
-                      name="otherUniversity"
-                      value={formData.otherUniversity}
-                      onChange={handleChange}
-                      placeholder="Enter your university"
-                      required
-                    />
-                  </div>
-                )}
-              </div>
-
-              <Input
-                label="Course or program"
-                name="program"
-                value={formData.program}
-                onChange={handleChange}
-                autoComplete="organization-title"
-                placeholder="For example, B.Sc Computer Science"
-                required
-              />
+                  className="mt-2 w-full rounded-lg border border-slate-700/50 bg-slate-950/60 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/60"
+                >
+                  <option value="">Select your discipline</option>
+                  {FACULTY_OF_SCIENCE_DISCIPLINES.map((discipline) => (
+                    <option key={discipline.slug} value={discipline.name}>{discipline.name}</option>
+                  ))}
+                </select>
+                <span className="mt-2 block text-xs text-slate-400">
+                  Choose from the BSc Faculty of Science disciplines. You can add your university later from your profile.
+                </span>
+              </label>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-sm font-medium text-slate-300">
@@ -377,7 +305,9 @@ export function Onboarding() {
                     className="mt-2 w-full rounded-lg border border-slate-700/50 bg-slate-950/60 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/60"
                   >
                     <option value="">Select level</option>
-                    {LEVELS.map((level) => <option key={level} value={level}>{level.replace('L', ' Level')}</option>)}
+                    {ONBOARDING_LEVELS.map((level) => (
+                      <option key={level} value={level}>{level.replace('L', ' Level')}</option>
+                    ))}
                   </select>
                 </label>
                 <label className="block text-sm font-medium text-slate-300">
@@ -390,74 +320,63 @@ export function Onboarding() {
                     className="mt-2 w-full rounded-lg border border-slate-700/50 bg-slate-950/60 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/60"
                   >
                     <option value="">Select semester</option>
-                    {SEMESTERS.map((semester) => <option key={semester} value={semester}>{semester}</option>)}
+                    {ONBOARDING_SEMESTERS.map((semester) => (
+                      <option key={semester} value={semester}>{semester}</option>
+                    ))}
                   </select>
                 </label>
               </div>
 
               {error && <p className="text-sm text-rose-300" role="alert">{error}</p>}
-              <Button type="submit" fullWidth rightIcon={ArrowRight}>See matching courses</Button>
+              <Button type="submit" fullWidth rightIcon={ArrowRight}>See recommended courses</Button>
             </form>
           ) : (
             <div className="space-y-5">
-              <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4 text-sm text-slate-300">
-                <strong className="text-cyan-200">Catalog matches, not a verified curriculum.</strong>
-                <span className="ml-1">These courses match your selected level and semester in Euno. They have not been verified against your university or program.</span>
-              </div>
-
-              {(isLoadingCourses || isLoadingSelections) && (
+              {isLoadingStepTwo && (
                 <div className="flex items-center justify-center gap-2 py-10 text-slate-300">
                   <Loader2 size={18} className="animate-spin" aria-hidden="true" />
-                  Loading catalog matches
+                  Loading courses
                 </div>
               )}
-              {(hasCoursesError || hasSelectionsError) && (
+              {hasStepTwoError && (
                 <div className="space-y-3 rounded-xl border border-rose-400/30 bg-rose-400/5 p-4 text-sm text-rose-200" role="alert">
-                  <p>{coursesError?.message || selectionsError?.message || 'Could not load course matches.'}</p>
-                  <Button variant="secondary" size="sm" onClick={() => refetchCourses()}>Try again</Button>
+                  <p>
+                    {coursesError?.message
+                      || recommendedError?.message
+                      || selectionsError?.message
+                      || 'Could not load courses.'}
+                  </p>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      if (hasCoursesError) refetchCourses()
+                      if (hasRecommendedError) refetchRecommended()
+                    }}
+                  >
+                    Try again
+                  </Button>
                 </div>
               )}
-              {!isLoadingCourses && !isLoadingSelections && !hasCoursesError && !hasSelectionsError && (
+              {!isLoadingStepTwo && !hasStepTwoError && (
                 <>
-                  {matchingCourses.length === 0 ? (
-                    <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 text-center">
-                      <Search size={22} className="mx-auto mb-2 text-slate-400" aria-hidden="true" />
-                      <p className="font-semibold text-white">No catalog courses match those details yet.</p>
-                      <p className="mt-1 text-sm text-slate-400">You can go back and change your level or semester.</p>
-                    </div>
-                  ) : (
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {matchingCourses.map((course) => {
-                        const selected = selectedCourseIds.includes(course.id)
-                        return (
-                          <button
-                            key={course.id}
-                            type="button"
-                            onClick={() => toggleCourse(course.id)}
-                            aria-pressed={selected}
-                            className={`rounded-xl border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${
-                              selected
-                                ? 'border-cyan-400/60 bg-cyan-400/10'
-                                : 'border-white/10 bg-white/[0.03] hover:border-white/25'
-                            }`}
-                          >
-                            <span className="flex items-start justify-between gap-3">
-                              <span>
-                                <span className="block text-xs font-semibold text-cyan-300">{course.code}</span>
-                                <span className="mt-1 block font-semibold text-white">{course.title}</span>
-                                <span className="mt-2 block text-xs text-slate-400">{course.level} · {course.semester}</span>
-                              </span>
-                              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${selected ? 'border-cyan-300 bg-cyan-400 text-slate-950' : 'border-slate-500 text-transparent'}`}>
-                                <Check size={15} aria-hidden="true" />
-                              </span>
-                            </span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
+                  <CourseCatalogPicker
+                    courses={courses}
+                    recommendedRows={recommendedRows}
+                    selectedIds={selectedCourseIds}
+                    onToggle={toggleCourse}
+                    disciplineSlug={formData.disciplineSlug}
+                    disciplineName={formData.discipline}
+                    level={formData.level}
+                    semester={formData.semester}
+                    onRequestCreated={() => setRequestSubmitted(true)}
+                  />
                   <p className="text-sm text-slate-400">
-                    {selectedCourseIds.length} selected · Your choices will appear in My Courses.
+                    {selectedCourseIds.length} selected
+                    {requestSubmitted ? ' · Course request submitted' : ''}
+                    {' '}· {canFinish
+                      ? 'Your choices will appear in My Courses.'
+                      : 'Select at least one course or request a missing course to continue.'}
                   </p>
                 </>
               )}
@@ -469,7 +388,7 @@ export function Onboarding() {
                 </Button>
                 <Button
                   loading={isSaving || isSendingVerification}
-                  disabled={isLoadingCourses || isLoadingSelections || hasCoursesError || hasSelectionsError || matchingCourses.length === 0}
+                  disabled={isLoadingStepTwo || hasStepTwoError || !canFinish}
                   onClick={finishOnboarding}
                   rightIcon={ArrowRight}
                 >

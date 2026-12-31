@@ -18,6 +18,7 @@ import {
   isOfflineMode,
 } from './appwrite'
 import { enrichNormalizedTopic } from '../data/topicEnrichments'
+import { normalizeRecommended } from './academicOnboarding'
 import { getStudentCourseIds } from './studentData'
 
 const PAGE = 100
@@ -316,6 +317,22 @@ export async function getDisciplines() {
     disciplineCache = await listAll(COLLECTIONS.DISCIPLINES, [Query.orderAsc('order')])
   }
   return disciplineCache.map(normalizeDiscipline)
+}
+
+export async function getRecommendedMappings() {
+  if (isOfflineMode()) {
+    return [{
+      id: 'demo-rec-mth201',
+      disciplineId: 'computer-science',
+      level: '200L',
+      semester: '1st Semester',
+      courseId: 'MTH201',
+      order: 1,
+      isActive: true,
+    }]
+  }
+  const docs = await listAll(COLLECTIONS.RECOMMENDED_COURSES)
+  return docs.map(normalizeRecommended).filter((row) => row && row.isActive)
 }
 
 export async function getCourses() {

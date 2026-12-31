@@ -10,9 +10,9 @@ import { Topic } from './pages/Topic'
 import { Learn } from './pages/Learn'
 import { Glossary } from './pages/Glossary'
 import { Chat } from './pages/Chat'
-import { CalendarPage as Calendar } from './pages/Calendar'
 import { Notes } from './pages/Notes'
 import { ProgressPage } from './pages/Progress'
+import { Profile } from './pages/Profile'
 import { SettingsPage } from './pages/Settings'
 import { HelpPage } from './pages/Help'
 import { Login } from './pages/Login'
@@ -22,6 +22,7 @@ import { ResetPassword } from './pages/ResetPassword'
 import { VerifyEmail } from './pages/VerifyEmail'
 import { Onboarding } from './pages/Onboarding'
 import { AdminUsers } from './pages/AdminUsers'
+import { AdminCourseRequests } from './pages/AdminCourseRequests'
 import { useAuth } from './stores/authStore'
 import { NovaGuide } from './components/NovaGuide'
 import { BookOpen, ChevronLeft, Loader2 } from 'lucide-react'
@@ -118,12 +119,14 @@ function AppRoutes() {
           <Route path="/courses/:courseId" element={<CourseDetail />} />
           <Route path="/notes" element={<Notes />} />
           <Route path="/glossary" element={<Glossary />} />
-          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/calendar" element={<Navigate to="/dashboard" replace />} />
           <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/help" element={<HelpPage />} />
           <Route element={<ProtectedRoute requireAuth={true} requireAdmin={true} />}>
             <Route path="/admin/users" element={<AdminUsers />} />
+            <Route path="/admin/course-requests" element={<AdminCourseRequests />} />
           </Route>
         </Route>
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, BookOpen, FileText, Sparkles, Bot, Calendar } from 'lucide-react'
+import { ChevronRight, BookOpen, FileText, Sparkles, Bot, UserRound } from 'lucide-react'
 
 const faqs = [
   {
@@ -19,6 +19,10 @@ const faqs = [
     q: 'Can I ask the tutor about any course?',
     a: 'Yes. The AI Tutor works across your enrolled courses and can explain concepts, work through exam questions, or help you revise.',
   },
+  {
+    q: 'How do I add or remove courses?',
+    a: 'Open My Courses and use Add courses to pick from the catalog, including carry-over or cross-department courses. You can also request a missing course there.',
+  },
 ]
 
 const destinations = [
@@ -26,7 +30,7 @@ const destinations = [
   { label: 'Notes', to: '/notes', icon: FileText },
   { label: 'Glossary', to: '/glossary', icon: Sparkles },
   { label: 'AI Tutor', to: '/chat', icon: Bot },
-  { label: 'Calendar', to: '/calendar', icon: Calendar },
+  { label: 'Profile', to: '/profile', icon: UserRound },
 ]
 
 export function HelpPage() {

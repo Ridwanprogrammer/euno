@@ -35,14 +35,62 @@ and write permissions. Add these attributes:
 | `fullName` | string | Yes | 120 |
 | `username` | string | Yes | 100 |
 | `email` | string | Yes | 320 |
-| `university` | string | Yes | 200 |
+| `university` | string | No | `""` |
 | `program` | string | Yes | 200 |
+| `discipline` | string | No | `""` |
+| `disciplineSlug` | string | No | `""` |
+| `avatarFileId` | string | No | `""` |
 | `level` | string | Yes | 50 |
 | `semester` | string | Yes | 30 |
 | `onboardingComplete` | boolean | No | `false` |
 
 Each profile document uses the Appwrite account ID as its document ID. On
 creation, the frontend grants that account read and write access to its row.
+`university` is optional: onboarding stores the discipline from the Faculty of
+Science list and students can add their university later from `/profile`.
+Profile pictures are uploaded to the `euno-files` bucket (authenticated users
+need create permission), with public read on each avatar file for preview URLs.
+
+## Recommended courses
+
+Create a public `recommended_courses` table (collection-level `read("any")`,
+row security disabled) mapping disciplines to catalog courses:
+
+| Key | Type | Required | Size/default |
+| --- | --- | --- | --- |
+| `disciplineId` | string | Yes | 64 |
+| `level` | string | Yes | 20 |
+| `semester` | string | Yes | 30 |
+| `courseId` | string | Yes | 64 |
+| `order` | integer | No | `0` |
+| `isActive` | boolean | No | `true` |
+
+Create a unique index on `disciplineId`, `level`, `semester`, `courseId` and a
+key index on `disciplineId`, `level`, `semester`. Seeded Computer Science
+recommendations follow `content/catalog/cs-ccmas-2023-courses.json` (NUC CCMAS
+2023 core/common courses). The existing 200L 1st-semester catalog rows
+(`CSC201`, `CSC203`, `CSC215`, `COS201`, `MTH201`) are kept alongside them.
+
+## Course requests
+
+Create a `course_requests` table with row security enabled and collection
+permissions `create("users")` plus the Euno admin's user ID for read, update,
+and delete. Students can read, update, and delete their own rows on creation.
+
+| Key | Type | Required | Size/default |
+| --- | --- | --- | --- |
+| `userId` | string | Yes | 36 |
+| `userEmail` | string | No | 320 |
+| `code` | string | Yes | 20 |
+| `title` | string | Yes | 200 |
+| `level` | string | No | `""` |
+| `semester` | string | No | `""` |
+| `discipline` | string | No | `""` |
+| `note` | string | No | `""` |
+| `status` | string | No | `"pending"` |
+
+Add key indexes on `userId` and `status`. Students submit requests during
+onboarding or from `/courses`; admins review them at `/admin/course-requests`.
 
 ## Student course selections
 

@@ -14,9 +14,7 @@ export function PageContainer() {
         ? "sf-main-workspace--catalog"
         : location.pathname.startsWith("/courses/")
           ? "sf-main-workspace--course-detail"
-          : location.pathname === "/calendar"
-            ? "sf-main-workspace--calendar"
-            : "";
+          : "";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
 

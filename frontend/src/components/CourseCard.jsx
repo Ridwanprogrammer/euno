@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { BookOpen, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, Sparkles, Trash2 } from 'lucide-react'
 
-export function CourseCard({ course }) {
+export function CourseCard({ course, onRemove }) {
   const navigate = useNavigate()
   const topicCount = course.topic_count || course.topics?.length || 0
   const courseIdentifier = course.code || course.id
@@ -50,25 +50,40 @@ export function CourseCard({ course }) {
       </div>
 
       {/* Card Footer */}
-      <div className="sf-course-card__footer flex items-center justify-between pt-4 mt-3 border-t border-white/5 text-xs">
-        <span className="flex items-center gap-1.5 text-slate-400 font-medium">
+      <div className="sf-course-card__footer flex flex-wrap items-center justify-between gap-2 pt-4 mt-3 border-t border-white/5 text-xs">
+        <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-slate-400 font-medium">
           <BookOpen size={14} className="text-cyan-400" />
-          <span>{topicCount} topics</span>
+          <span>{topicCount === 0 ? 'Content coming soon' : `${topicCount} topics`}</span>
         </span>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
+          {onRemove && (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation()
+                onRemove()
+              }}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-200 transition-all cursor-pointer"
+              title={`Remove ${course.code} from My Courses`}
+              aria-label={`Remove ${course.code} from My Courses`}
+            >
+              <Trash2 size={13} aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             onClick={handleAskAIClick}
-            className="sf-course-card__ask-ai inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 transition-all cursor-pointer"
+            className="sf-course-card__ask-ai inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 transition-all cursor-pointer"
             title={`Launch AI Tutor for ${course.code}`}
           >
             <Sparkles size={12} className="text-cyan-400" />
             <span>Ask AI</span>
           </button>
 
-          <span className="inline-flex items-center gap-1 font-semibold text-slate-400 group-hover:text-cyan-400 transition-colors">
-            <span>Open course</span>
+          <span className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-slate-400 group-hover:text-cyan-400 transition-colors">
+            <span>Open</span>
+            <ArrowRight size={12} aria-hidden="true" />
           </span>
         </div>
       </div>

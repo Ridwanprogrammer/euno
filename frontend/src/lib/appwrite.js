@@ -36,6 +36,8 @@ export const COLLECTIONS = {
   STUDENT_COURSES: 'student_courses',
   DISCIPLINES: 'disciplines',
   COURSES: 'courses',
+  RECOMMENDED_COURSES: 'recommended_courses',
+  COURSE_REQUESTS: 'course_requests',
   TOPICS: 'topics',
   PROGRESS: 'progress',                 // UserProgress
   LEARNING_SESSIONS: 'learning_sessions',

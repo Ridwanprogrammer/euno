@@ -1,24 +1,8 @@
-import { useState, useRef, useEffect, useMemo } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useState, useRef, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../stores/authStore'
-import { Menu, Search, Bell, ChevronRight, LogOut, User } from 'lucide-react'
-
-/* Semester events — single source shared with the Calendar page. */
-export function getSemesterEvents() {
-  return [
-    { date: new Date(2026, 7, 16), title: 'Resumption Date', type: 'milestone' },
-    { date: new Date(2026, 7, 17), title: 'Registration Begins', type: 'milestone' },
-    { date: new Date(2026, 7, 29), title: 'Registration Ends', type: 'milestone' },
-    { date: new Date(2026, 7, 31), title: 'Lectures Begin', type: 'milestone' },
-    { date: new Date(2026, 11, 7), title: 'CA Results Submission Starts', type: 'test' },
-    { date: new Date(2026, 11, 11), title: 'CA Results Submission Ends', type: 'test' },
-    { date: new Date(2026, 11, 12), title: 'Lectures End', type: 'milestone' },
-    { date: new Date(2026, 11, 14), title: 'Examinations Begin', type: 'exam' },
-    { date: new Date(2027, 0, 9), title: 'Examinations End', type: 'exam' },
-    { date: new Date(2027, 0, 11), title: 'First Semester Break Begins', type: 'holiday' },
-    { date: new Date(2027, 0, 24), title: 'First Semester Break Ends', type: 'holiday' },
-  ]
-}
+import { Menu, Search, LogOut, User, Settings } from 'lucide-react'
+import { StudentAvatar } from '../StudentAvatar'
 
 // The page owns its heading; the topbar only shows where you are.
 function getPageMeta(pathname) {
@@ -27,8 +11,8 @@ function getPageMeta(pathname) {
   if (pathname.startsWith('/courses/')) return { context: 'Course workspace' }
   if (pathname === '/notes') return { context: 'Your library' }
   if (pathname === '/glossary') return { context: 'Study reference' }
-  if (pathname === '/calendar') return { context: 'Academic dates' }
   if (pathname === '/progress') return { context: 'Your record' }
+  if (pathname === '/profile') return { context: 'Profile' }
   if (pathname === '/settings') return { context: 'Preferences' }
   if (pathname === '/help') return { context: 'Support' }
   return { context: 'Euno' }
@@ -41,38 +25,18 @@ function greeting() {
   return 'Good evening'
 }
 
-const eventColor = {
-  exam: 'var(--sf-citron)',
-  test: '#f7b955',
-  milestone: 'var(--sf-cyan)',
-  holiday: 'var(--sf-text-3)',
-}
-
 export function TopBar({ onMenuClick, onSearchClick, pathname }) {
   const navigate = useNavigate()
   const { user, logout } = useAuth()
-  const [showNotifications, setShowNotifications] = useState(false)
   const [showProfile, setShowProfile] = useState(false)
-  const notificationsRef = useRef(null)
   const profileRef = useRef(null)
 
   const firstName = (user?.full_name || user?.username || 'Student').split(' ')[0]
   const displayName = user?.isAdmin ? 'White Dragon' : firstName
   const meta = getPageMeta(pathname)
 
-  const upcoming = useMemo(() => {
-    const now = new Date()
-    return getSemesterEvents()
-      .filter((e) => e.date > now)
-      .sort((a, b) => a.date - b.date)
-      .slice(0, 4)
-  }, [])
-
   useEffect(() => {
     function closeOnOutside(e) {
-      if (notificationsRef.current && !notificationsRef.current.contains(e.target)) {
-        setShowNotifications(false)
-      }
       if (profileRef.current && !profileRef.current.contains(e.target)) {
         setShowProfile(false)
       }
@@ -106,39 +70,6 @@ export function TopBar({ onMenuClick, onSearchClick, pathname }) {
           <kbd>Ctrl K</kbd>
         </button>
 
-        <div className="sf-popover-anchor" ref={notificationsRef}>
-          <button
-            type="button"
-            className="sf-icon-btn"
-            onClick={() => setShowNotifications((v) => !v)}
-            aria-label={`Notifications (${upcoming.length})`}
-            aria-expanded={showNotifications}
-          >
-            <Bell size={18} />
-            {upcoming.length > 0 && <span className="sf-notif-dot">{upcoming.length}</span>}
-          </button>
-          {showNotifications && (
-            <div className="sf-popover sf-notif-popover" role="dialog" aria-label="Upcoming deadlines">
-              <div className="sf-popover-head">
-                <strong>Upcoming deadlines</strong>
-                <NavLink to="/calendar" onClick={() => setShowNotifications(false)}>View calendar <ChevronRight size={14} /></NavLink>
-              </div>
-              {upcoming.map((event) => {
-                const days = Math.ceil((event.date - new Date()) / 86400000)
-                return (
-                  <div className="sf-notif-item" key={event.title}>
-                    <span className="sf-notif-mark" style={{ background: eventColor[event.type] }} />
-                    <span className="sf-notif-copy">
-                      <strong>{event.title}</strong>
-                      <span>{event.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · in {days} {days === 1 ? 'day' : 'days'}</span>
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
         <div className="sf-popover-anchor" ref={profileRef}>
           <button
             type="button"
@@ -147,7 +78,12 @@ export function TopBar({ onMenuClick, onSearchClick, pathname }) {
             aria-label="Account menu"
             aria-expanded={showProfile}
           >
-            {firstName.charAt(0).toUpperCase()}
+            <StudentAvatar
+              user={user}
+              name={user?.full_name || user?.username || 'Student'}
+              size={36}
+              style={{ borderRadius: '9999px' }}
+            />
           </button>
           {showProfile && (
             <div className="sf-popover sf-profile-popover" role="dialog" aria-label="Account">
@@ -155,8 +91,11 @@ export function TopBar({ onMenuClick, onSearchClick, pathname }) {
                 <strong>{user?.full_name || user?.username || 'Student'}</strong>
                 <span>{user?.email || ''}</span>
               </div>
+              <button type="button" className="sf-popover-action" onClick={() => { setShowProfile(false); navigate('/profile') }}>
+                <User size={16} /> Profile
+              </button>
               <button type="button" className="sf-popover-action" onClick={() => { setShowProfile(false); navigate('/settings') }}>
-                <User size={16} /> Settings
+                <Settings size={16} /> Settings
               </button>
               <button type="button" className="sf-popover-action is-danger" onClick={handleLogout}>
                 <LogOut size={16} /> Sign out
