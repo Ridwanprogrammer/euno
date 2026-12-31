@@ -879,8 +879,8 @@
 }
 
 .sf-landing--home {
-  --sf-home-bg: #050814;
-  --sf-home-surface: #0b1120;
+  --sf-home-bg: #020309;
+  --sf-home-surface: #080b12;
   --sf-home-text: #eef4ff;
   --sf-home-muted: #a7b5ca;
   background: var(--sf-home-bg);
@@ -908,21 +908,21 @@
 
 .sf-landing--home .sf-landing-cta-btn {
   border-color: transparent;
-  background: linear-gradient(110deg, #2878ff 0%, #155eef 48%, #0b45c5 100%);
-  box-shadow: 0 8px 26px rgba(21, 94, 239, 0.2);
+  background: linear-gradient(110deg, #0b4db5 0%, #092f78 58%, #071f50 100%);
+  box-shadow: 0 8px 26px rgba(10, 63, 159, 0.18);
 }
 
 .sf-landing--home .sf-landing-hero {
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 79% 38%, rgba(21, 94, 239, 0.11), transparent 38%),
+    radial-gradient(ellipse at 79% 38%, rgba(10, 63, 159, 0.08), transparent 38%),
     var(--sf-home-bg);
 }
 
 .sf-landing--home .sf-landing-hero::before {
   background:
-    radial-gradient(ellipse at 76% 34%, rgba(21, 94, 239, 0.2), transparent 32%),
-    radial-gradient(ellipse at 92% 63%, rgba(11, 69, 197, 0.13), transparent 30%);
+    radial-gradient(ellipse at 76% 34%, rgba(10, 63, 159, 0.13), transparent 32%),
+    radial-gradient(ellipse at 92% 63%, rgba(7, 31, 80, 0.12), transparent 30%);
   opacity: 1;
 }
 
@@ -938,7 +938,7 @@
 
 .sf-home-page .sf-home-eyebrow {
   margin: 0 0 1rem;
-  color: #8db4ff;
+  color: #6f96d9;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.015em;
@@ -959,8 +959,8 @@
 }
 
 .sf-home-page .sf-landing-hero h1 span {
-  color: #78a7ff;
-  background: linear-gradient(105deg, #a5c6ff 0%, #5991ff 48%, #2878ff 100%);
+  color: #6f96d9;
+  background: linear-gradient(105deg, #91b0e8 0%, #4f7fc8 48%, #0a3f9f 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -990,17 +990,17 @@
 }
 
 .sf-home-page .sf-landing-capabilities a:hover {
-  color: #a5c6ff;
+  color: #91b0e8;
 }
 
 .sf-home-page .sf-landing-capabilities svg,
 .sf-home-page .sf-landing-highlight > svg {
-  color: #78a7ff;
+  color: #6f96d9;
 }
 
 .sf-home-page .sf-landing-learning {
   background:
-    radial-gradient(ellipse at 15% 50%, rgba(21, 94, 239, 0.09), transparent 38%),
+    radial-gradient(ellipse at 15% 50%, rgba(10, 63, 159, 0.07), transparent 38%),
     var(--sf-home-surface);
 }
 
@@ -1018,22 +1018,22 @@
 }
 
 .sf-home-page .sf-landing-text-link {
-  color: #8db4ff;
+  color: #6f96d9;
 }
 
 .sf-home-page .sf-landing-text-link:hover {
-  color: #c1d6ff;
+  color: #91b0e8;
 }
 
 .sf-home-page .sf-preview-frame {
   border: 1px solid rgba(148, 173, 214, 0.17);
   background: linear-gradient(145deg, #121c30, #090e1b 80%);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35), 0 0 60px rgba(21, 94, 239, 0.08);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35), 0 0 60px rgba(10, 63, 159, 0.06);
 }
 
 .sf-home-page .sf-preview-course {
-  background: rgba(21, 94, 239, 0.15);
-  color: #a5c6ff;
+  background: rgba(10, 63, 159, 0.14);
+  color: #91b0e8;
 }
 
 .sf-home-page .sf-preview-body {
@@ -1048,7 +1048,7 @@
 
 .sf-home-page .sf-preview-block--idea {
   border-color: rgba(75, 135, 255, 0.3);
-  background: rgba(21, 94, 239, 0.08);
+  background: rgba(10, 63, 159, 0.07);
 }
 
 .sf-home-page .sf-preview-block strong,
@@ -1062,8 +1062,8 @@
 }
 
 .sf-home-page .sf-preview-icon {
-  background: rgba(21, 94, 239, 0.16);
-  color: #8db4ff;
+  background: rgba(10, 63, 159, 0.12);
+  color: #6f96d9;
 }
 
 .sf-home-page .sf-preview-answers button {
@@ -1074,13 +1074,13 @@
 
 .sf-home-page .sf-preview-answers button:hover,
 .sf-home-page .sf-preview-answers button.is-selected {
-  border-color: #5991ff;
-  background: rgba(21, 94, 239, 0.16);
-  color: #c1d6ff;
+  border-color: #0a3f9f;
+  background: rgba(10, 63, 159, 0.12);
+  color: #91b0e8;
 }
 
 .sf-home-page .sf-preview-feedback {
-  color: #a5c6ff !important;
+  color: #91b0e8 !important;
 }
 
 .sf-home-page .sf-landing-features {
@@ -1131,7 +1131,7 @@
 }
 
 .sf-landing--home .sf-landing-footer .sf-landing-brand em {
-  color: #8db4ff;
+  color: #6f96d9;
 }
 
 .sf-landing--home .sf-landing-footer nav a,
@@ -1140,7 +1140,7 @@
 }
 
 .sf-landing--home .sf-landing-footer nav a:hover {
-  color: #c1d6ff;
+  color: #91b0e8;
 }
 
 .sf-landing--home .sf-landing-footer__bottom {

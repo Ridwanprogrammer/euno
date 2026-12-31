@@ -157,11 +157,10 @@
 
 .sf-chat-sidebar-section-title {
   padding: 0 0.4rem;
-  color: var(--sf-light-text-3);
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  color: var(--sf-light-text-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .sf-conversations-list {
@@ -283,7 +282,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a63e6, #059669);
+  background: linear-gradient(135deg, #0b4db5, #071f50);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.8rem;
@@ -576,7 +575,7 @@
   height: 52px;
   margin-bottom: 0.65rem;
   border-radius: 16px;
-  background: rgba(16, 185, 129, 0.08);
+  background: rgba(10, 63, 159, 0.18);
 }
 
 .sf-chat-empty-title {
@@ -646,8 +645,8 @@
 
 .sf-suggest-icon--concept,
 .sf-suggest-icon--quiz {
-  background: rgba(16, 185, 129, 0.1);
-  color: #047857;
+  background: rgba(10, 63, 159, 0.18);
+  color: #9bb8e8;
 }
 
 .sf-suggestion-text {
@@ -837,7 +836,7 @@
   flex: 0 0 auto;
   padding: 0.7rem clamp(0.9rem, 2.5vw, 2rem) 0.9rem;
   border-top: 1px solid var(--sf-light-line);
-  background: rgba(244, 248, 252, 0.94);
+  background: rgba(2, 3, 9, 0.96);
   backdrop-filter: blur(12px);
 }
 
@@ -880,7 +879,7 @@
 .sf-chat-quick-chip:hover:not(:disabled) {
   border-color: var(--chat-emerald);
   background: var(--chat-emerald-soft);
-  color: #065f46;
+  color: #dce6f6;
 }
 
 .sf-chat-quick-chip:disabled {
@@ -993,7 +992,7 @@
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #0a63e6 0%, #059669 100%);
+  background: linear-gradient(135deg, #0b4db5 0%, #071f50 100%);
   color: #ffffff;
 }
 
@@ -1055,7 +1054,7 @@
 
 .sf-chat-quick-tool:hover {
   background: var(--chat-emerald-soft);
-  color: #065f46;
+  color: #dce6f6;
 }
 
 .sf-chat-disclaimer {

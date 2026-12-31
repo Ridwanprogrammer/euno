@@ -2,16 +2,16 @@
    Hallmark floor: every colour and font lives here; nothing literal past this block. */
 :root {
   /* Core palette — ink, slate and one clear blue action color */
-  --sf-ink: #050814;
-  --sf-navy: #080d1a;
-  --sf-navy-2: #0d1524;
-  --sf-blue: #155eef;
-  --sf-cyan: #155eef;
-  --sf-cyan-soft: #8bb4ff;
-  --sf-citron: #155eef;
+  --sf-ink: #020309;
+  --sf-navy: #050711;
+  --sf-navy-2: #090d18;
+  --sf-blue: #0a3f9f;
+  --sf-cyan: #0a3f9f;
+  --sf-cyan-soft: #6f96d9;
+  --sf-citron: #0a3f9f;
   --sf-success: #34d399;
   --sf-warning: #fbbf24;
-  --sf-paper: #050814;
+  --sf-paper: #020309;
   --sf-white: #ffffff;
 
   /* Text */
@@ -21,9 +21,9 @@
   --sf-text-dark: #f3f6ff;
 
   /* Surfaces */
-  --sf-surface: #0b1020;
-  --sf-surface-2: #111a2b;
-  --sf-surface-3: #171f30;
+  --sf-surface: #080b12;
+  --sf-surface-2: #0d111a;
+  --sf-surface-3: #121722;
   --sf-line: rgba(154, 169, 193, 0.12);
   --sf-line-strong: rgba(154, 169, 193, 0.2);
 
@@ -52,29 +52,29 @@
   /* Shadows */
   --sf-shadow-1: 0 6px 20px rgba(0, 0, 0, 0.16);
   --sf-shadow-2: 0 18px 42px rgba(0, 0, 0, 0.28);
-  --sf-shadow-glow: 0 0 24px rgba(40, 100, 240, 0.12);
+  --sf-shadow-glow: 0 0 24px rgba(10, 63, 159, 0.10);
 
   /* Alpha steps — every translucent surface resolves through a token */
-  --sf-cyan-06: rgba(21, 94, 239, 0.06);
-  --sf-cyan-07: rgba(21, 94, 239, 0.07);
-  --sf-cyan-08: rgba(21, 94, 239, 0.08);
-  --sf-cyan-09: rgba(21, 94, 239, 0.09);
-  --sf-cyan-10: rgba(21, 94, 239, 0.1);
-  --sf-cyan-12: rgba(21, 94, 239, 0.12);
-  --sf-cyan-13: rgba(21, 94, 239, 0.13);
-  --sf-cyan-14: rgba(21, 94, 239, 0.14);
-  --sf-cyan-15: rgba(21, 94, 239, 0.15);
-  --sf-cyan-18: rgba(21, 94, 239, 0.18);
-  --sf-cyan-20: rgba(21, 94, 239, 0.2);
-  --sf-cyan-22: rgba(21, 94, 239, 0.22);
-  --sf-cyan-25: rgba(21, 94, 239, 0.25);
-  --sf-cyan-28: rgba(21, 94, 239, 0.28);
-  --sf-cyan-32: rgba(21, 94, 239, 0.32);
-  --sf-cyan-34: rgba(21, 94, 239, 0.34);
-  --sf-citron-10: rgba(21, 94, 239, 0.1);
-  --sf-citron-20: rgba(21, 94, 239, 0.2);
-  --sf-citron-24: rgba(21, 94, 239, 0.24);
-  --sf-citron-25: rgba(21, 94, 239, 0.25);
+  --sf-cyan-06: rgba(10, 63, 159, 0.06);
+  --sf-cyan-07: rgba(10, 63, 159, 0.07);
+  --sf-cyan-08: rgba(10, 63, 159, 0.08);
+  --sf-cyan-09: rgba(10, 63, 159, 0.09);
+  --sf-cyan-10: rgba(10, 63, 159, 0.1);
+  --sf-cyan-12: rgba(10, 63, 159, 0.12);
+  --sf-cyan-13: rgba(10, 63, 159, 0.13);
+  --sf-cyan-14: rgba(10, 63, 159, 0.14);
+  --sf-cyan-15: rgba(10, 63, 159, 0.15);
+  --sf-cyan-18: rgba(10, 63, 159, 0.18);
+  --sf-cyan-20: rgba(10, 63, 159, 0.2);
+  --sf-cyan-22: rgba(10, 63, 159, 0.22);
+  --sf-cyan-25: rgba(10, 63, 159, 0.25);
+  --sf-cyan-28: rgba(10, 63, 159, 0.28);
+  --sf-cyan-32: rgba(10, 63, 159, 0.32);
+  --sf-cyan-34: rgba(10, 63, 159, 0.34);
+  --sf-citron-10: rgba(10, 63, 159, 0.1);
+  --sf-citron-20: rgba(10, 63, 159, 0.2);
+  --sf-citron-24: rgba(10, 63, 159, 0.24);
+  --sf-citron-25: rgba(10, 63, 159, 0.25);
   --sf-white-03: rgba(255, 255, 255, 0.03);
   --sf-white-05: rgba(255, 255, 255, 0.05);
   --sf-white-92: rgba(255, 255, 255, 0.92);

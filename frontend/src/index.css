@@ -9,6 +9,13 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 @font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/gilroy/Gilroy-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Aeonik';
   src: url('/fonts/aeonik-font/Aeonik-Regular.ttf') format('truetype');
   font-weight: 400;
@@ -630,7 +637,7 @@ h6 {
 }
 
 .sf-learning-brand span {
-  font-family: var(--font-interface);
+  font-family: var(--sf-font-logo);
 }
 
 .sf-learning-brand em {

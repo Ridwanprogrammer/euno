@@ -2,16 +2,16 @@
    Hallmark floor: every colour and font lives here; nothing literal past this block. */
 :root {
   /* Core palette — deep navy, electric blue, cyan accents */
-  --sf-ink: #06101c;
-  --sf-navy: #0a1729;
-  --sf-navy-2: #0e2038;
-  --sf-blue: #0a63e6;
-  --sf-cyan: #2ba9ff;
-  --sf-cyan-soft: #8bd4ff;
-  --sf-citron: #fbbf24;
+  --sf-ink: #020309;
+  --sf-navy: #050711;
+  --sf-navy-2: #090d18;
+  --sf-blue: #0a3f9f;
+  --sf-cyan: #0a3f9f;
+  --sf-cyan-soft: #6f96d9;
+  --sf-citron: #0a3f9f;
   --sf-success: #34d399;
   --sf-warning: #fbbf24;
-  --sf-paper: #f4f8fc;
+  --sf-paper: #020309;
   --sf-white: #ffffff;
 
   /* Text */
@@ -21,9 +21,9 @@
   --sf-text-dark: #0d2137;
 
   /* Surfaces */
-  --sf-surface: rgba(13, 28, 48, 0.86);
-  --sf-surface-2: rgba(17, 36, 61, 0.92);
-  --sf-surface-3: rgba(22, 45, 74, 0.96);
+  --sf-surface: #080b12;
+  --sf-surface-2: #0d111a;
+  --sf-surface-3: #121722;
   --sf-line: rgba(138, 180, 224, 0.13);
   --sf-line-strong: rgba(138, 180, 224, 0.24);
 

@@ -1,6 +1,13 @@
 @import './theme/tokens.css';
 
 @font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/gilroy/Gilroy-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Handel';
   src: url('/fonts/HandelGothic%20Regular.ttf') format('truetype');
   font-weight: 400;
