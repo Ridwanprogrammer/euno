@@ -4,9 +4,15 @@
   "description": "Adaptive learning platform for FUGUS students",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#071018",
-  "theme_color": "#01a9fe",
+  "background_color": "#ffffff",
+  "theme_color": "#1747a6",
   "icons": [
+    {
+      "src": "/icons/euno-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/web-icons/icon-64.png",
       "sizes": "64x64",

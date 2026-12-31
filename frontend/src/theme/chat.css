@@ -454,6 +454,7 @@
 .sf-chat-title-text {
   overflow: hidden;
   color: var(--sf-light-text);
+  font-family: var(--sf-font-accent);
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -581,7 +582,7 @@
 .sf-chat-empty-title {
   margin: 0;
   color: var(--sf-light-text);
-  font-family: var(--sf-font);
+  font-family: var(--sf-font-accent);
   font-size: clamp(1.55rem, 2.8vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -620,8 +621,8 @@
 }
 
 .sf-suggestion-card:hover:not(:disabled) {
-  border-color: rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.035);
+  border-color: var(--chat-accent);
+  background: var(--sf-cyan-06);
 }
 
 .sf-suggestion-card:disabled {
@@ -645,8 +646,8 @@
 
 .sf-suggest-icon--concept,
 .sf-suggest-icon--quiz {
-  background: rgba(10, 63, 159, 0.18);
-  color: #9bb8e8;
+  background: var(--sf-cyan-10);
+  color: var(--chat-accent);
 }
 
 .sf-suggestion-text {
@@ -751,6 +752,33 @@
   box-shadow: 0 2px 10px rgba(6, 16, 28, 0.04);
 }
 
+.sf-chat-page .sf-msg-assistant .sf-markdown-body,
+.sf-chat-page .sf-msg-assistant .sf-md-p,
+.sf-chat-page .sf-msg-assistant .sf-md-ul,
+.sf-chat-page .sf-msg-assistant .sf-md-ol,
+.sf-chat-page .sf-msg-assistant .sf-md-blockquote {
+  color: var(--sf-light-text-2);
+}
+
+.sf-chat-page .sf-msg-assistant .sf-md-h1,
+.sf-chat-page .sf-msg-assistant .sf-md-h3,
+.sf-chat-page .sf-msg-assistant .sf-markdown-body strong,
+.sf-chat-page .sf-msg-assistant .sf-md-strong {
+  color: var(--sf-light-text);
+}
+
+.sf-chat-page .sf-msg-assistant .sf-md-h2,
+.sf-chat-page .sf-msg-assistant .sf-md-link,
+.sf-chat-page .sf-msg-assistant .sf-glossary-term-trigger {
+  color: var(--sf-light-accent);
+}
+
+.sf-chat-page .sf-msg-assistant .sf-inline-code {
+  border-color: var(--sf-light-line-strong);
+  background: var(--sf-light-surface-3);
+  color: var(--sf-light-accent);
+}
+
 .sf-msg-actions {
   position: absolute;
   top: 0.55rem;
@@ -836,7 +864,7 @@
   flex: 0 0 auto;
   padding: 0.7rem clamp(0.9rem, 2.5vw, 2rem) 0.9rem;
   border-top: 1px solid var(--sf-light-line);
-  background: rgba(2, 3, 9, 0.96);
+  background: var(--sf-light-surface);
   backdrop-filter: blur(12px);
 }
 
@@ -879,7 +907,7 @@
 .sf-chat-quick-chip:hover:not(:disabled) {
   border-color: var(--chat-emerald);
   background: var(--chat-emerald-soft);
-  color: #dce6f6;
+  color: var(--chat-accent);
 }
 
 .sf-chat-quick-chip:disabled {

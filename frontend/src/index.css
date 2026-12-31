@@ -11,28 +11,14 @@
 @font-face {
   font-family: 'Gilroy';
   src: url('/fonts/gilroy/Gilroy-Bold.ttf') format('truetype');
-  font-weight: 700 900;
+  font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Aeonik';
-  src: url('/fonts/aeonik-font/Aeonik-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Aeonik';
-  src: url('/fonts/aeonik-font/Aeonik-Medium.ttf') format('truetype');
-  font-weight: 500 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Aeonik';
-  src: url('/fonts/aeonik-font/Aeonik-Bold.ttf') format('truetype');
-  font-weight: 700 900;
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
   font-display: swap;
 }
 
@@ -41,42 +27,42 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --ink: #050814;
-  --slate: #080d1a;
-  --mineral: #111a2b;
-  --mist: #f3f6ff;
-  --sea-glass: #155eef;
-  --citron: #155eef;
+  --ink: #ffffff;
+  --slate: #f8fafc;
+  --mineral: #eef2f7;
+  --mist: #111827;
+  --sea-glass: #1747a6;
+  --citron: #1747a6;
 
-  --brand-cyan: #155eef;
-  --brand-blue: #155eef;
-  --brand-lime: #8bb4ff;
+  --brand-cyan: #1747a6;
+  --brand-blue: #1747a6;
+  --brand-lime: #315fba;
   --brand-green: #34d399;
 
-  --bg: #050814;
-  --bg-800: #0b1020;
-  --bg-700: #111a2b;
+  --bg: #ffffff;
+  --bg-800: #f8fafc;
+  --bg-700: #eef2f7;
 
-  --panel: #0b1020;
-  --panel-strong: #0b1020;
-  --panel-raised: #111a2b;
+  --panel: #ffffff;
+  --panel-strong: #f8fafc;
+  --panel-raised: #f1f5f9;
 
-  --line: rgba(154, 169, 193, 0.12);
-  --border: rgba(154, 169, 193, 0.12);
-  --border-strong: rgba(154, 169, 193, 0.2);
-  --grid-line: rgba(154, 169, 193, 0.06);
+  --line: rgba(17, 24, 39, 0.1);
+  --border: rgba(17, 24, 39, 0.1);
+  --border-strong: rgba(17, 24, 39, 0.18);
+  --grid-line: rgba(17, 24, 39, 0.06);
 
-  --text: #f3f6ff;
-  --text-soft: #a4aec3;
-  --text-secondary: #a4aec3;
-  --text-muted: #7f8ba3;
+  --text: #111827;
+  --text-soft: #475467;
+  --text-secondary: #475467;
+  --text-muted: #667085;
 
-  --cyan: #155eef;
-  --lime: #8bb4ff;
+  --cyan: #1747a6;
+  --lime: #315fba;
   --violet: #9ea8ff;
-  --glow: rgba(40, 100, 240, 0.12);
+  --glow: rgba(23, 71, 166, 0.08);
 
   --font-interface: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
   --font-reading: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
@@ -84,53 +70,53 @@
   --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
 
   /* Remap Tailwind color utilities to the product palette. */
-  --color-slate-50: #f3f6ff;
-  --color-slate-100: #e4e9f5;
-  --color-slate-200: #c8d0e0;
-  --color-slate-300: #b0bbd0;
-  --color-slate-400: #a4aec3;
-  --color-slate-500: #7f8ba3;
-  --color-slate-600: #5b6780;
-  --color-slate-700: #354057;
-  --color-slate-800: #202b42;
-  --color-slate-900: #111a2b;
-  --color-slate-950: #050814;
+  --color-slate-50: #ffffff;
+  --color-slate-100: #f8fafc;
+  --color-slate-200: #eef2f7;
+  --color-slate-300: #d0d5dd;
+  --color-slate-400: #98a2b3;
+  --color-slate-500: #667085;
+  --color-slate-600: #475467;
+  --color-slate-700: #344054;
+  --color-slate-800: #1d2939;
+  --color-slate-900: #101828;
+  --color-slate-950: #0b1220;
 
-  --color-cyan-50: #eaf3ff;
-  --color-cyan-100: #d3e6ff;
-  --color-cyan-200: #a8d0ff;
-  --color-cyan-300: #78b9ff;
-  --color-cyan-400: #5d8fff;
-  --color-cyan-500: #155eef;
-  --color-cyan-600: #1d50d7;
-  --color-cyan-700: #1944b5;
-  --color-cyan-800: #183a91;
-  --color-cyan-900: #192f6d;
-  --color-cyan-950: #111d43;
+  --color-cyan-50: #eff6ff;
+  --color-cyan-100: #dbeafe;
+  --color-cyan-200: #bfdbfe;
+  --color-cyan-300: #93c5fd;
+  --color-cyan-400: #3b72c7;
+  --color-cyan-500: #1747a6;
+  --color-cyan-600: #143f8f;
+  --color-cyan-700: #123676;
+  --color-cyan-800: #102f63;
+  --color-cyan-900: #10264f;
+  --color-cyan-950: #0c1d3d;
 
-  --color-blue-50: #eaf0ff;
-  --color-blue-100: #d6e2ff;
-  --color-blue-200: #b7ccff;
-  --color-blue-300: #8bbaff;
-  --color-blue-400: #5da0ff;
-  --color-blue-500: #155eef;
-  --color-blue-600: #155eef;
-  --color-blue-700: #194fc5;
-  --color-blue-800: #193e93;
-  --color-blue-900: #1a326c;
-  --color-blue-950: #111f45;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #3b72c7;
+  --color-blue-500: #1747a6;
+  --color-blue-600: #1747a6;
+  --color-blue-700: #143f8f;
+  --color-blue-800: #123676;
+  --color-blue-900: #10264f;
+  --color-blue-950: #0c1d3d;
 
-  --color-lime-50: #eaf3ff;
-  --color-lime-100: #d3e6ff;
-  --color-lime-200: #a8d0ff;
-  --color-lime-300: #78b9ff;
-  --color-lime-400: #45a0ff;
-  --color-lime-500: #3b82f6;
-  --color-lime-600: #2f70df;
-  --color-lime-700: #285dbb;
-  --color-lime-800: #234b93;
-  --color-lime-900: #1e3c70;
-  --color-lime-950: #15264a;
+  --color-lime-50: #eff6ff;
+  --color-lime-100: #dbeafe;
+  --color-lime-200: #bfdbfe;
+  --color-lime-300: #93c5fd;
+  --color-lime-400: #3b72c7;
+  --color-lime-500: #1747a6;
+  --color-lime-600: #143f8f;
+  --color-lime-700: #123676;
+  --color-lime-800: #102f63;
+  --color-lime-900: #10264f;
+  --color-lime-950: #0c1d3d;
 
   /* Shadows - EXACT from Euno reference */
   --shadow-soft: rgba(0, 0, 0, 0.12);
@@ -185,7 +171,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Aeonik', 'Inter Variable', 'Segoe UI', sans-serif;
+  font-family: var(--sf-font-accent);
 }
 
 #root {

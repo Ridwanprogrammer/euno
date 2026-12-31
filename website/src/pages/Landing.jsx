@@ -35,7 +35,7 @@ function LessonPreview() {
     <section id="lesson-preview" className="sf-preview-frame" aria-label="Interactive lesson preview">
       <div className="sf-preview-shell">
         <div className="sf-preview-header">
-          <span className="sf-preview-brand"><img src="/icons/logo-green-mark.png" alt="" /> Euno</span>
+          <span className="sf-preview-brand"><img src="/icons/euno-mark.svg" alt="" /> Euno</span>
           <span className="sf-preview-pill">Lesson preview</span>
         </div>
         <div className="sf-preview-context">
@@ -186,7 +186,7 @@ export function Landing() {
 
         <section className="sf-landing-cta" aria-labelledby="sf-cta-title">
           <div className="sf-landing-wrap sf-landing-cta__inner">
-            <img src="/icons/logo-green-mark.png" alt="" className="sf-landing-cta__mark" />
+            <img src="/icons/euno-mark.svg" alt="" className="sf-landing-cta__mark" />
             <div>
               <h2 id="sf-cta-title">Start with the topic in front of you.</h2>
               <p>Open your study space and pick up where you need help.</p>

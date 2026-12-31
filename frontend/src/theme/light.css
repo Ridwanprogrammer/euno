@@ -1,16 +1,15 @@
-/* Hallmark · v2.0.0 — light workspace surfaces */
-/* The app keeps the navy rail and gives each workspace readable surfaces and accents. */
+/* Light-only app theme: white canvas, dark text and navy-blue actions. */
 
-/* Global canvas. Loaded last so the light canvas wins over legacy dark defaults. */
 :root {
-  --bg: var(--sf-paper);
+  color-scheme: light;
+  --bg: #ffffff;
   --text: var(--sf-light-text);
-  --bg-gradient: radial-gradient(circle at top right, rgba(0, 124, 254, 0.08), transparent 40%);
+  --bg-gradient: none;
 }
 
-/* The rail stays navy; the main workspace uses a clear light surface scale. */
 :root .sf-app-shell {
-  background: var(--sf-paper);
+  background: #ffffff;
+  color: var(--sf-light-text);
 }
 
 :root .sf-app-shell-main {
@@ -42,25 +41,25 @@
   --border-strong: var(--sf-light-line-strong);
 }
 
-/* The topbar shares the light canvas but keeps the dot/avatar accents. */
+/* Keep the topbar consistent with the light canvas. */
 :root .sf-topbar {
   border-bottom-color: var(--sf-line-strong);
 }
 
-/* Dark hero inside the light canvas keeps light type. */
+/* Dashboard panels retain readable ink and the same blue accent. */
 :root .sf-dash-hero {
-  --sf-text: var(--sf-on-dark);
-  --sf-text-2: var(--sf-on-dark-2);
-  --sf-cyan: #2ba9ff;
-  --sf-citron: #2ba9ff;
+  --sf-text: var(--sf-light-text);
+  --sf-text-2: var(--sf-light-text-2);
+  --sf-cyan: var(--sf-light-accent);
+  --sf-citron: var(--sf-light-accent);
   color: var(--sf-text);
 }
 
 :root .sf-page-heading,
 :root .sf-course-detail-hero,
 :root .sf-calendar-overview {
-  --sf-cyan: #2ba9ff;
-  --sf-citron: #2ba9ff;
+  --sf-cyan: var(--sf-light-accent);
+  --sf-citron: var(--sf-light-accent);
 }
 
 :root .sf-stat-tile {
@@ -69,7 +68,8 @@
 }
 
 :root .sf-dash-hero .sf-btn-outline {
-  border-color: color-mix(in srgb, var(--sf-white) 40%, transparent);
+  border-color: var(--sf-light-line-strong);
+  color: var(--sf-light-text);
 }
 
 :root .sf-progress-ring > div {
@@ -201,6 +201,10 @@
   color: var(--sf-light-accent);
 }
 
+:root :is(.text-cyan-200, .text-cyan-300, .text-cyan-400, .text-blue-300, .text-blue-400) {
+  color: var(--sf-light-accent) !important;
+}
+
 :root .sf-app-content .sf-course-card__discipline,
 :root .sf-app-content .sf-course-card__ask-ai {
   border-color: var(--sf-light-line-strong);
@@ -256,29 +260,24 @@
   color: var(--sf-text);
 }
 
-/* Keep the glossary header consistent with the other photo-led page heroes. */
 :root .glossary-page .sf-glossary-page-header {
-  --sf-cyan: #2ba9ff;
-  border-color: color-mix(in srgb, var(--sf-cyan) 22%, transparent);
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--sf-ink) 88%, transparent) 0%, color-mix(in srgb, var(--sf-ink) 72%, transparent) 62%, color-mix(in srgb, var(--sf-ink) 45%, transparent) 100%),
-    linear-gradient(0deg, color-mix(in srgb, var(--sf-blue) 16%, transparent), transparent 60%),
-    url('/images/bg-abstract-mesh.jpg') center / cover no-repeat;
-  box-shadow: var(--sf-shadow-2);
-  color: var(--sf-on-dark);
+  border-color: var(--sf-light-line);
+  background: var(--sf-light-surface-2);
+  box-shadow: var(--sf-shadow-1);
+  color: var(--sf-light-text);
 }
 
 :root .glossary-page .sf-glossary-page-header h1 {
-  color: var(--sf-on-dark);
+  color: var(--sf-light-text);
 }
 
 :root .glossary-page .sf-glossary-page-header .sf-glossary-hero-band p {
-  color: var(--sf-on-dark-2);
+  color: var(--sf-light-text-2);
 }
 
 :root .glossary-page .sf-glossary-page-header__icon {
-  border-color: color-mix(in srgb, var(--sf-white) 22%, transparent);
-  background: color-mix(in srgb, var(--sf-cyan) 12%, transparent);
+  border-color: var(--sf-light-line-strong);
+  background: var(--sf-cyan-10);
   color: var(--sf-cyan);
 }
 
@@ -355,4 +354,168 @@
   border-color: var(--sf-light-accent);
   background: var(--sf-light-accent);
   color: white;
+}
+
+/* Replace legacy dark Tailwind utility surfaces and text in the app. */
+:root :is(.bg-slate-950, .bg-slate-950\/50, .bg-slate-950\/60, .bg-slate-950\/70, .bg-slate-950\/80, .bg-slate-950\/95, .bg-slate-900, .bg-slate-900\/30, .bg-slate-900\/40, .bg-slate-900\/50, .bg-slate-900\/60, .bg-slate-900\/70, .bg-slate-900\/75, .bg-slate-900\/80, .bg-slate-900\/90, .bg-slate-800, .bg-slate-800\/50) {
+  background-color: var(--sf-light-surface-2) !important;
+}
+
+:root .sf-app-shell .fixed.inset-0.bg-slate-950\/80 {
+  background-color: rgba(17, 24, 39, 0.32) !important;
+}
+
+:root :is(.border-white\/5, .border-white\/10, .border-white\/25, .border-slate-700, .border-slate-700\/50, .border-slate-600) {
+  border-color: var(--sf-light-line) !important;
+}
+
+:root :is(.text-white, .text-slate-100, .text-slate-200, .text-slate-300) {
+  color: var(--sf-light-text) !important;
+}
+
+:root :is(.text-slate-400, .text-slate-500) {
+  color: var(--sf-light-text-2) !important;
+}
+
+:root :is(.text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400, .text-blue-100, .text-blue-200, .text-blue-300, .text-blue-400) {
+  color: var(--sf-light-accent) !important;
+}
+
+:root :is(.bg-blue-500, .bg-blue-600, .bg-cyan-500, .bg-red-500, .bg-red-600, .bg-red-700, .bg-amber-500).text-white {
+  color: #ffffff !important;
+}
+
+:root .sf-app-shell :is(.sf-btn-primary, .sf-notes-new-btn, .sf-calendar-today, .auth-form button[type="submit"]) {
+  color: #ffffff !important;
+}
+
+.auth-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 7vh, 4.5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 75% 45% at 100% 0%, rgba(23, 71, 166, 0.06), transparent 72%),
+    #ffffff;
+  color: var(--sf-light-text);
+}
+
+.auth-page::before,
+.auth-page::after {
+  display: none;
+}
+
+.auth-page__content {
+  width: min(100%, 440px);
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--sf-light-text);
+  font-family: var(--sf-font-logo);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.auth-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+:root :is(
+  .auth-brand > span,
+  .sf-sidebar-wordmark,
+  .sf-chat-brand > span,
+  .sf-learning-brand > span,
+  .sf-brand-name
+) {
+  font-family: 'Gilroy', sans-serif;
+  font-weight: 700;
+}
+
+.auth-tagline {
+  margin: 0.8rem 0 2rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.auth-heading h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.auth-heading p {
+  margin: 0.45rem 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.auth-brand,
+.auth-heading h1 {
+  color: var(--sf-light-text);
+}
+
+.auth-tagline,
+.auth-heading p,
+.auth-footer {
+  color: var(--sf-light-text-2);
+}
+
+.auth-panel {
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--sf-light-line-strong);
+}
+
+.auth-page .auth-form label {
+  color: var(--sf-light-text);
+}
+
+.auth-page .auth-form input {
+  min-height: 3.2rem;
+  border-color: var(--sf-light-line-strong);
+  background: #ffffff;
+  color: var(--sf-light-text);
+}
+
+.auth-page .auth-form input::placeholder {
+  color: var(--sf-light-text-3);
+}
+
+.auth-page .auth-form input:focus {
+  border-color: var(--sf-light-accent);
+  --tw-ring-color: var(--sf-cyan-15);
+}
+
+.auth-page .auth-panel button.bg-blue-600,
+.auth-page .auth-panel a.bg-cyan-500,
+.auth-page .auth-form button[type="submit"] {
+  min-height: 3.25rem;
+  border-color: var(--sf-light-accent);
+  background: var(--sf-light-accent);
+  box-shadow: 0 6px 16px rgba(23, 71, 166, 0.16);
+  color: #ffffff;
+}
+
+.auth-link {
+  color: var(--sf-light-accent);
+}
+
+.auth-link:hover {
+  color: #123676;
 }

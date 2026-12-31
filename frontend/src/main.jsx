@@ -17,7 +17,7 @@ import './theme/media.css'
 import './theme/loading.css'
 import './theme/nova.css'
 import 'katex/dist/katex.min.css'
-import './theme/dark.css'
+import './theme/light.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -128,8 +128,8 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 1rem;
-  background: linear-gradient(135deg, #06101c 0%, #0e2038 100%);
-  color: var(--sf-on-dark);
+  background: var(--sf-light-surface-2);
+  color: var(--sf-light-text);
 }
 
 .sf-nova-panel-brand {
@@ -370,8 +370,8 @@
 }
 
 .sf-nova-quick-grid button:hover {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.07);
+  border-color: var(--sf-light-accent);
+  background: var(--sf-cyan-08);
 }
 
 .sf-nova-chat-cta {
@@ -382,7 +382,7 @@
   padding: 0.68rem 0.85rem;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, #0a63e6 0%, #059669 100%);
+  background: var(--sf-light-accent);
   color: #ffffff;
   font: inherit;
   font-size: 0.8rem;

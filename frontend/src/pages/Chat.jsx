@@ -416,7 +416,7 @@ export function Chat() {
         >
           <div className="sf-chat-sidebar-top">
             <NavLink className="sf-chat-brand" to="/dashboard" onClick={() => setSidebarOpen(false)}>
-              <img src="/icons/logo-green-mark.png" onError={(e) => { e.currentTarget.src = '/icons/logo.png' }} alt="Euno Logo" className="sf-chat-brand-logo" />
+              <img src="/icons/euno-mark.svg" alt="" className="sf-chat-brand-logo" />
               <span>Euno</span>
             </NavLink>
             <button

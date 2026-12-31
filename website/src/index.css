@@ -3,7 +3,7 @@
 @font-face {
   font-family: 'Gilroy';
   src: url('/fonts/gilroy/Gilroy-Bold.ttf') format('truetype');
-  font-weight: 700 900;
+  font-weight: 700;
   font-display: swap;
 }
 

@@ -1,36 +1,36 @@
 /* Euno UI Elevation — design tokens
    Hallmark floor: every colour and font lives here; nothing literal past this block. */
 :root {
-  /* Core palette — ink, slate and one clear blue action color */
-  --sf-ink: #020309;
-  --sf-navy: #050711;
-  --sf-navy-2: #090d18;
-  --sf-blue: #0a3f9f;
-  --sf-cyan: #0a3f9f;
-  --sf-cyan-soft: #6f96d9;
-  --sf-citron: #0a3f9f;
-  --sf-success: #34d399;
-  --sf-warning: #fbbf24;
-  --sf-paper: #020309;
+  /* Core palette — white canvas, ink text and clear navy actions */
+  --sf-ink: #ffffff;
+  --sf-navy: #f8fafc;
+  --sf-navy-2: #eef2f7;
+  --sf-blue: #1747a6;
+  --sf-cyan: #1747a6;
+  --sf-cyan-soft: #315fba;
+  --sf-citron: #1747a6;
+  --sf-success: #16804a;
+  --sf-warning: #a15c00;
+  --sf-paper: #ffffff;
   --sf-white: #ffffff;
 
   /* Text */
-  --sf-text: #f3f6ff;
-  --sf-text-2: #a4aec3;
-  --sf-text-3: #7f8ba3;
-  --sf-text-dark: #f3f6ff;
+  --sf-text: #111827;
+  --sf-text-2: #475467;
+  --sf-text-3: #667085;
+  --sf-text-dark: #111827;
 
   /* Surfaces */
-  --sf-surface: #080b12;
-  --sf-surface-2: #0d111a;
-  --sf-surface-3: #121722;
-  --sf-line: rgba(154, 169, 193, 0.12);
-  --sf-line-strong: rgba(154, 169, 193, 0.2);
+  --sf-surface: #ffffff;
+  --sf-surface-2: #f8fafc;
+  --sf-surface-3: #f1f5f9;
+  --sf-line: rgba(17, 24, 39, 0.1);
+  --sf-line-strong: rgba(17, 24, 39, 0.18);
 
-  /* Inter for interface text; Aeonik is reserved for headings. */
+  /* Inter for body text, Poppins for headings, and Gilroy for the wordmark. */
   --sf-font: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
-  --sf-font-accent: 'Aeonik', 'Segoe UI', sans-serif;
-  --sf-font-logo: 'Gilroy', 'Aeonik', 'Inter Variable', 'Segoe UI', sans-serif;
+  --sf-font-accent: 'Poppins', 'Inter Variable', 'Segoe UI', sans-serif;
+  --sf-font-logo: 'Gilroy', 'Inter Variable', 'Segoe UI', sans-serif;
 
   /* Spatial scale */
   --sf-space-1: 0.25rem;
@@ -50,48 +50,48 @@
   --sf-radius-pill: 999px;
 
   /* Shadows */
-  --sf-shadow-1: 0 6px 20px rgba(0, 0, 0, 0.16);
-  --sf-shadow-2: 0 18px 42px rgba(0, 0, 0, 0.28);
-  --sf-shadow-glow: 0 0 24px rgba(10, 63, 159, 0.10);
+  --sf-shadow-1: 0 2px 10px rgba(16, 24, 40, 0.06);
+  --sf-shadow-2: 0 14px 36px rgba(16, 24, 40, 0.1);
+  --sf-shadow-glow: 0 0 28px rgba(23, 71, 166, 0.08);
 
   /* Alpha steps — every translucent surface resolves through a token */
-  --sf-cyan-06: rgba(10, 63, 159, 0.06);
-  --sf-cyan-07: rgba(10, 63, 159, 0.07);
-  --sf-cyan-08: rgba(10, 63, 159, 0.08);
-  --sf-cyan-09: rgba(10, 63, 159, 0.09);
-  --sf-cyan-10: rgba(10, 63, 159, 0.1);
-  --sf-cyan-12: rgba(10, 63, 159, 0.12);
-  --sf-cyan-13: rgba(10, 63, 159, 0.13);
-  --sf-cyan-14: rgba(10, 63, 159, 0.14);
-  --sf-cyan-15: rgba(10, 63, 159, 0.15);
-  --sf-cyan-18: rgba(10, 63, 159, 0.18);
-  --sf-cyan-20: rgba(10, 63, 159, 0.2);
-  --sf-cyan-22: rgba(10, 63, 159, 0.22);
-  --sf-cyan-25: rgba(10, 63, 159, 0.25);
-  --sf-cyan-28: rgba(10, 63, 159, 0.28);
-  --sf-cyan-32: rgba(10, 63, 159, 0.32);
-  --sf-cyan-34: rgba(10, 63, 159, 0.34);
-  --sf-citron-10: rgba(10, 63, 159, 0.1);
-  --sf-citron-20: rgba(10, 63, 159, 0.2);
-  --sf-citron-24: rgba(10, 63, 159, 0.24);
-  --sf-citron-25: rgba(10, 63, 159, 0.25);
+  --sf-cyan-06: rgba(23, 71, 166, 0.06);
+  --sf-cyan-07: rgba(23, 71, 166, 0.07);
+  --sf-cyan-08: rgba(23, 71, 166, 0.08);
+  --sf-cyan-09: rgba(23, 71, 166, 0.09);
+  --sf-cyan-10: rgba(23, 71, 166, 0.1);
+  --sf-cyan-12: rgba(23, 71, 166, 0.12);
+  --sf-cyan-13: rgba(23, 71, 166, 0.13);
+  --sf-cyan-14: rgba(23, 71, 166, 0.14);
+  --sf-cyan-15: rgba(23, 71, 166, 0.15);
+  --sf-cyan-18: rgba(23, 71, 166, 0.18);
+  --sf-cyan-20: rgba(23, 71, 166, 0.2);
+  --sf-cyan-22: rgba(23, 71, 166, 0.22);
+  --sf-cyan-25: rgba(23, 71, 166, 0.25);
+  --sf-cyan-28: rgba(23, 71, 166, 0.28);
+  --sf-cyan-32: rgba(23, 71, 166, 0.32);
+  --sf-cyan-34: rgba(23, 71, 166, 0.34);
+  --sf-citron-10: rgba(23, 71, 166, 0.1);
+  --sf-citron-20: rgba(23, 71, 166, 0.2);
+  --sf-citron-24: rgba(23, 71, 166, 0.24);
+  --sf-citron-25: rgba(23, 71, 166, 0.25);
   --sf-white-03: rgba(255, 255, 255, 0.03);
   --sf-white-05: rgba(255, 255, 255, 0.05);
   --sf-white-92: rgba(255, 255, 255, 0.92);
   --sf-white-96: rgba(255, 255, 255, 0.96);
-  --sf-ink-88: rgba(6, 16, 28, 0.88);
-  --sf-paper-90: rgba(5, 8, 20, 0.9);
-  --sf-paper-98: rgba(5, 8, 20, 0.98);
+  --sf-ink-88: rgba(17, 24, 39, 0.88);
+  --sf-paper-90: rgba(255, 255, 255, 0.9);
+  --sf-paper-98: rgba(255, 255, 255, 0.98);
   --sf-black-18: rgba(0, 0, 0, 0.18);
   --sf-black-28: rgba(0, 0, 0, 0.28);
   --sf-black-32: rgba(0, 0, 0, 0.32);
-  --sf-backdrop: rgba(3, 8, 15, 0.66);
-  --sf-danger: #ff9b9b;
+  --sf-backdrop: rgba(17, 24, 39, 0.46);
+  --sf-danger: #b42318;
   --sf-danger-strong: #b42318;
-  --sf-danger-border: #ff8f8f;
-  --sf-danger-10: rgba(255, 100, 100, 0.1);
-  --sf-danger-30: rgba(255, 120, 120, 0.3);
-  --sf-navy-side: #080d1a;
+  --sf-danger-border: #d92d20;
+  --sf-danger-10: rgba(180, 35, 24, 0.08);
+  --sf-danger-30: rgba(180, 35, 24, 0.2);
+  --sf-navy-side: #ffffff;
 
   /* Compatibility aliases for components that still use legacy light-token names */
   --sf-light-text: var(--sf-text);
@@ -105,9 +105,9 @@
   --sf-light-line-strong: var(--sf-line-strong);
   --sf-light-accent: var(--sf-blue);
   --sf-light-citron: var(--sf-warning);
-  --sf-light-danger: #ff8080;
-  --sf-on-dark: #eaf3ff;
-  --sf-on-dark-2: #a9bdd4;
+  --sf-light-danger: #b42318;
+  --sf-on-dark: #ffffff;
+  --sf-on-dark-2: #eaf0fb;
 
   /* Motion — transform + opacity only */
   --sf-ease: cubic-bezier(0.16, 1, 0.3, 1);

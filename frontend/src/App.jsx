@@ -39,7 +39,7 @@ function LearningPageLayout() {
       <div className="sf-learning-shell__inner">
         <header className="sf-learning-header">
           <NavLink to="/dashboard" className="sf-learning-brand" aria-label="Euno dashboard">
-            <img src="/icons/logo-green-mark.png" alt="" />
+            <img src="/icons/euno-mark.svg" alt="" />
             <span>Euno</span>
           </NavLink>
           <nav className="sf-learning-nav" aria-label="Topic navigation">
