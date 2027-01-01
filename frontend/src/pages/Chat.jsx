@@ -93,8 +93,6 @@ export function Chat() {
     return courses.find((c) => c.code === selectedCourseCode) || null
   }, [courses, selectedCourseCode])
 
-  const courseTopics = currentCourse?.topics || []
-
   useEffect(() => {
     async function loadSessions() {
       if (!user?.$id) return
@@ -385,21 +383,7 @@ export function Chat() {
     showToast('success', 'Copied to clipboard.')
   }
 
-  const getContextDisplay = () => {
-    if (selectedCourseCode === 'ALL') return { title: '', subtitle: '' }
-    const courseName = currentCourse?.title || selectedCourseCode
-    if (selectedTopicId !== 'ALL') {
-      const topic = courseTopics.find((t) => (t.topic_id || t.id) === selectedTopicId)
-      return { title: selectedCourseCode, subtitle: topic?.title || 'Topic' }
-    }
-    return { title: selectedCourseCode, subtitle: courseName }
-  }
 
-  const contextDisplay = getContextDisplay()
-  const chatTitle =
-    currentSession?.title ||
-    (messages.length > 0 ? messages.find((m) => m.role === 'user')?.content?.slice(0, 40) || '' : '') ||
-    'New Chat'
 
   const formatTime = (iso) => {
     try {
