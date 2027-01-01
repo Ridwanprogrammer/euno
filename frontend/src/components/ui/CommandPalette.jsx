@@ -59,7 +59,7 @@ export function CommandPalette({ isOpen, onClose }) {
           type: 'action',
           id: 'ask-ai-general',
           title: 'Start AI Study Session',
-          subtitle: 'Ask your adaptive FUGUS AI study copilot',
+          subtitle: 'Ask your adaptive AI study copilot',
           url: '/chat',
           icon: Bot,
         },

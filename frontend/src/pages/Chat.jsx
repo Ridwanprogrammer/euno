@@ -674,7 +674,7 @@ export function Chat() {
                   : user?.full_name || user?.username || "Student"}
               </div>
               <div className="sf-chat-user-school">
-                Federal University, Gusau
+                {user?.university || 'University'}
               </div>
             </div>
           </div>

@@ -1,14 +1,16 @@
 // Euno Configuration
 // Update these values for your institution
 
+// Institution is now generic — the app is for university students worldwide,
+// not limited to any specific university or level. Students can add their
+// university from the Profile page.
 export const APP_CONFIG = {
-  // Institution branding
+  // Institution branding — kept generic; students set their own university
+  // from /profile.  The old FUGUS‑specific fields have been removed.
   institution: {
-    name: 'Federal University, Gusau',
-    shortName: 'FUGUS',
-    level: '200L',
-    semester: '1st Semester',
-    program: 'B.Sc Computer Science',
+    name: 'University',
+    // shortName, level, semester, program removed — not hard‑coded any more,
+    // so the app does not declare itself as “only for FUGUS 200L” students.
   },
 
   // App metadata
@@ -35,11 +37,11 @@ export const APP_CONFIG = {
 }
 
 export const getInstitutionLabel = () => {
-  const { shortName, level } = APP_CONFIG.institution
-  return `${shortName} · ${level}`
+  // No longer hard‑codes shortName/level; falls back to “University”.
+  return 'University'
 }
 
 export const getFullInstitutionLabel = () => {
-  const { shortName, level, semester, program } = APP_CONFIG.institution
-  return `${shortName} · ${level} · ${semester} · ${program}`
+  // Falls back to a simple generic label.
+  return 'University'
 }

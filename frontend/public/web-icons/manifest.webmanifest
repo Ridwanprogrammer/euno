@@ -1,7 +1,7 @@
 {
   "name": "Euno",
   "short_name": "Euno",
-  "description": "Adaptive learning platform for FUGUS students",
+  "description": "Adaptive learning platform for university students",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
