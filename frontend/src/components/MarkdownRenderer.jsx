@@ -5,8 +5,9 @@ import { createPortal } from 'react-dom'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
-import { Copy, Check } from 'lucide-react'
+import { Copy, Check, Maximize2 } from 'lucide-react'
 import MermaidDiagram from './MermaidDiagram'
+import { DiagramLightbox } from './DiagramLightbox'
 import 'katex/dist/katex.min.css'
 
 function normalizeWikiText(content = '', glossaryTerms = []) {
@@ -275,6 +276,38 @@ function CodeBlock({ children }) {
   )
 }
 
+function MarkdownImage({ src, alt, title }) {
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const description = alt || title || 'diagram'
+
+  return (
+    <figure className="sf-media-figure">
+      <button
+        type="button"
+        className="sf-media-figure__trigger"
+        onClick={() => setIsFullscreen(true)}
+        aria-label={`Open ${description} full screen`}
+      >
+        <img src={src} alt={alt || ''} loading="lazy" decoding="async" />
+        <span className="sf-diagram-expand" aria-hidden="true">
+          <Maximize2 size={14} />
+          <span>Full screen</span>
+        </span>
+      </button>
+      {title && <figcaption className="sf-media-caption">{title}</figcaption>}
+      <DiagramLightbox
+        open={isFullscreen}
+        onClose={() => setIsFullscreen(false)}
+        title={alt || title}
+        caption={title && title !== alt ? title : ''}
+        label="Diagram"
+        src={src}
+        alt={alt || title || 'Diagram'}
+      />
+    </figure>
+  )
+}
+
 function createMarkdownComponents(glossaryTerms, glossaryContext) {
   const termsBySlug = new Map(glossaryTerms.map((term) => [term.slug, term]))
 
@@ -294,10 +327,7 @@ function createMarkdownComponents(glossaryTerms, glossaryContext) {
   ol: ({ children }) => <ol className="sf-md-ol">{children}</ol>,
   blockquote: ({ children }) => <blockquote className="sf-md-blockquote">{children}</blockquote>,
   img: ({ src, alt, title }) => (
-    <figure className="sf-media-figure">
-      <img src={src} alt={alt || ''} loading="lazy" decoding="async" />
-      {title && <figcaption className="sf-media-caption">{title}</figcaption>}
-    </figure>
+    <MarkdownImage src={src} alt={alt} title={title} />
   ),
   a: ({ href, children }) => {
     const glossaryMatch = href?.match(/^\/__glossary_term__\/([^/?#]+)/)

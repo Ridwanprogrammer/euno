@@ -2,6 +2,8 @@ import { useParams, NavLink } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useState, useEffect, useRef } from 'react'
 import { getTopicByTopicId, getCourseByCode, getGlossaryTerms } from '../lib/eunoData'
+import { saveLastVisitedTopic } from '../lib/lastVisitedTopic'
+import { useAuth } from '../stores/authStore'
 import { MarkdownRenderer } from '../components/MarkdownRenderer'
 import { TopicPageLink } from '../components/TopicPageLink'
 import {
@@ -19,6 +21,7 @@ import {
 
 export function Topic() {
   const { courseId, topicId } = useParams()
+  const { user } = useAuth()
   const [fontSize, setFontSize] = useState(16)
   const [showOutline, setShowOutline] = useState(false)
   const [readingProgress, setReadingProgress] = useState(0)
@@ -56,21 +59,16 @@ export function Topic() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Save last visited topic to localStorage for Resume Learning banner
+  // Remember the last opened topic per student for the dashboard Continue card.
   useEffect(() => {
-    if (course && topic) {
-      localStorage.setItem(
-        'sf_last_visited_topic',
-        JSON.stringify({
-          courseCode: course.code,
-          courseTitle: course.title,
-          topicId: topic.topic_id || topic.id,
-          topicTitle: topic.title,
-          timestamp: Date.now(),
-        })
-      )
-    }
-  }, [course, topic])
+    if (!user?.$id || !topic) return
+    saveLastVisitedTopic(user.$id, {
+      courseCode: course?.code || topic.course_code || courseId,
+      courseTitle: course?.title || topic.course?.title || '',
+      topicId: topic.topic_id || topic.id || topicId,
+      topicTitle: topic.title,
+    })
+  }, [user?.$id, course, topic, courseId, topicId])
 
   const handleExportPdf = () => {
     window.print()

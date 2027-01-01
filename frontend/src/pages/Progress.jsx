@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { getCourses, getAllTopics } from '../lib/eunoData'
+import { getStudentCourses, getAllTopics } from '../lib/eunoData'
 import { useAuth } from '../stores/authStore'
 import { Link } from 'react-router-dom'
 import { BookOpen, ArrowRight } from 'lucide-react'
@@ -25,17 +25,23 @@ function isTopicComplete(topic) {
 export function ProgressPage() {
   const { user } = useAuth()
   const { data: courses = [], isLoading } = useQuery({
-    queryKey: ['courses'],
-    queryFn: getCourses,
+    queryKey: ['student-courses', user?.$id],
+    queryFn: () => getStudentCourses(user?.$id),
   })
   const { data: topics = [] } = useQuery({
-    queryKey: ['progress-topics'],
+    queryKey: ['progress-topics', user?.$id],
     queryFn: async () => getAllTopics(user?.$id),
   })
 
-  const completed = topics.filter(isTopicComplete).length
-  const total = topics.length || 1
+  const courseCodes = new Set(courses.map((course) => String(course.code || '').toLowerCase()))
+  const visibleTopics = topics.filter((topic) =>
+    courseCodes.has(String(topic.course_code || topic.course?.code || '').toLowerCase())
+  )
+  const completed = visibleTopics.filter(isTopicComplete).length
+  const total = visibleTopics.length || 1
   const pct = Math.round((completed / total) * 100)
+  const courseLabel = courses.length === 1 ? 'course' : 'courses'
+  const topicLabel = visibleTopics.length === 1 ? 'topic' : 'topics'
 
   if (isLoading) return <PageLoading label="Calculating your progress…" />
 
@@ -49,15 +55,15 @@ export function ProgressPage() {
       <div className="sf-progress-hero">
         <Ring value={pct} />
         <div>
-          <h2>{courses.length} courses in your workspace</h2>
-          <p>{topics.length} topics available across those courses. {completed} marked complete so far.</p>
+          <h2>{courses.length} {courseLabel} in your workspace</h2>
+          <p>{visibleTopics.length} {topicLabel} available across those {courseLabel}. {completed} marked complete so far.</p>
           <Link to="/courses" className="sf-btn-primary">Continue studying <ArrowRight size={15} /></Link>
         </div>
       </div>
 
       <div className="sf-progress-grid">
         {courses.map((c) => {
-          const courseTopics = topics.filter((t) => t.course_code === c.code)
+          const courseTopics = visibleTopics.filter((t) => t.course_code === c.code)
           const done = courseTopics.filter(isTopicComplete).length
           const coursePct = courseTopics.length ? Math.round((done / courseTopics.length) * 100) : 0
           return (

@@ -4,8 +4,10 @@ import { useAuth } from "../stores/authStore";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 import { AuthLayout } from "../components/layout/AuthLayout";
+import { GoogleSignInButton } from "../components/GoogleSignInButton";
 import { Lock, Mail } from 'lucide-react';
 import { isActiveSessionConflict, isNetworkFailure } from '../lib/authRecovery';
+import { clearOAuthState } from '../lib/appwrite';
 
 export function Login() {
   const navigate = useNavigate();
@@ -24,7 +26,12 @@ export function Login() {
     const reset = params.get("reset");
     const email = params.get("email");
     const verificationSent = params.get("verificationSent");
+    const oauthFailed = params.get("oauth") === "failed";
 
+    if (oauthFailed) {
+      clearOAuthState();
+      setError("Google sign-in was cancelled or could not be completed. Please try again.");
+    }
     if (registered === "true") {
       setSuccess(
         verificationSent === "false"
@@ -77,6 +84,8 @@ export function Login() {
         </p>
       )}
     >
+      <GoogleSignInButton returnTo={returnTo} />
+
       <form onSubmit={handleSubmit} className="auth-form">
             {error && (
               <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-rose-400 text-sm flex items-center gap-2">

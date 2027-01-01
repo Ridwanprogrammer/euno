@@ -143,10 +143,13 @@ export function NovaGuide() {
   const [nudgeVisible, setNudgeVisible] = useState(false);
 
   useEffect(() => {
-    if (!isNewUser) return;
+    if (!isNewUser || location.pathname !== "/dashboard") {
+      setNudgeVisible(false);
+      return;
+    }
     const t = setTimeout(() => setNudgeVisible(true), 900);
     return () => clearTimeout(t);
-  }, [isNewUser]);
+  }, [isNewUser, location.pathname]);
 
   const routeInfo =
     ROUTE_TIPS.find((r) => r.match.test(location.pathname)) || {

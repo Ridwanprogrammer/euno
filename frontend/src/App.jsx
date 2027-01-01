@@ -20,6 +20,7 @@ import { Register } from './pages/Register'
 import { ForgotPassword } from './pages/ForgotPassword'
 import { ResetPassword } from './pages/ResetPassword'
 import { VerifyEmail } from './pages/VerifyEmail'
+import { OAuthCallback } from './pages/OAuthCallback'
 import { Onboarding } from './pages/Onboarding'
 import { AdminUsers } from './pages/AdminUsers'
 import { AdminCourseRequests } from './pages/AdminCourseRequests'
@@ -101,6 +102,9 @@ function AppRoutes() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
       </Route>
+
+      {/* OAuth provider redirect target; must sit outside the guest-only guard. */}
+      <Route path="/auth/callback" element={<OAuthCallback />} />
 
       <Route element={<ProtectedRoute requireAuth={true} requireOnboarding={false} />}>
         <Route path="/onboarding" element={<Onboarding />} />

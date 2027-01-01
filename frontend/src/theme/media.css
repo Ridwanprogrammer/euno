@@ -68,3 +68,317 @@
 :root .sf-mermaid-code {
   color: var(--sf-text-2);
 }
+
+/* Expandable diagrams and full-screen diagram viewer */
+.sf-media-figure,
+.sf-mermaid-figure,
+.sf-learn-visual,
+.sf-learn-foundation-media {
+  position: relative;
+}
+
+.sf-media-figure__trigger,
+.sf-learn-visual__trigger,
+.sf-learn-foundation-media__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: initial;
+  cursor: zoom-in;
+}
+
+.sf-media-figure__trigger:focus-visible,
+.sf-learn-visual__trigger:focus-visible,
+.sf-learn-foundation-media__trigger:focus-visible {
+  outline: 2px solid var(--sf-cyan);
+  outline-offset: 3px;
+}
+
+.sf-diagram-expand {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(4px);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sf-diagram-expand:hover,
+.sf-media-figure__trigger:hover .sf-diagram-expand,
+.sf-learn-visual__trigger:hover .sf-diagram-expand,
+.sf-learn-foundation-media__trigger:hover .sf-diagram-expand {
+  border-color: #155eef;
+  background: #155eef;
+  color: #fff;
+}
+
+.sf-learn-visual > figcaption {
+  padding-right: 7rem;
+}
+
+.sf-diagram-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  padding: clamp(0px, 1.5vw, 1.1rem);
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(5px);
+  color-scheme: light;
+}
+
+.sf-diagram-lightbox__sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: clamp(0px, 1.4vw, 16px);
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 30px 80px rgba(2, 6, 23, 0.45);
+}
+
+.sf-diagram-lightbox__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.sf-diagram-lightbox__heading {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.sf-diagram-lightbox__kicker {
+  margin: 0 0 0.2rem;
+  color: #667085;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-diagram-lightbox__heading h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.sf-diagram-lightbox__caption {
+  max-width: 80ch;
+  margin: 0.3rem 0 0;
+  color: #475467;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.sf-diagram-lightbox__controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sf-diagram-lightbox__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #f8fafc;
+}
+
+.sf-diagram-lightbox__zoom button,
+.sf-diagram-lightbox__close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #344054;
+  cursor: pointer;
+}
+
+.sf-diagram-lightbox__zoom button:hover:not(:disabled) {
+  background: #e9eef5;
+  color: #0f172a;
+}
+
+.sf-diagram-lightbox__zoom button:focus-visible,
+.sf-diagram-lightbox__close:focus-visible {
+  outline: 2px solid #155eef;
+  outline-offset: 2px;
+}
+
+.sf-diagram-lightbox__zoom button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.sf-diagram-lightbox__zoom span {
+  min-width: 3.1rem;
+  color: #344054;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.sf-diagram-lightbox__close {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+}
+
+.sf-diagram-lightbox__close:hover {
+  border-color: #155eef;
+  color: #155eef;
+}
+
+.sf-diagram-lightbox__stage {
+  flex: 1;
+  min-height: 0;
+  padding: clamp(0.75rem, 2.4vw, 1.75rem);
+  overflow: auto;
+  background: #f1f5f9;
+  overscroll-behavior: contain;
+}
+
+.sf-diagram-lightbox__canvas {
+  margin-inline: auto;
+  padding: clamp(0.5rem, 1.4vw, 1rem);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  transition: width 0.15s ease;
+
+  --sf-text: #0f172a;
+  --sf-text-2: #475467;
+  --sf-text-3: #667085;
+  --sf-text-dark: #0f172a;
+  --sf-surface: #ffffff;
+  --sf-surface-2: #f8fafc;
+  --sf-surface-3: #f1f5f9;
+  --sf-line: #e2e8f0;
+  --sf-line-strong: #cbd5e1;
+  --sf-cyan: #155eef;
+  --sf-citron: #155eef;
+  --sf-blue: #155eef;
+  --sf-cyan-06: rgba(21, 94, 239, 0.06);
+  --sf-cyan-08: rgba(21, 94, 239, 0.08);
+  --sf-cyan-10: rgba(21, 94, 239, 0.10);
+  --sf-cyan-25: rgba(21, 94, 239, 0.25);
+  --sf-citron-10: rgba(21, 94, 239, 0.10);
+  --sf-light-line: #e2e8f0;
+  --sf-light-surface-2: #f8fafc;
+  --sf-light-citron: #155eef;
+  --sf-white: #ffffff;
+}
+
+.sf-diagram-lightbox__canvas > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.sf-diagram-lightbox__markup {
+  display: flex;
+  justify-content: center;
+}
+
+.sf-diagram-lightbox__markup svg {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+}
+
+.sf-diagram-lightbox__canvas .sf-learn-visual {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sf-diagram-lightbox__canvas .sf-learn-markdown,
+.sf-diagram-lightbox__canvas .sf-learn-markdown .sf-md-p {
+  color: #344054;
+}
+
+@media (max-width: 640px) {
+  .sf-diagram-lightbox {
+    padding: 0;
+  }
+
+  .sf-diagram-lightbox__sheet {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .sf-diagram-lightbox__bar {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .sf-diagram-lightbox__stage {
+    padding: 0.65rem;
+  }
+
+  .sf-diagram-lightbox__canvas {
+    padding: 0.45rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sf-diagram-expand {
+    padding: 0.4rem;
+    border-radius: 50%;
+  }
+
+  .sf-diagram-expand span {
+    display: none;
+  }
+
+  .sf-learn-visual > figcaption {
+    padding-right: 2.6rem;
+  }
+}

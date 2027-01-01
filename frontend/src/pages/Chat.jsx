@@ -16,8 +16,7 @@ import { NovaAvatar } from '../components/NovaGuide'
 import {
   Sparkles, MessageSquare, X, Brain,
   Send, FileQuestion, Zap, Trash2, MoreHorizontal, Plus,
-  Copy, Download, Clock, Paperclip, Menu,
-  BookOpen,
+  Copy, Clock, Paperclip, Menu,
 } from 'lucide-react'
 
 const PRESET_SUGGESTIONS = [
@@ -132,7 +131,15 @@ export function Chat() {
   const messages = currentSession?.messages || []
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const container = messagesEndRef.current?.parentElement
+    if (!container) return
+    const scrollHeight = container.scrollHeight
+    const clientHeight = container.clientHeight
+    const scrollTop = container.scrollTop
+    const isAtBottom = scrollHeight - clientHeight - scrollTop < 10
+    if (isAtBottom) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    }
   }, [messages.length, isLoading])
 
   useEffect(() => {
@@ -168,6 +175,16 @@ export function Chat() {
     if (toast?.timeoutId) clearTimeout(toast.timeoutId)
     const timeoutId = setTimeout(() => setToast(null), duration)
     setToast({ type, message, timeoutId })
+  }
+
+  const generateChatTitle = (prompt) => {
+    if (!prompt) return 'New Chat'
+    const trimmed = prompt.trim()
+    if (trimmed.length === 0) return 'New Chat'
+    // Take first up to 30 chars, capitalise first letter, add ellipsis if truncated
+    const excerpt = trimmed.slice(0, 30)
+    const hasMore = trimmed.length > 30
+    return excerpt.charAt(0).toUpperCase() + excerpt.slice(1) + (hasMore ? '…' : '')
   }
 
   const handleNewChat = async () => {
@@ -277,7 +294,7 @@ export function Chat() {
     let activeSessionId = currentSessionId
     if (!activeSessionId) {
       try {
-        const title = content.slice(0, 40) || 'New Chat'
+        const title = generateChatTitle(content)
         const newSession = await createChatSession(user.$id, {
           title,
           course_id: currentCourse?.id || null,
@@ -320,7 +337,10 @@ export function Chat() {
         attachments: currentAttachments,
       })
 
-      const reply = await requestAiReply(activeSessionId, content, selectedCourseCode)
+      // Build context: include enrolled course code and discipline if known
+      const courseCode = selectedCourseCode !== 'ALL' ? selectedCourseCode : ''
+
+      const reply = await requestAiReply(activeSessionId, content, courseCode, user?.discipline)
       await createChatMessage(user.$id, activeSessionId, {
         role: 'assistant',
         content: reply.content,
@@ -358,22 +378,6 @@ export function Chat() {
     } finally {
       setIsLoading(false)
     }
-  }
-
-  const handleExportMarkdown = () => {
-    if (!messages.length) return
-    let md = `# Nova — Euno AI Tutor Session\n**Course:** ${selectedCourseCode}\n**Date:** ${new Date().toLocaleDateString()}\n\n---\n\n`
-    messages.forEach((m) => {
-      md += `### ${m.role === 'user' ? 'Student' : 'Nova'}\n${m.content}\n\n`
-    })
-    const blob = new Blob([md], { type: 'text/markdown' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `euno-nova-chat-${Date.now()}.md`
-    a.click()
-    URL.revokeObjectURL(url)
-    showToast('success', 'Chat exported.')
   }
 
   const handleCopyMessage = (text) => {
@@ -572,39 +576,6 @@ export function Chat() {
             </div>
 
             <div className="sf-chat-header-right">
-              <label className="sf-chat-course-select-wrap" title="Focus course context">
-                <BookOpen size={14} aria-hidden="true" />
-                <select
-                  className="sf-chat-course-select"
-                  aria-label="Select course context"
-                  value={selectedCourseCode}
-                  onChange={(e) => {
-                    setSelectedCourseCode(e.target.value)
-                    setSelectedTopicId('ALL')
-                  }}
-                >
-                  <option value="ALL">All courses</option>
-                  {courses.map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.code}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              {messages.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleExportMarkdown}
-                  className="sf-chat-btn-export"
-                  title="Export chat to Markdown"
-                  aria-label="Export chat"
-                  disabled={isLoading}
-                >
-                  <Download size={15} />
-                  <span>Export</span>
-                </button>
-              )}
               <button
                 type="button"
                 onClick={handleNewChat}
@@ -688,7 +659,6 @@ export function Chat() {
                         </div>
                         <div className="sf-msg-meta">
                           <span className="sf-msg-role">{msg.role === 'user' ? 'You' : 'Nova'}</span>
-                          <span className="sf-msg-time">{formatTime(msg.created_at)}</span>
                         </div>
                       </div>
                     </div>
@@ -719,56 +689,6 @@ export function Chat() {
           {/* Input Composer Dock (flex footer — never clips messages or cards) */}
           <div className="sf-chat-input-dock">
             <div className="sf-chat-input-wrapper" ref={quickToolsRef}>
-              {messages.length > 0 && (
-                <div
-                  className="sf-chat-quick-chips"
-                  id="sf-chat-quick-chips"
-                  role="group"
-                  aria-label="Suggested follow-up prompts"
-                >
-                  <button
-                    type="button"
-                    className="sf-chat-quick-chip"
-                    onClick={() => handleSend('Generate 5 exam practice questions for this subject.')}
-                    disabled={isLoading}
-                  >
-                    <span>Practice questions</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="sf-chat-quick-chip"
-                    onClick={() => handleSend('Explain this concept step-by-step from first principles.')}
-                    disabled={isLoading}
-                  >
-                    <span>Explain simply</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="sf-chat-quick-chip"
-                    onClick={() => handleSend('Create 5 question-answer flashcard pairs for quick revision.')}
-                    disabled={isLoading}
-                  >
-                    <span>Flashcards</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="sf-chat-quick-chip"
-                    onClick={() => handleSend('List all key mathematical formulas and definitions for this topic.')}
-                    disabled={isLoading}
-                  >
-                    <span>Formula sheet</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="sf-chat-quick-chip"
-                    onClick={() => handleSend('Give me a Nigerian real-world application of this concept.')}
-                    disabled={isLoading}
-                  >
-                    <span>Real-world example</span>
-                  </button>
-                </div>
-              )}
-
               {attachments.length > 0 && (
                 <div className="sf-chat-attachment-tray is-visible" id="attachment-tray">
                   {attachments.map((att, idx) => (

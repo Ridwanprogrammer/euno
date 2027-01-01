@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { getStudentCourses, getAllTopics } from '../lib/eunoData'
+import { getLastVisitedTopic } from '../lib/lastVisitedTopic'
 import { useAuth } from '../stores/authStore'
 import { WorkspaceLoading } from '../components/ui/LoadingState'
 import {
@@ -22,14 +22,6 @@ function StatTile({ value, label, icon: Icon }) {
 
 export function Dashboard() {
   const { user } = useAuth()
-  const [lastVisited, setLastVisited] = useState(null)
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem('sf_last_visited_topic')
-      if (stored) setLastVisited(JSON.parse(stored))
-    } catch { /* ignore */ }
-  }, [])
 
   const { data: courses = [], isLoading: coursesLoading } = useQuery({
     queryKey: ['student-courses', user?.$id],
@@ -37,12 +29,25 @@ export function Dashboard() {
   })
 
   const { data: topics = [] } = useQuery({
-    queryKey: ['dashboard-topics'],
+    queryKey: ['dashboard-topics', user?.$id],
     queryFn: async () => getAllTopics(user?.$id),
   })
 
-  const completed = topics.filter((t) => t.user_progress?.is_completed || t.user_progress?.completion_percentage === 100).length
-  const completion = topics.length ? Math.round((completed / topics.length) * 100) : 0
+  const courseCodes = new Set(courses.map((course) => String(course.code || '').toLowerCase()))
+  const visibleTopics = topics.filter((topic) =>
+    courseCodes.has(String(topic.course_code || topic.course?.code || '').toLowerCase())
+  )
+  const lastVisited = getLastVisitedTopic(user?.$id)
+  const continueTopic = lastVisited && visibleTopics.some((topic) => {
+    const topicKey = String(topic.topic_id || topic.id || '').toLowerCase()
+    const courseCode = String(topic.course_code || topic.course?.code || '').toLowerCase()
+    return topicKey === String(lastVisited.topicId).toLowerCase() &&
+      courseCode === String(lastVisited.courseCode).toLowerCase()
+  })
+    ? lastVisited
+    : null
+  const completed = visibleTopics.filter((t) => t.user_progress?.is_completed || t.user_progress?.completion_percentage === 100).length
+  const completion = visibleTopics.length ? Math.round((completed / visibleTopics.length) * 100) : 0
 
   if (coursesLoading) return <WorkspaceLoading />
 
@@ -60,7 +65,7 @@ export function Dashboard() {
         </div>
         <div className="sf-dash-stats">
           <StatTile value={courses.length} label="My courses" icon={BookOpen} />
-          <StatTile value={topics.length} label="Topics available" icon={FileText} />
+          <StatTile value={visibleTopics.length} label="Topics available" icon={FileText} />
           <StatTile value={`${completion}%`} label="Topics completed" icon={TrendingUp} />
         </div>
       </section>
@@ -71,12 +76,12 @@ export function Dashboard() {
             <h3>Continue learning</h3>
             <Link to="/courses">View all <ChevronRight size={14} /></Link>
           </div>
-          {lastVisited ? (
-            <Link to={`/courses/${lastVisited.courseCode}/topics/${lastVisited.topicId}/learn`} className="sf-continue-item">
+          {continueTopic ? (
+            <Link to={`/courses/${continueTopic.courseCode}/topics/${continueTopic.topicId}/learn`} className="sf-continue-item">
               <span className="sf-continue-icon"><BookOpen size={20} /></span>
               <span className="sf-continue-copy">
-                <small>{lastVisited.courseCode}</small>
-                <strong>{lastVisited.topicTitle}</strong>
+                <small>{continueTopic.courseCode}</small>
+                <strong>{continueTopic.topicTitle}</strong>
               </span>
               <span className="sf-continue-cta">Continue <ArrowRight size={15} /></span>
             </Link>

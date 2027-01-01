@@ -64,9 +64,9 @@ const DEMO_FLOW = {
     example: 'For $h(x)=\\sqrt{x-5}$, require $x-5\\ge0$. Therefore, the domain is $x\\ge5$.',
     mentalModel: 'Think of the domain as the allowed inputs and the range as the outputs actually produced.',
     media: {
-      src: '/images/hero.png',
-      alt: 'Euno course study illustration',
-      caption: 'A preview of a lesson introduction and its supporting explanation.',
+      src: '/media/mth201-domain-range.svg',
+      alt: 'Graphs showing domain restrictions and range for 1/x^2 and sqrt(x)',
+      caption: 'Domain restricts what goes in; range is what the rule actually outputs.',
     },
   },
   nodes: [
@@ -639,17 +639,22 @@ export async function createChatMessage(userId, sessionId, payload = {}) {
 }
 
 /** Ask the Euno AI Tutor Appwrite Function (the API key stays server-side). */
-export async function requestAiReply(sessionId, content, courseCode) {
+export async function requestAiReply(sessionId, content, courseCode, discipline) {
   if (isOfflineMode()) {
-    const context = courseCode && courseCode !== 'ALL' ? ` for ${courseCode}` : ''
+    const ctx = courseCode && courseCode !== 'ALL' ? ` for ${courseCode}` : ''
     return {
-      content: `This is a local demo response${context}. Try this study step: identify the key definition, write one example, then explain it in your own words before checking the answer.`,
+      content: `This is a local demo response${ctx}. Try this study step: identify the key definition, write one example, then explain it in your own words before checking the answer.`,
       model_used: 'offline-demo',
     }
   }
+  // Build combined context: course code + discipline if available
+  const codePart = courseCode || ''
+  const discPart = discipline ? ` (${discipline})` : ''
+  const combinedCode = codePart + discPart
+
   const execution = await functions.createExecution({
     functionId: import.meta.env.VITE_APPWRITE_AI_FUNCTION_ID || 'euno-ai-tutor',
-    body: JSON.stringify({ sessionId, content, courseCode: courseCode || '' }),
+    body: JSON.stringify({ sessionId, content, courseCode: combinedCode, discipline }),
     async: false,
   })
 

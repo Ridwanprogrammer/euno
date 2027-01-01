@@ -15,6 +15,7 @@ import {
   findDisciplineByName,
   findDisciplineBySlug,
 } from '../config/disciplines'
+import { UNIVERSITY_GROUPS, OTHER_UNIVERSITY, isListedUniversity } from '../config/universities'
 
 function initialForm(user) {
   const legacyDiscipline = findDisciplineBySlug(user?.disciplineSlug)?.name
@@ -279,15 +280,25 @@ export function Profile() {
           )}
           <label className="block text-xs font-medium text-slate-300 sm:col-span-2">
             University <span className="font-normal text-slate-500">(optional)</span>
-            <input
+            <select
               name="university"
               value={form.university}
               onChange={handleChange}
-              autoComplete="organization"
-              maxLength={200}
-              placeholder="e.g. Federal University, Gusau"
-              className="mt-1.5 w-full rounded-lg border border-slate-700/60 bg-slate-950/60 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40"
-            />
+              className="mt-1.5 w-full rounded-lg border border-slate-700/60 bg-slate-950/60 px-3 py-2.5 text-sm text-white focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40"
+            >
+              <option value="">Select your university</option>
+              {form.university && !isListedUniversity(form.university) && form.university !== OTHER_UNIVERSITY && (
+                <option value={form.university}>{form.university}</option>
+              )}
+              {UNIVERSITY_GROUPS.map((group) => (
+                <optgroup key={group.label} label={group.label}>
+                  {group.universities.map((university) => (
+                    <option key={university} value={university}>{university}</option>
+                  ))}
+                </optgroup>
+              ))}
+              <option value={OTHER_UNIVERSITY}>{OTHER_UNIVERSITY}</option>
+            </select>
           </label>
         </section>
 

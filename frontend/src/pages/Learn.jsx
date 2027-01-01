@@ -8,9 +8,11 @@ import {
   saveLearningSession,
 } from '../lib/eunoData'
 import { useAuth } from '../stores/authStore'
+import { saveLastVisitedTopic } from '../lib/lastVisitedTopic'
 import { MarkdownRenderer } from '../components/MarkdownRenderer'
 import MermaidDiagram from '../components/MermaidDiagram'
-import { ChevronLeft, BookOpen, CheckCircle2, Lightbulb, Loader2, RefreshCw, Target } from 'lucide-react'
+import { DiagramExpandButton, DiagramLightbox } from '../components/DiagramLightbox'
+import { ChevronLeft, BookOpen, CheckCircle2, Lightbulb, Maximize2, RefreshCw, Target } from 'lucide-react'
 import { LessonLoading } from '../components/ui/LoadingState'
 import {
   continueAfterFeedback,
@@ -55,6 +57,16 @@ export function Learn() {
     queryFn: async () => getTopicByTopicId(topicId),
     enabled: Boolean(courseId && topicId),
   })
+
+  useEffect(() => {
+    if (!user?.$id || !topic) return
+    saveLastVisitedTopic(user.$id, {
+      courseCode: topic.course?.code || courseId,
+      courseTitle: topic.course?.title || '',
+      topicId: topic.topic_id || topicId,
+      topicTitle: topic.title,
+    })
+  }, [user?.$id, topic, courseId, topicId])
 
   const flow = topic?.learning_guide?.sessionFlow
 
@@ -547,8 +559,10 @@ function LearningConversation({
 }
 
 function LearningVisual({ visual }) {
+  const [isFullscreen, setIsFullscreen] = useState(false)
   const isFlow = visual.kind === 'flow'
   const isComparison = visual.kind === 'comparison'
+  const label = visual.title || 'diagram'
 
   if (visual.kind === 'mermaid') {
     return (
@@ -563,52 +577,91 @@ function LearningVisual({ visual }) {
 
   if (visual.kind === 'diagram') {
     return (
-      <figure className={`sf-learn-visual sf-learn-visual--${visual.kind}`}>
-        <figcaption>{visual.title}</figcaption>
-        <img
-          className="sf-learn-visual__image"
+      <>
+        <figure className={`sf-learn-visual sf-learn-visual--${visual.kind}`}>
+          <figcaption>{visual.title}</figcaption>
+          <button
+            type="button"
+            className="sf-learn-visual__trigger"
+            onClick={() => setIsFullscreen(true)}
+            aria-label={`Open ${label} full screen`}
+          >
+            <img
+              className="sf-learn-visual__image"
+              src={visual.src}
+              alt={visual.alt || visual.title || 'Lesson diagram'}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="sf-diagram-expand" aria-hidden="true">
+              <Maximize2 size={14} />
+              <span>Full screen</span>
+            </span>
+          </button>
+          {visual.caption && <p className="sf-media-caption">{visual.caption}</p>}
+        </figure>
+        <DiagramLightbox
+          open={isFullscreen}
+          onClose={() => setIsFullscreen(false)}
+          title={visual.title}
+          caption={visual.caption}
+          label="Diagram"
           src={visual.src}
           alt={visual.alt || visual.title || 'Lesson diagram'}
-          loading="lazy"
-          decoding="async"
         />
-        {visual.caption && <p className="sf-media-caption">{visual.caption}</p>}
-      </figure>
+      </>
     )
   }
 
+  const renderItems = () => (isFlow ? (
+    <div className="sf-learn-flow-diagram" role="img" aria-label={`${visual.title}: a three-step flow diagram`}>
+      {visual.items.map((item, index) => (
+        <div className="sf-learn-flow-diagram__group" key={`${item.label}-${index}`}>
+          <div className="sf-learn-flow-diagram__node">
+            <span>{item.label}</span>
+            <MarkdownRenderer content={item.content} className="sf-learn-markdown" />
+          </div>
+          {index < visual.items.length - 1 && (
+            <span className="sf-learn-flow-diagram__arrow" aria-hidden="true">→</span>
+          )}
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div className={`sf-learn-visual__items${isComparison ? ' sf-learn-visual__items--comparison' : ''}`}>
+      {visual.items.map((item, index) => (
+        <div className="sf-learn-visual__item" key={`${item.label}-${index}`}>
+          <span>{item.label}</span>
+          <MarkdownRenderer content={item.content} className="sf-learn-markdown" />
+        </div>
+      ))}
+    </div>
+  ))
+
   return (
-    <figure className={`sf-learn-visual sf-learn-visual--${visual.kind}`}>
-      <figcaption>{visual.title}</figcaption>
-      {isFlow ? (
-        <div className="sf-learn-flow-diagram" role="img" aria-label={`${visual.title}: a three-step flow diagram`}>
-          {visual.items.map((item, index) => (
-            <div className="sf-learn-flow-diagram__group" key={`${item.label}-${index}`}>
-              <div className="sf-learn-flow-diagram__node">
-                <span>{item.label}</span>
-                <MarkdownRenderer content={item.content} className="sf-learn-markdown" />
-              </div>
-              {index < visual.items.length - 1 && (
-                <span className="sf-learn-flow-diagram__arrow" aria-hidden="true">→</span>
-              )}
-            </div>
-          ))}
+    <>
+      <figure className={`sf-learn-visual sf-learn-visual--${visual.kind}`}>
+        <figcaption>{visual.title}</figcaption>
+        {renderItems()}
+        <DiagramExpandButton onClick={() => setIsFullscreen(true)} label={label} />
+      </figure>
+      <DiagramLightbox
+        open={isFullscreen}
+        onClose={() => setIsFullscreen(false)}
+        title={visual.title}
+        caption={visual.caption}
+        label="Diagram"
+      >
+        <div className={`sf-learn-visual sf-learn-visual--${visual.kind} sf-diagram-lightbox__visual`}>
+          {renderItems()}
         </div>
-      ) : (
-        <div className={`sf-learn-visual__items${isComparison ? ' sf-learn-visual__items--comparison' : ''}`}>
-          {visual.items.map((item, index) => (
-            <div className="sf-learn-visual__item" key={`${item.label}-${index}`}>
-              <span>{item.label}</span>
-              <MarkdownRenderer content={item.content} className="sf-learn-markdown" />
-            </div>
-          ))}
-        </div>
-      )}
-    </figure>
+      </DiagramLightbox>
+    </>
   )
 }
 
 function FoundationIntro({ foundation, glossaryTerms, glossaryContext, onContinue }) {
+  const [mediaFullscreen, setMediaFullscreen] = useState(false)
   const Md = ({ content, className }) => (
     <MarkdownRenderer content={content} className={className} glossaryTerms={glossaryTerms} glossaryContext={glossaryContext} />
   )
@@ -616,6 +669,7 @@ function FoundationIntro({ foundation, glossaryTerms, glossaryContext, onContinu
     src: 'https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?fm=jpg&q=82&w=900&auto=format&fit=crop',
     alt: 'A chalkboard covered with mathematical equations',
   }
+  const mediaDescription = foundationMedia.alt || foundation.title || 'Lesson visual'
 
   return (
     <section className="sf-learn-session sf-learn-foundation" aria-label="Foundational introduction">
@@ -625,16 +679,36 @@ function FoundationIntro({ foundation, glossaryTerms, glossaryContext, onContinu
           <h2>{foundation.title}</h2>
           <Md content={foundation.explanation} className="sf-learn-markdown" />
           <figure className="sf-learn-foundation-media">
-            <img
-              src={foundationMedia.src}
-              alt={foundationMedia.alt || 'A visual example for this lesson'}
-              loading="lazy"
-              decoding="async"
-            />
+            <button
+              type="button"
+              className="sf-learn-foundation-media__trigger"
+              onClick={() => setMediaFullscreen(true)}
+              aria-label={`Open ${foundation.title || 'visual'} full screen`}
+            >
+              <img
+                src={foundationMedia.src}
+                alt={foundationMedia.alt || 'A visual example for this lesson'}
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="sf-diagram-expand" aria-hidden="true">
+                <Maximize2 size={14} />
+                <span>Full screen</span>
+              </span>
+            </button>
             {foundationMedia.caption && (
               <figcaption className="sf-media-caption">{foundationMedia.caption}</figcaption>
             )}
           </figure>
+          <DiagramLightbox
+            open={mediaFullscreen}
+            onClose={() => setMediaFullscreen(false)}
+            title={foundation.title}
+            caption={foundationMedia.caption}
+            label="Lesson visual"
+            src={foundationMedia.src}
+            alt={mediaDescription}
+          />
           {foundation.sections?.length > 0 && (
             <div className="sf-learn-sections">
               {foundation.sections.map((section, index) => (

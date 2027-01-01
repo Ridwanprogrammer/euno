@@ -266,7 +266,7 @@ export function Courses() {
           </div>
 
           <span className="sf-courses-count text-xs font-semibold text-slate-400">
-            Showing <strong>{filtered.length}</strong> of {courses.length} courses
+            Showing <strong>{filtered.length}</strong> of {courses.length} {courses.length === 1 ? 'course' : 'courses'}
           </span>
         </div>
       </div>

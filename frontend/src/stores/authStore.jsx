@@ -11,6 +11,7 @@ import {
   verifyEmail,
   requestPasswordReset,
   resetPassword,
+  startGoogleOAuth,
   getDoc,
   updateDoc,
   isConfigured,
@@ -22,6 +23,7 @@ import {
   recoverMatchingSession,
 } from '../lib/authRecovery'
 import { getAccountNameError } from '../lib/accountName'
+import { clearLastVisitedTopic, clearLegacyLastVisitedTopic } from '../lib/lastVisitedTopic'
 
 const AuthContext = createContext(null)
 
@@ -62,6 +64,7 @@ export function AuthProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
 
   const fetchUser = useCallback(async () => {
+    clearLegacyLastVisitedTopic()
     if (isOfflineSession()) {
       const offlineUser = normalizeUser({
         $id: 'offline-demo-user',
@@ -130,6 +133,16 @@ export function AuthProvider({ children }) {
     const result = await fetchUser()
     if (!result) throw new Error('You are signed in, but Euno could not load your account. Please try again.')
     return result
+  }
+
+  const loginWithGoogle = async ({ returnTo = '/dashboard' } = {}) => {
+    if (isOfflineSession()) {
+      clearLastVisitedTopic(user?.$id)
+      localStorage.removeItem(OFFLINE_KEY)
+      setUser(null)
+      setIsAuthenticated(false)
+    }
+    startGoogleOAuth({ returnTo })
   }
 
   const register = async ({ email, password }) => {
@@ -201,6 +214,7 @@ export function AuthProvider({ children }) {
   }
 
   const logout = async () => {
+    clearLastVisitedTopic(user?.$id)
     if (isOfflineSession()) {
       localStorage.removeItem(OFFLINE_KEY)
       setUser(null)
@@ -290,6 +304,7 @@ export function AuthProvider({ children }) {
     isLoading,
     isConfigured,
     login,
+    loginWithGoogle,
     register,
     completeOnboarding,
     logout,

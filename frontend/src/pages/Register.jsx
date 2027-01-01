@@ -4,6 +4,7 @@ import { useAuth } from "../stores/authStore";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 import { AuthLayout } from "../components/layout/AuthLayout";
+import { GoogleSignInButton } from "../components/GoogleSignInButton";
 import { Lock, Mail } from 'lucide-react';
 import { isNetworkFailure } from '../lib/authRecovery';
 
@@ -82,6 +83,8 @@ export function Register() {
         </p>
       )}
     >
+      <GoogleSignInButton />
+
       <form onSubmit={handleSubmit} className="auth-form">
             {error && (
               <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-rose-400 text-sm flex items-center gap-2">

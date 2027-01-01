@@ -227,7 +227,7 @@ export function CourseCatalogPicker({
               Browse all courses
             </h3>
             <p className="text-xs text-slate-400">
-              Add carry-over courses or courses outside your department (for example MTH201 for Computer Science).
+              Add carry-over courses or courses outside your department that are not listed above.
             </p>
           </div>
           <button

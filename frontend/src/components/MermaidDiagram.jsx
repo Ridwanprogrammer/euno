@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react'
+import { DiagramExpandButton, DiagramLightbox } from './DiagramLightbox'
 
 let mermaidPromise = null
 
@@ -33,7 +34,9 @@ export function MermaidDiagram({ code, caption, label = 'Diagram', title }) {
   const rawId = useId()
   const id = `sf-mermaid-${rawId.replace(/[^a-zA-Z0-9-]/g, '')}`
   const [rendered, setRendered] = useState(null)
+  const [isFullscreen, setIsFullscreen] = useState(false)
   const renderIsCurrent = rendered?.id === id && rendered?.code === code
+  const renderedSvg = renderIsCurrent ? rendered.svg : ''
 
   useEffect(() => {
     let cancelled = false
@@ -73,13 +76,19 @@ export function MermaidDiagram({ code, caption, label = 'Diagram', title }) {
   return (
     <figure
       className="sf-mermaid-figure"
-      role="img"
+      role="group"
       aria-label={[title, caption].filter(Boolean).join('. ') || label || 'Diagram'}
     >
-      {renderIsCurrent && rendered.svg ? (
-        <div className="sf-mermaid-surface" dangerouslySetInnerHTML={{ __html: rendered.svg }} />
+      {renderedSvg ? (
+        <div className="sf-mermaid-surface" dangerouslySetInnerHTML={{ __html: renderedSvg }} />
       ) : (
         <p className="sf-mermaid-loading">Preparing diagram…</p>
+      )}
+      {renderedSvg && (
+        <DiagramExpandButton
+          onClick={() => setIsFullscreen(true)}
+          label={title || caption || label || 'diagram'}
+        />
       )}
       {(title || caption) && (
         <figcaption className="sf-media-caption">
@@ -87,6 +96,14 @@ export function MermaidDiagram({ code, caption, label = 'Diagram', title }) {
           {caption && <span>{caption}</span>}
         </figcaption>
       )}
+      <DiagramLightbox
+        open={isFullscreen}
+        onClose={() => setIsFullscreen(false)}
+        title={title}
+        caption={caption}
+        label={label}
+        markup={renderedSvg}
+      />
     </figure>
   )
 }
