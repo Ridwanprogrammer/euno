@@ -589,6 +589,20 @@ export async function createChatSession(userId, payload = {}) {
   return fromSession(doc, [])
 }
 
+export async function updateChatSessionTitle(sessionId, title) {
+  const cleanTitle = String(title || '').trim()
+  if (!sessionId || !cleanTitle) return
+  if (isOfflineMode()) {
+    const sessions = await getChatSessions('offline-demo-user')
+    localStorage.setItem(
+      'euno-demo-chat-sessions',
+      JSON.stringify(sessions.map((session) => session.id === sessionId ? { ...session, title: cleanTitle } : session))
+    )
+    return
+  }
+  return updateDoc(COLLECTIONS.CHAT_SESSIONS, sessionId, { title: cleanTitle })
+}
+
 export async function deleteChatSession(sessionId) {
   if (isOfflineMode()) {
     const sessions = await getChatSessions('offline-demo-user')
@@ -677,4 +691,40 @@ export async function requestAiReply(sessionId, content, courseCode, discipline)
     throw new Error(payload.error || 'AI Tutor is temporarily unavailable.')
   }
   return { content: payload.content, model_used: payload.model_used || '' }
+}
+
+/** Ask the AI Tutor Function to name a chat from its first message. */
+export async function requestAiChatTitle(content, courseCode, discipline) {
+  if (isOfflineMode() || !content) return { title: '' }
+  const codePart = courseCode || ''
+  const discPart = discipline ? ` (${discipline})` : ''
+
+  const execution = await functions.createExecution({
+    functionId: import.meta.env.VITE_APPWRITE_AI_FUNCTION_ID || 'euno-ai-tutor',
+    body: JSON.stringify({
+      action: 'title',
+      content,
+      courseCode: codePart + discPart,
+      discipline,
+    }),
+    async: false,
+  })
+
+  const raw = execution.response ?? execution.responseBody ?? ''
+  let payload = {}
+  try {
+    payload = typeof raw === 'string' ? JSON.parse(raw) : raw || {}
+  } catch {
+    payload = {}
+  }
+  const status = execution.status || ''
+  if (status === 'failed' || status === 'error') {
+    console.error('[Euno AI] title execution failed', {
+      status,
+      statusCode: execution.statusCode,
+      response: String(raw).slice(0, 200),
+    })
+    return { title: '' }
+  }
+  return { title: String(payload.title || '').trim() }
 }

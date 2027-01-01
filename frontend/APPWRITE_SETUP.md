@@ -169,6 +169,8 @@ rate-limited, times out, or returns empty content (default
 `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,nvidia/nemotron-3.5-super-vl-120b-a12b`).
 Deploy `functions/euno-ai-tutor/index.js` with runtime `node-22`, entrypoint
 `index.js`, execute permission `users`, and no build command required.
+The same function accepts `action: "title"` with the student's first message
+to generate a short chat title; replies omit `action` (or send `action: "reply"`).
 
 ## Mobile platforms
 
