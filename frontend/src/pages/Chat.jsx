@@ -562,17 +562,7 @@ export function Chat() {
                 <Menu size={18} />
               </button>
 
-              <div className="sf-chat-nova-badge" aria-label="Nova AI Tutor">
-                <NovaAvatar size={24} alt="" />
-                <span className="sf-chat-nova-name">Nova</span>
-              </div>
-
-              <div className="sf-chat-title-display">
-                <span className="sf-chat-title-text">{chatTitle}</span>
-                {contextDisplay.title && (
-                  <span className="sf-chat-title-context">{contextDisplay.title}</span>
-                )}
-              </div>
+              {/* Chat title and Nova badge removed for compact header */}
             </div>
 
             <div className="sf-chat-header-right">

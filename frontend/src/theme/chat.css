@@ -3,7 +3,7 @@
    No overlapping absolute dock; full light-mode contrast; working desktop collapse. */
 
 .sf-chat-page {
-  --chat-accent: var(--sf-blue);
+  --chat-accent: #1877F2;
   --chat-emerald: var(--sf-blue);
   --chat-emerald-soft: var(--sf-cyan-12);
   background: var(--sf-paper);
