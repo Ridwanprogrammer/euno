@@ -152,6 +152,16 @@
   background: var(--sf-citron-10);
 }
 
+.sf-learn-section--concept {
+  border-left-color: var(--sf-blue);
+  background: var(--sf-cyan-06);
+}
+
+.sf-learn-section--analogy {
+  border-left-color: var(--sf-success);
+  background: var(--sf-success-06);
+}
+
 .sf-learn-section h3 {
   margin-bottom: 0.45rem;
   font-size: 0.94rem;
@@ -1978,4 +1988,13 @@
     padding: 0.85rem;
   }
 
+}
+
+/* Orientation cards added to lesson foundations: what this is about, analogy, why. */
+.sf-learn-page .sf-learn-thread .sf-learn-section--concept {
+  background: color-mix(in srgb, var(--sf-blue) 4%, var(--sf-white));
+}
+
+.sf-learn-page .sf-learn-thread .sf-learn-section--analogy {
+  background: var(--sf-success-06);
 }
