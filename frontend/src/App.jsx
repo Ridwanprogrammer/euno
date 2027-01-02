@@ -11,6 +11,7 @@ import { Learn } from './pages/Learn'
 import { Glossary } from './pages/Glossary'
 import { Chat } from './pages/Chat'
 import { Notes } from './pages/Notes'
+import { PastQuestions } from './pages/PastQuestions'
 import { ProgressPage } from './pages/Progress'
 import { Profile } from './pages/Profile'
 import { SettingsPage } from './pages/Settings'
@@ -122,6 +123,7 @@ function AppRoutes() {
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:courseId" element={<CourseDetail />} />
           <Route path="/notes" element={<Notes />} />
+          <Route path="/past-questions" element={<PastQuestions />} />
           <Route path="/glossary" element={<Glossary />} />
           <Route path="/calendar" element={<Navigate to="/dashboard" replace />} />
           <Route path="/progress" element={<ProgressPage />} />

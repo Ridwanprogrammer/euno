@@ -18,6 +18,7 @@ import './theme/loading.css'
 import './theme/nova.css'
 import 'katex/dist/katex.min.css'
 import './theme/light.css'
+import './theme/past-questions.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

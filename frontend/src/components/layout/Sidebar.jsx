@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import {
-  Home, BookOpen, FileText, Sparkles, Bot, BarChart3,
+  Home, BookOpen, FileText, FileQuestion, Sparkles, Bot, BarChart3,
   Settings, X, Users, ClipboardList, UserRound,
 } from 'lucide-react'
 import { StudentAvatar } from '../StudentAvatar'
@@ -12,6 +12,7 @@ const groups = [
       { name: 'Dashboard', href: '/dashboard', end: true, icon: Home },
       { name: 'My Courses', href: '/courses', icon: BookOpen },
       { name: 'Notes', href: '/notes', icon: FileText },
+      { name: 'Past Questions', href: '/past-questions', icon: FileQuestion },
       { name: 'Glossary', href: '/glossary', icon: Sparkles },
     ],
   },

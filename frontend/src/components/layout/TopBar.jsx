@@ -10,6 +10,7 @@ function getPageMeta(pathname) {
   if (pathname === '/courses') return { context: 'Courses' }
   if (pathname.startsWith('/courses/')) return { context: 'Course workspace' }
   if (pathname === '/notes') return { context: 'Your library' }
+  if (pathname === '/past-questions') return { context: 'Exam practice' }
   if (pathname === '/glossary') return { context: 'Study reference' }
   if (pathname === '/progress') return { context: 'Your record' }
   if (pathname === '/profile') return { context: 'Profile' }

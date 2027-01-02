@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { getCourses, getGlossaryTerms } from '../../lib/eunoData'
-import { Search, BookOpen, Sparkles, Bot, ArrowRight, X } from 'lucide-react'
+import { Search, BookOpen, Sparkles, Bot, FileQuestion, ArrowRight, X } from 'lucide-react'
 
 export function CommandPalette({ isOpen, onClose }) {
   const navigate = useNavigate()
@@ -55,6 +55,14 @@ export function CommandPalette({ isOpen, onClose }) {
           url: `/courses/${c.code}`,
           icon: BookOpen,
         })),
+        {
+          type: 'topic',
+          id: 'past-questions-cos201',
+          title: 'COS 201 Past Questions',
+          subtitle: 'Worked exam and assignment solutions',
+          url: '/past-questions',
+          icon: FileQuestion,
+        },
         {
           type: 'action',
           id: 'ask-ai-general',
@@ -120,7 +128,19 @@ export function CommandPalette({ isOpen, onClose }) {
       }
     })
 
-    // 4. Always offer "Ask AI" for whatever is typed
+    // 4. Past questions
+    if (/(past|exam|question|cos\s*201)/i.test(query)) {
+      matches.push({
+        type: 'topic',
+        id: 'past-questions-cos201',
+        title: 'COS 201 Past Questions',
+        subtitle: 'Worked exam and assignment solutions',
+        url: '/past-questions',
+        icon: FileQuestion,
+      })
+    }
+
+    // 5. Always offer "Ask AI" for whatever is typed
     matches.push({
       type: 'action',
       id: 'ask-ai-query',

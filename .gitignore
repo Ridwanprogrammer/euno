@@ -108,6 +108,7 @@ temp/
 !frontend/public/icons/logo-green-mark.png
 !frontend/public/icons/logo.png
 !frontend/public/media/**
+!frontend/public/past-questions/**/*.jpg
 !frontend/android/**/*.png
 !frontend/android/**/*.jpg
 !frontend/android/**/*.jpeg
